@@ -1,0 +1,151 @@
+import { useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import { TextScramble } from '@/components/motion-primitives/text-scramble';
+import { LogoMark } from '@/components/Logo';
+
+/**
+ * Opening logo (~2.4s, once per browser session).
+ * (a) 0.0-0.7s mark draws in with a red glow, then a soft pulse;
+ * (b) 0.5-1.4s "CYBER VAULT" decodes/scrambles, one red scan line sweeps;
+ * (c) 1.4-1.7s hold + small glow flash;
+ * (d) 1.7-2.4s the overlay splits along a glowing centre line (vault door),
+ *     logo scales up slightly and fades, site revealed underneath.
+ * The app mounts and loads behind the overlay; the overlay is
+ * pointer-events-none (only the Skip button takes pointer events) and is
+ * removed from the DOM when finished. Escape / Space / Skip ends it at
+ * once. Reduced motion: a plain 0.6s logo fade, no split. No sound.
+ */
+export function IntroOverlay({ onDone }: { onDone: () => void }) {
+  const prefersReduced = useReducedMotion();
+  const [phase, setPhase] = useState<'in' | 'split'>('in');
+  const [scrambleOn, setScrambleOn] = useState(false);
+  const [flash, setFlash] = useState(false);
+
+  useEffect(() => {
+    if (prefersReduced) {
+      const t = window.setTimeout(onDone, 600);
+      return () => window.clearTimeout(t);
+    }
+    const timers = [
+      window.setTimeout(() => setScrambleOn(true), 500),
+      window.setTimeout(() => setFlash(true), 1400),
+      window.setTimeout(() => setPhase('split'), 1700),
+      window.setTimeout(onDone, 2400),
+    ];
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [prefersReduced, onDone]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === ' ') {
+        e.preventDefault();
+        onDone();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onDone]);
+
+  if (prefersReduced) {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-[100] flex items-center justify-center bg-[#050507]"
+      >
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+          className="flex flex-col items-center gap-4"
+        >
+          <LogoMark className="h-12 w-12 text-[#FF4D58]" />
+          <span className="font-display text-2xl font-semibold tracking-[0.08em] text-[#F3F4F6]">
+            CYBER VAULT
+          </span>
+        </motion.div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-[100] overflow-hidden"
+    >
+      {/* Vault-door halves */}
+      <motion.div
+        animate={phase === 'split' ? { y: '-100%' } : { y: '0%' }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute inset-x-0 top-0 h-1/2 bg-[#050507]"
+      />
+      <motion.div
+        animate={phase === 'split' ? { y: '100%' } : { y: '0%' }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute inset-x-0 bottom-0 h-1/2 bg-[#050507]"
+      />
+      {/* Glowing centre seam */}
+      <motion.div
+        animate={phase === 'split' ? { opacity: 0 } : { opacity: 1 }}
+        transition={{ duration: 0.2 }}
+        className="absolute inset-x-0 top-1/2 h-px bg-[#E11D2E] shadow-[0_0_24px_4px_rgba(225,29,46,0.55)]"
+      />
+      {/* Hold flash */}
+      <motion.div
+        animate={flash ? { opacity: [0, 0.22, 0] } : { opacity: 0 }}
+        transition={{ duration: 0.3 }}
+        className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(225,29,46,0.5),transparent_65%)]"
+      />
+
+      {/* Logo + wordmark */}
+      <motion.div
+        animate={
+          phase === 'split'
+            ? { opacity: 0, scale: 1.06, y: -8 }
+            : { opacity: 1, scale: 1, y: 0 }
+        }
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute inset-0 flex flex-col items-center justify-center gap-5"
+      >
+        <motion.div
+          animate={{ opacity: [1, 0.75, 1] }}
+          transition={{ duration: 0.7, delay: 0.7, times: [0, 0.5, 1] }}
+          className="drop-shadow-[0_0_18px_rgba(225,29,46,0.55)]"
+        >
+          <LogoMark animated className="h-16 w-16 text-[#FF4D58]" />
+        </motion.div>
+        <div className="relative overflow-hidden">
+          <div className="font-display text-3xl font-semibold tracking-[0.14em] text-[#F3F4F6]">
+            {scrambleOn ? (
+              <TextScramble duration={0.9} speed={0.03} as="span">
+                CYBER VAULT
+              </TextScramble>
+            ) : (
+              <span className="opacity-0">CYBER VAULT</span>
+            )}
+          </div>
+          {/* One scan-line sweep across the wordmark */}
+          {scrambleOn && phase === 'in' && (
+            <motion.div
+              initial={{ x: '-120%' }}
+              animate={{ x: '120%' }}
+              transition={{ duration: 0.9, ease: 'easeInOut' }}
+              className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#FF4D58]/60 to-transparent"
+            />
+          )}
+        </div>
+        <p className="font-mono-tech text-[11px] tracking-[0.3em] text-[#9CA3B0]">
+          OPERATOR AUTHENTICATION
+        </p>
+      </motion.div>
+
+      <button
+        type="button"
+        onClick={onDone}
+        className="pointer-events-auto absolute bottom-6 right-6 rounded-full border border-white/15 bg-[#0D0E12]/80 px-4 py-1.5 font-mono-tech text-[11px] text-[#9CA3B0] hover:text-white"
+      >
+        Skip
+      </button>
+    </div>
+  );
+}
