@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X, BookOpen, GraduationCap, Terminal, Wrench, Layers, MessagesSquare, Users, LogOut, UserRound } from 'lucide-react';
+import { Menu, X, BookOpen, Terminal, Wrench, Layers, MessagesSquare, Users, LogOut, UserRound } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { isLegacyEmail, type UserProfile } from '@/lib/vaultApi';
 import { UserAvatar } from '@/components/ProfilePage';
 import { LogoMark } from '@/components/Logo';
 
-export type VaultTabId = 'overview' | 'my-research' | 'courses' | 'commands' | 'tools' | 'users' | 'chat';
+export type VaultTabId = 'overview' | 'my-research' | 'commands' | 'tools' | 'users' | 'chat';
 
-export const TAB_ORDER: VaultTabId[] = ['overview', 'my-research', 'courses', 'commands', 'tools', 'users', 'chat'];
+export const TAB_ORDER: VaultTabId[] = ['overview', 'my-research', 'commands', 'tools', 'users', 'chat'];
 
 interface NavbarProps {
   activeTab: VaultTabId;
@@ -29,7 +29,6 @@ const NAV_TABS: {
 }[] = [
   { id: 'overview', label: 'Overview', icon: Layers },
   { id: 'my-research', label: 'My Research', icon: BookOpen },
-  { id: 'courses', label: 'Courses', icon: GraduationCap },
   { id: 'commands', label: 'Commands', icon: Terminal },
   { id: 'tools', label: 'Tools', icon: Wrench },
   { id: 'users', label: 'Users', icon: Users },
@@ -97,7 +96,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
         </button>
 
         {/* Desktop Tabs with gliding active pill */}
-        <nav aria-label="Primary Navigation" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Primary Navigation" className="hidden items-center gap-1.5 md:flex">
           {NAV_TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             const Icon = tab.icon;
@@ -109,7 +108,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                 aria-current={isActive ? 'page' : undefined}
                 onClick={() => handleSelect(tab.id)}
                 className={cn(
-                  'relative flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors duration-150 ease-[var(--ease-out)] xl:px-4',
+                  'relative flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-150 ease-[var(--ease-out)]',
                   isActive ? 'text-[#F3F4F6]' : 'text-[#9CA3B0] hover:text-[#F3F4F6]'
                 )}
               >
@@ -168,7 +167,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
 
         {/* Avatar menu (Desktop) */}
         {profile && (
-          <div ref={menuRef} className="relative hidden items-center gap-2.5 lg:flex">
+          <div ref={menuRef} className="relative hidden items-center gap-2.5 md:flex">
             {profile.role === 'admin' && <AdminBadge />}
             <button
               type="button"
@@ -241,7 +240,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label="Toggle navigation menu"
-          className="btn-tactile relative flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-[#0D0E12] text-[#F3F4F6] lg:hidden"
+          className="btn-tactile relative flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-[#0D0E12] text-[#F3F4F6] md:hidden"
         >
           {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           {unreadChatCount > 0 && activeTab !== 'chat' && (
@@ -260,7 +259,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-            className="border-t border-white/10 bg-[#050507]/95 px-6 py-4 lg:hidden"
+            className="border-t border-white/10 bg-[#050507]/95 px-6 py-4 md:hidden"
           >
             <div className="flex flex-col gap-1.5">
               {NAV_TABS.map((tab) => {

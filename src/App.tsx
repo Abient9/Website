@@ -5,7 +5,6 @@ import { Navbar, TAB_ORDER, type VaultTabId } from '@/components/Navbar';
 import { HeroVideoBanner } from '@/components/HeroVideoBanner';
 import { OverviewSections } from '@/components/OverviewSections';
 import { MyResearchSection } from '@/components/MyResearchSection';
-import { CoursesSection } from '@/components/CoursesSection';
 import { CommandsSection } from '@/components/CommandsSection';
 import { ToolsSection } from '@/components/ToolsSection';
 import { UsersSection } from '@/components/UsersSection';
@@ -826,34 +825,6 @@ export default function App() {
                       onSelectBook={(b) => handleOpenBook(b, null)}
                       onOpenAddBook={(section) => setAddBookModal({ open: true, section })}
                       onDeleteBook={handleDeleteBook}
-                    />
-                  )}
-                </motion.div>
-              )}
-
-              {activeTab === 'courses' && (
-                <motion.div
-                  key="tab-courses"
-                  custom={direction}
-                  variants={tabVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={{ duration: 0.21, ease: [0.16, 1, 0.3, 1] }}
-                  className="transform-gpu"
-                >
-                  {vaultLoading ? (
-                    <div className="mx-auto max-w-6xl px-6 pt-28 space-y-4">
-                      <div className="skeleton-shimmer h-40 rounded-3xl border border-white/10" />
-                    </div>
-                  ) : (
-                    <CoursesSection
-                      courses={books.filter((b) => b.section === 'courses')}
-                      onSelectCourse={(b) => handleOpenBook(b, null)}
-                      onOpenAddCourse={() =>
-                        setAddBookModal({ open: true, section: 'courses' })
-                      }
-                      onDeleteCourse={handleDeleteBook}
                     />
                   )}
                 </motion.div>

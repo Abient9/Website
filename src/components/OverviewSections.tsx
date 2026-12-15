@@ -279,12 +279,6 @@ export function OverviewSections({
       icon: BookOpen,
     },
     {
-      id: 'courses',
-      title: 'Courses',
-      description: 'Courses you are taking, with your notes inside each one.',
-      icon: GraduationCap,
-    },
-    {
       id: 'commands',
       title: 'Commands',
       description: 'Windows and Linux commands, ready to copy.',
@@ -384,10 +378,10 @@ export function OverviewSections({
                   transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.04, ease: [0.16, 1, 0.3, 1] }}
                   onClick={() => {
                     if (item.badge === 'BOOK' || item.badge === 'COURSE') {
-                      onOpenTab(item.book.section === 'courses' ? 'courses' : 'my-research');
+                      onOpenTab('my-research');
                       onOpenBook(item.book, null);
                     } else if (item.badge === 'NOTE') {
-                      onOpenTab(item.book.section === 'courses' ? 'courses' : 'my-research');
+                      onOpenTab('my-research');
                       onOpenBook(item.book, item.noteId);
                     } else {
                       onOpenTab('commands');

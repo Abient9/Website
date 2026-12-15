@@ -5,6 +5,8 @@ import {
   Terminal,
   BookPlus,
   BookOpen,
+  GraduationCap,
+  Plus,
   ArrowUpRight,
   Trash2,
 } from 'lucide-react';
@@ -21,6 +23,7 @@ interface MyResearchSectionProps {
 
 const BOOK_STATUS_COLORS: Record<string, string> = {
   Reading: 'border-[#E11D2E]/50 bg-[#E11D2E]/15 text-[#FF4D58]',
+  'In Progress': 'border-[#E11D2E]/50 bg-[#E11D2E]/15 text-[#FF4D58]',
   Completed: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300',
   Queued: 'border-white/15 bg-white/[0.05] text-[#9CA3B0]',
 };
@@ -40,6 +43,9 @@ function BookCard({
 }) {
   const noteCount = book.notes.length;
   const noteLabel = `${noteCount} ${noteCount === 1 ? 'note' : 'notes'}`;
+  const isCourse = book.section === 'courses';
+  const statusLabel =
+    isCourse && book.status === 'Reading' ? 'In Progress' : book.status;
 
   return (
     <SpotlightCard
@@ -53,13 +59,17 @@ function BookCard({
       }}
       tabIndex={0}
       role="button"
-      ariaLabel={`Open book ${book.title}`}
+      ariaLabel={`Open ${isCourse ? 'course' : 'book'} ${book.title}`}
       className="card-lift group cursor-pointer rounded-2xl border border-white/10 bg-[#14161D]/90 p-5 text-left focus-visible:outline-none"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0D0E12] px-2.5 py-0.5 font-mono-tech text-[10px] tracking-[0.08em] text-[#FF4D58]">
-          <BookOpen className="h-3 w-3" />
-          BOOK
+          {isCourse ? (
+            <GraduationCap className="h-3 w-3" />
+          ) : (
+            <BookOpen className="h-3 w-3" />
+          )}
+          {isCourse ? 'COURSE' : 'BOOK'}
         </span>
 
         <div className="flex items-center gap-2">
@@ -69,7 +79,7 @@ function BookCard({
               BOOK_STATUS_COLORS[book.status] ?? BOOK_STATUS_COLORS.Reading
             )}
           >
-            {book.status.toUpperCase()}
+            {statusLabel.toUpperCase()}
           </span>
           {!isReadOnly && (
             <button
@@ -111,6 +121,7 @@ export function MyResearchSection({
 }: MyResearchSectionProps) {
   const cyberBooks = books.filter((b) => b.section === 'cybersec');
   const ethicalBooks = books.filter((b) => b.section === 'ethical-hacking');
+  const courses = books.filter((b) => b.section === 'courses');
 
   const containerVariants = {
     hidden: {},
@@ -130,13 +141,20 @@ export function MyResearchSection({
 
   const renderSection = (section: ResearchSection, title: string, items: BookEntry[]) => {
     const isEthical = section === 'ethical-hacking';
+    const isCourses = section === 'courses';
     return (
       <section
-        id={isEthical ? 'ethical-hacking' : 'cyber-sec-research'}
+        id={
+          isCourses
+            ? 'courses'
+            : isEthical
+              ? 'ethical-hacking'
+              : 'cyber-sec-research'
+        }
         aria-labelledby={`${section}-heading`}
         className={cn(
           'rounded-3xl border bg-[#0D0E12]/90 p-7 sm:p-8',
-          isEthical ? 'border-[#E11D2E]/30' : 'border-white/10'
+          isEthical || isCourses ? 'border-[#E11D2E]/30' : 'border-white/10'
         )}
       >
         <div className="flex flex-col gap-4 border-b border-white/[0.08] pb-6 sm:flex-row sm:items-center sm:justify-between">
@@ -144,12 +162,18 @@ export function MyResearchSection({
             <div
               className={cn(
                 'flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border',
-                isEthical
+                isEthical || isCourses
                   ? 'border-[#E11D2E]/40 bg-[#E11D2E]/15 text-[#FF4D58]'
                   : 'border-white/12 bg-[#14161D] text-[#FF4D58]'
               )}
             >
-              {isEthical ? <Terminal className="h-5 w-5" /> : <ShieldCheck className="h-5 w-5" />}
+              {isCourses ? (
+                <GraduationCap className="h-5 w-5" />
+              ) : isEthical ? (
+                <Terminal className="h-5 w-5" />
+              ) : (
+                <ShieldCheck className="h-5 w-5" />
+              )}
             </div>
             <div className="flex items-center gap-3">
               <h3
@@ -170,20 +194,26 @@ export function MyResearchSection({
               onClick={() => onOpenAddBook(section)}
               className={cn(
                 'btn-tactile flex items-center gap-1.5 self-start rounded-full border px-4 py-2 font-mono-tech text-[11px] sm:self-auto',
-                isEthical
+                isEthical || isCourses
                   ? 'border-[#E11D2E]/35 bg-[#E11D2E]/15 text-[#FF4D58] hover:bg-[#E11D2E]/25'
                   : 'border-white/15 bg-[#14161D] text-[#F3F4F6] hover:border-[#E11D2E]/50'
               )}
             >
-              <BookPlus className="h-3.5 w-3.5 text-[#FF4D58]" />
-              ADD BOOK
+              {isCourses ? (
+                <Plus className="h-3.5 w-3.5" />
+              ) : (
+                <BookPlus className="h-3.5 w-3.5 text-[#FF4D58]" />
+              )}
+              {isCourses ? 'ADD COURSE' : 'ADD BOOK'}
             </button>
           )}
         </div>
 
         {items.length === 0 ? (
           <div className="mt-6 rounded-2xl border border-dashed border-white/10 bg-[#050507]/60 px-6 py-12 text-center">
-            <p className="text-sm text-[#9CA3B0]">No books in {title} yet.</p>
+            <p className="text-sm text-[#9CA3B0]">
+              {isCourses ? 'No courses yet.' : `No books in ${title} yet.`}
+            </p>
           </div>
         ) : (
           <motion.div layout className="mt-6 grid gap-4 md:grid-cols-2">
@@ -224,6 +254,9 @@ export function MyResearchSection({
         </motion.div>
         <motion.div variants={itemVariants}>
           {renderSection('ethical-hacking', 'Ethical Hacking', ethicalBooks)}
+        </motion.div>
+        <motion.div variants={itemVariants}>
+          {renderSection('courses', 'Courses', courses)}
         </motion.div>
       </div>
     </motion.div>
