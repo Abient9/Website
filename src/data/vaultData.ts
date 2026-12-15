@@ -1,5 +1,6 @@
-export type ResearchSection = 'cybersec' | 'ethical-hacking';
-export type BookStatus = 'Reading' | 'Queued' | 'Completed';
+export type ResearchSection = 'cybersec' | 'ethical-hacking' | 'courses';
+/** 'Reading' is for books; courses use 'In Progress' instead. */
+export type BookStatus = 'Reading' | 'In Progress' | 'Queued' | 'Completed';
 
 export interface BookNote {
   id: string;
@@ -63,11 +64,18 @@ function normalizeDate(value?: string): string {
 }
 
 function normalizeSection(value?: string): ResearchSection {
-  return value === 'ethical-hacking' ? 'ethical-hacking' : 'cybersec';
+  if (value === 'ethical-hacking' || value === 'courses') return value;
+  return 'cybersec';
 }
 
 function normalizeStatus(value?: string): BookStatus {
-  if (value === 'Queued' || value === 'Completed' || value === 'Reading') return value;
+  if (
+    value === 'Queued' ||
+    value === 'Completed' ||
+    value === 'Reading' ||
+    value === 'In Progress'
+  )
+    return value;
   return 'Reading';
 }
 
@@ -129,6 +137,7 @@ export function loadAndMigrateResearchBooks(): BookEntry[] {
     const generalNotesBySection: Record<ResearchSection, BookNote[]> = {
       cybersec: [],
       'ethical-hacking': [],
+      courses: [],
     };
 
     (parsed as LegacyResearchEntry[]).forEach((item, idx) => {

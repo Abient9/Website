@@ -5,6 +5,7 @@ import { Navbar, TAB_ORDER, type VaultTabId } from '@/components/Navbar';
 import { HeroVideoBanner } from '@/components/HeroVideoBanner';
 import { OverviewSections } from '@/components/OverviewSections';
 import { MyResearchSection } from '@/components/MyResearchSection';
+import { CoursesSection } from '@/components/CoursesSection';
 import { CommandsSection } from '@/components/CommandsSection';
 import { ToolsSection } from '@/components/ToolsSection';
 import { UsersSection } from '@/components/UsersSection';
@@ -32,6 +33,8 @@ import {
   importLocalVaultToSupabase,
   signOut,
   updateBookStatusInDb,
+  updateCommandInDb,
+  updateNoteInDb,
   type UserProfile,
 } from '@/lib/vaultApi';
 import {
@@ -450,7 +453,11 @@ export default function App() {
       });
     } catch {
       setBooks((prev) => prev.filter((b) => b.id !== id));
-      showErrorToast('Could not save book. Changes reverted.');
+      showErrorToast(
+        bookWithId.section === 'courses'
+          ? 'Could not save course. Changes reverted.'
+          : 'Could not save book. Changes reverted.'
+      );
     }
   };
 
@@ -519,11 +526,12 @@ export default function App() {
     }
   };
 
-  const handleUpdateBookNote = (
+  const handleUpdateBookNote = async (
     bookId: string,
     noteId: string,
     patch: { title: string; content: string; code?: string }
   ) => {
+    const prevBooks = books;
     const now = new Date().toISOString();
     setBooks((prev) =>
       prev.map((b) =>
@@ -538,6 +546,12 @@ export default function App() {
           : b
       )
     );
+    try {
+      await updateNoteInDb(noteId, patch);
+    } catch {
+      setBooks(prevBooks);
+      showErrorToast('Could not save note changes.');
+    }
   };
 
   const handleDeleteBookNote = async (bookId: string, noteId: string) => {
@@ -589,8 +603,18 @@ export default function App() {
     }
   };
 
-  const handleUpdateCommand = (updated: CommandEntry) => {
+  const handleUpdateCommand = async (updated: CommandEntry) => {
+    const prevCommands = commands;
     setCommands((prev) => prev.map((c) => (c.id === updated.id ? updated : c)));
+    try {
+      await updateCommandInDb(updated.id, {
+        command: updated.command,
+        notes: updated.notes,
+      });
+    } catch {
+      setCommands(prevCommands);
+      showErrorToast('Could not save command note.');
+    }
   };
 
   const handleDeleteCommand = async (id: string) => {
@@ -735,7 +759,11 @@ export default function App() {
           {showProfile ? (
             <ProfilePage
               profile={profile}
-              counts={{ books: books.length, notes: totalNotes, commands: commands.length }}
+              counts={{
+                books: books.filter((b) => b.section !== 'courses').length,
+                notes: totalNotes,
+                commands: commands.length,
+              }}
               onProfileUpdated={setProfile}
               onLogout={handleLogout}
             />
@@ -798,6 +826,34 @@ export default function App() {
                       onSelectBook={(b) => handleOpenBook(b, null)}
                       onOpenAddBook={(section) => setAddBookModal({ open: true, section })}
                       onDeleteBook={handleDeleteBook}
+                    />
+                  )}
+                </motion.div>
+              )}
+
+              {activeTab === 'courses' && (
+                <motion.div
+                  key="tab-courses"
+                  custom={direction}
+                  variants={tabVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={{ duration: 0.21, ease: [0.16, 1, 0.3, 1] }}
+                  className="transform-gpu"
+                >
+                  {vaultLoading ? (
+                    <div className="mx-auto max-w-6xl px-6 pt-28 space-y-4">
+                      <div className="skeleton-shimmer h-40 rounded-3xl border border-white/10" />
+                    </div>
+                  ) : (
+                    <CoursesSection
+                      courses={books.filter((b) => b.section === 'courses')}
+                      onSelectCourse={(b) => handleOpenBook(b, null)}
+                      onOpenAddCourse={() =>
+                        setAddBookModal({ open: true, section: 'courses' })
+                      }
+                      onDeleteCourse={handleDeleteBook}
                     />
                   )}
                 </motion.div>

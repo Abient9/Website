@@ -3,12 +3,15 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   X,
   BookOpen,
+  GraduationCap,
   Plus,
   Edit3,
   Trash2,
   ChevronDown,
 } from 'lucide-react';
 import type { BookEntry, BookNote, BookStatus } from '@/data/vaultData';
+import { RichTextEditor, RichTextView } from '@/components/RichTextEditor';
+import { isRichTextEmpty, sanitizeRichText } from '@/lib/richText';
 
 interface EntryDrawerProps {
   book: BookEntry | null;
@@ -36,6 +39,8 @@ export function EntryDrawer({
   isReadOnly = false,
 }: EntryDrawerProps) {
   const prefersReduced = useReducedMotion();
+  const isCourse = book?.section === 'courses';
+  const kindLabel = isCourse ? 'course' : 'book';
 
   // Inline Add Note form state
   const [addingNote, setAddingNote] = useState(false);
@@ -92,7 +97,7 @@ export function EntryDrawer({
     if (!book || !newTitle.trim()) return;
     onAddNote(book.id, {
       title: newTitle.trim(),
-      content: newContent.trim(),
+      content: isRichTextEmpty(newContent) ? '' : sanitizeRichText(newContent),
       code: showNewCode && newCode.trim() ? newCode.trim() : undefined,
     });
     resetAddForm();
@@ -112,7 +117,7 @@ export function EntryDrawer({
     if (!book || !editTitle.trim()) return;
     onUpdateNote(book.id, noteId, {
       title: editTitle.trim(),
-      content: editContent.trim(),
+      content: isRichTextEmpty(editContent) ? '' : sanitizeRichText(editContent),
       code: showEditCode && editCode.trim() ? editCode.trim() : undefined,
     });
     setEditingNoteId(null);
@@ -147,11 +152,19 @@ export function EntryDrawer({
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E11D2E]/40 bg-[#E11D2E]/15 text-[#FF4D58]">
-                  <BookOpen className="h-4 w-4" />
+                  {isCourse ? (
+                    <GraduationCap className="h-4 w-4" />
+                  ) : (
+                    <BookOpen className="h-4 w-4" />
+                  )}
                 </span>
                 <div>
                   <span className="block font-mono-tech text-[11px] tracking-[0.1em] text-[#FF4D58]">
-                    {book.section === 'cybersec' ? 'CYBER SEC RESEARCH' : 'ETHICAL HACKING'} // BOOK
+                    {book.section === 'courses'
+                      ? 'COURSES // COURSE'
+                      : book.section === 'cybersec'
+                        ? 'CYBER SEC RESEARCH // BOOK'
+                        : 'ETHICAL HACKING // BOOK'}
                   </span>
                   <span className="font-mono-tech text-[11px] text-[#9CA3B0]">
                     UPDATED {book.updatedAt}
@@ -162,7 +175,7 @@ export function EntryDrawer({
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close book"
+                aria-label={`Close ${kindLabel}`}
                 className="btn-tactile flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-[#14161D] text-[#F3F4F6]"
               >
                 <X className="h-4 w-4" />
@@ -191,12 +204,20 @@ export function EntryDrawer({
                   </label>
                   <select
                     id="drawer-book-status"
-                    value={book.status}
+                    value={
+                      isCourse && book.status === 'Reading'
+                        ? 'In Progress'
+                        : book.status
+                    }
                     disabled={isReadOnly}
                     onChange={(e) => onStatusChange(book.id, e.target.value as BookStatus)}
                     className="rounded-xl border border-white/15 bg-[#050507] px-3 py-2 font-mono-tech text-xs text-[#F3F4F6] focus:border-[#E11D2E]/60 focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    <option value="Reading">Reading</option>
+                    {isCourse ? (
+                      <option value="In Progress">In Progress</option>
+                    ) : (
+                      <option value="Reading">Reading</option>
+                    )}
                     <option value="Queued">Queued</option>
                     <option value="Completed">Completed</option>
                   </select>
@@ -251,19 +272,15 @@ export function EntryDrawer({
                     </div>
 
                     <div>
-                      <label
-                        htmlFor="inline-note-content"
-                        className="mb-1 block font-mono-tech text-[10px] text-[#9CA3B0]"
-                      >
+                      <span className="mb-1 block font-mono-tech text-[10px] text-[#9CA3B0]">
                         CONTENT
-                      </label>
-                      <textarea
-                        id="inline-note-content"
-                        rows={9}
+                      </span>
+                      <RichTextEditor
                         value={newContent}
-                        onChange={(e) => setNewContent(e.target.value)}
-                        placeholder="Write your notes..."
-                        className="w-full rounded-xl border border-white/12 bg-[#050507] px-3 py-2 text-sm text-[#F3F4F6] placeholder:text-[#9CA3B0]/60 focus:border-[#E11D2E]/60 focus:outline-none"
+                        onChange={setNewContent}
+                        placeholder="Write your notes... use the toolbar for headings, bold, lists and more."
+                        minHeightClass="min-h-[220px]"
+                        ariaLabel="New note content"
                       />
                     </div>
 
@@ -289,7 +306,9 @@ export function EntryDrawer({
               {/* Notes List or Empty State */}
               {book.notes.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-white/12 bg-[#050507]/60 px-6 py-10 text-center">
-                  <p className="text-sm text-[#9CA3B0]">No notes in this book yet.</p>
+                  <p className="text-sm text-[#9CA3B0]">
+                    No notes in this {kindLabel} yet.
+                  </p>
                   {!isReadOnly && !addingNote && (
                     <button
                       type="button"
@@ -364,11 +383,12 @@ export function EntryDrawer({
                                   onChange={(e) => setEditTitle(e.target.value)}
                                   className="w-full rounded-xl border border-white/15 bg-[#050507] px-3 py-2 text-sm text-[#F3F4F6] focus:border-[#E11D2E]/60 focus:outline-none"
                                 />
-                                <textarea
-                                  rows={9}
+                                <RichTextEditor
                                   value={editContent}
-                                  onChange={(e) => setEditContent(e.target.value)}
-                                  className="w-full rounded-xl border border-white/12 bg-[#050507] px-3 py-2 text-sm text-[#F3F4F6] focus:border-[#E11D2E]/60 focus:outline-none"
+                                  onChange={setEditContent}
+                                  placeholder="Write your notes... use the toolbar for headings, bold, lists and more."
+                                  minHeightClass="min-h-[220px]"
+                                  ariaLabel="Edit note content"
                                 />
                                 <div className="flex justify-end gap-2">
                                   <button
@@ -388,12 +408,9 @@ export function EntryDrawer({
                               </form>
                             ) : (
                               <div className="space-y-3">
-                                {note.content && (
-                                  <p className="whitespace-pre-wrap text-sm leading-relaxed text-[#9CA3B0]">
-                                    {note.content}
-                                  </p>
-                                )}
+                                <RichTextView content={note.content} />
 
+                                {!isReadOnly && (
                                 <div className="flex items-center justify-end gap-2 pt-1">
                                   <button
                                     type="button"
@@ -413,6 +430,7 @@ export function EntryDrawer({
                                     Delete
                                   </button>
                                 </div>
+                                )}
                               </div>
                             )}
                           </div>

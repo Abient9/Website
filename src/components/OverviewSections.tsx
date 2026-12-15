@@ -6,6 +6,7 @@ import {
   Compass,
   ExternalLink,
   FileText,
+  GraduationCap,
   Monitor,
   ShieldCheck,
   Terminal,
@@ -167,7 +168,7 @@ function CountUpNumber({ target }: { target: number }) {
 type RecentItem =
   | {
       id: string;
-      badge: 'BOOK';
+      badge: 'BOOK' | 'COURSE';
       title: string;
       updatedAt: string;
       book: BookEntry;
@@ -196,7 +197,8 @@ export function OverviewSections({
 }: OverviewSectionsProps) {
   const prefersReduced = useReducedMotion();
 
-  const totalBooks = books.length;
+  const totalBooks = books.filter((b) => b.section !== 'courses').length;
+  const totalCourses = books.filter((b) => b.section === 'courses').length;
   const totalNotes = useMemo(
     () => books.reduce((sum, b) => sum + b.notes.length, 0),
     [books]
@@ -215,7 +217,7 @@ export function OverviewSections({
     for (const book of books) {
       items.push({
         id: `book-${book.id}`,
-        badge: 'BOOK',
+        badge: book.section === 'courses' ? 'COURSE' : 'BOOK',
         title: book.title,
         updatedAt: book.updatedAt,
         book,
@@ -257,6 +259,7 @@ export function OverviewSections({
 
   const stats = [
     { label: 'Books', value: totalBooks, icon: BookOpen },
+    { label: 'Courses', value: totalCourses, icon: GraduationCap },
     { label: 'Notes', value: totalNotes, icon: FileText },
     { label: 'Windows Commands', value: windowsCount, icon: Monitor },
     { label: 'Linux Commands', value: linuxCount, icon: Terminal },
@@ -274,6 +277,12 @@ export function OverviewSections({
       title: 'My Research',
       description: 'Books and the notes inside them, grouped by topic.',
       icon: BookOpen,
+    },
+    {
+      id: 'courses',
+      title: 'Courses',
+      description: 'Courses you are taking, with your notes inside each one.',
+      icon: GraduationCap,
     },
     {
       id: 'commands',
@@ -310,7 +319,7 @@ export function OverviewSections({
             Your Vault at a glance
           </h2>
 
-          <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-5">
+          <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
             {stats.map((stat, i) => {
               const Icon = stat.icon;
               return (
@@ -374,11 +383,11 @@ export function OverviewSections({
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.04, ease: [0.16, 1, 0.3, 1] }}
                   onClick={() => {
-                    if (item.badge === 'BOOK') {
-                      onOpenTab('my-research');
+                    if (item.badge === 'BOOK' || item.badge === 'COURSE') {
+                      onOpenTab(item.book.section === 'courses' ? 'courses' : 'my-research');
                       onOpenBook(item.book, null);
                     } else if (item.badge === 'NOTE') {
-                      onOpenTab('my-research');
+                      onOpenTab(item.book.section === 'courses' ? 'courses' : 'my-research');
                       onOpenBook(item.book, item.noteId);
                     } else {
                       onOpenTab('commands');
@@ -390,7 +399,7 @@ export function OverviewSections({
                     <span
                       className={cn(
                         'inline-block rounded-full border px-2.5 py-0.5 font-mono-tech text-[10px] tracking-[0.08em]',
-                        item.badge === 'BOOK' || item.badge === 'NOTE'
+                        item.badge === 'BOOK' || item.badge === 'COURSE' || item.badge === 'NOTE'
                           ? 'border-[#E11D2E]/40 bg-[#E11D2E]/15 text-[#FF4D58]'
                           : 'border-white/15 bg-white/[0.05] text-[#9CA3B0]'
                       )}

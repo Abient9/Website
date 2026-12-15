@@ -14,6 +14,8 @@ import { cn } from '@/lib/utils';
 import { SpotlightCard } from '@/components/SpotlightCard';
 import { CopyButton } from '@/components/CopyButton';
 import type { CommandEntry, CommandOS } from '@/data/vaultData';
+import { RichTextEditor, RichTextView } from '@/components/RichTextEditor';
+import { isRichTextEmpty, sanitizeRichText } from '@/lib/richText';
 
 interface CommandsSectionProps {
   commands: CommandEntry[];
@@ -46,7 +48,7 @@ function CommandCard({
   const handleSaveNote = () => {
     onUpdate({
       ...entry,
-      notes: noteDraft.trim() || entry.notes,
+      notes: isRichTextEmpty(noteDraft) ? '' : sanitizeRichText(noteDraft),
       updatedAt: new Date().toISOString().slice(0, 10),
     });
     setEditingNote(false);
@@ -94,11 +96,12 @@ function CommandCard({
 
       {editingNote ? (
         <div className="mt-3 space-y-2">
-          <textarea
-            rows={2}
+          <RichTextEditor
             value={noteDraft}
-            onChange={(e) => setNoteDraft(e.target.value)}
-            className="w-full rounded-xl border border-white/15 bg-[#050507] p-2.5 text-sm text-[#F3F4F6] focus:border-[#E11D2E]/60 focus:outline-none"
+            onChange={setNoteDraft}
+            placeholder="Notes for this command..."
+            minHeightClass="min-h-[110px]"
+            ariaLabel="Command note"
           />
           <div className="flex justify-end">
             <button
@@ -112,7 +115,7 @@ function CommandCard({
           </div>
         </div>
       ) : (
-        entry.notes && <p className="mt-3 text-sm leading-relaxed text-[#9CA3B0]">{entry.notes}</p>
+        <RichTextView content={entry.notes} className="mt-3" />
       )}
     </SpotlightCard>
   );
@@ -170,7 +173,7 @@ export function CommandsSection({
       title: newTitle.trim(),
       category: newCategory.trim().toUpperCase() || 'GENERAL',
       command: newCommand.trim(),
-      notes: newNotes.trim(),
+      notes: isRichTextEmpty(newNotes) ? '' : sanitizeRichText(newNotes),
       updatedAt: new Date().toISOString().slice(0, 10),
     });
     setModalOpen(false);
@@ -307,7 +310,7 @@ export function CommandsSection({
                   animate={prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
                   exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 6, transition: { duration: 0.15, ease: [0.16, 1, 0.3, 1] } }}
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                  className="relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#0D0E12] shadow-2xl sm:max-h-[calc(100dvh-3rem)]"
+                  className="relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#0D0E12] shadow-2xl sm:max-h-[calc(100dvh-3rem)]"
                 >
                   <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-6 py-4 sm:px-7">
                     <h3 id="add-cmd-title" className="font-display text-lg font-semibold text-[#F3F4F6]">
@@ -384,12 +387,12 @@ export function CommandsSection({
                         <label className="mb-1.5 block font-mono-tech text-[11px] text-[#9CA3B0]">
                           NOTES
                         </label>
-                        <textarea
-                          rows={2}
+                        <RichTextEditor
                           value={newNotes}
-                          onChange={(e) => setNewNotes(e.target.value)}
+                          onChange={setNewNotes}
                           placeholder="Optional notes for this command..."
-                          className="w-full rounded-xl border border-white/12 bg-[#050507] px-3.5 py-2.5 text-sm text-[#F3F4F6] focus:border-[#E11D2E]/60 focus:outline-none"
+                          minHeightClass="min-h-[110px]"
+                          ariaLabel="New command notes"
                         />
                       </div>
                     </div>

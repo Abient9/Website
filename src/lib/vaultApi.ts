@@ -3,7 +3,13 @@ import {
   isSupabaseConfigured,
   supabase,
 } from './supabase';
-import type { BookEntry, BookNote, CommandEntry } from '../data/vaultData';
+import type {
+  BookEntry,
+  BookNote,
+  BookStatus,
+  CommandEntry,
+  ResearchSection,
+} from '../data/vaultData';
 import {
   COMMANDS_STORAGE_KEY,
   loadAndMigrateResearchBooks,
@@ -1293,9 +1299,9 @@ export async function fetchUserVault(userId: string): Promise<{
 
   const books: BookEntry[] = (booksRes.data ?? []).map((b) => ({
     id: b.id,
-    section: b.section as 'cybersec' | 'ethical-hacking',
+    section: b.section as ResearchSection,
     title: b.title,
-    status: b.status as 'Reading' | 'Queued' | 'Completed',
+    status: b.status as BookStatus,
     notes: notesByBook.get(b.id) ?? [],
     createdAt: b.created_at,
     updatedAt: b.updated_at,
@@ -1316,7 +1322,7 @@ export async function fetchUserVault(userId: string): Promise<{
 
 export async function createBookInDb(
   userId: string,
-  book: { id: string; section: 'cybersec' | 'ethical-hacking'; title: string; status: 'Reading' | 'Queued' | 'Completed' }
+  book: { id: string; section: ResearchSection; title: string; status: BookStatus }
 ) {
   const { error } = await supabase.from('books').insert({
     id: book.id,
@@ -1330,7 +1336,7 @@ export async function createBookInDb(
 
 export async function updateBookStatusInDb(
   bookId: string,
-  status: 'Reading' | 'Queued' | 'Completed'
+  status: BookStatus
 ) {
   const { error } = await supabase
     .from('books')
@@ -1365,6 +1371,32 @@ export async function deleteNoteInDb(noteId: string) {
   if (error) throw error;
 }
 
+export async function updateNoteInDb(
+  noteId: string,
+  patch: { title: string; content: string; code?: string }
+) {
+  const { error } = await supabase
+    .from('notes')
+    .update({
+      title: patch.title,
+      content: patch.content,
+      code: patch.code ?? null,
+    })
+    .eq('id', noteId);
+  if (error) throw error;
+}
+
+export async function updateCommandInDb(
+  commandId: string,
+  patch: { command: string; notes: string }
+) {
+  const { error } = await supabase
+    .from('commands')
+    .update({ command: patch.command, notes: patch.notes })
+    .eq('id', commandId);
+  if (error) throw error;
+}
+
 export async function createCommandInDb(
   userId: string,
   cmd: { id: string; os: 'windows' | 'linux'; command: string; notes: string }
@@ -1393,7 +1425,7 @@ export async function fetchAllUsersSummaries(): Promise<UserSummary[]> {
       .from('profiles')
       .select(PROFILE_COLUMNS)
       .order('created_at', { ascending: false }),
-    supabase.from('books').select('user_id'),
+    supabase.from('books').select('user_id, section'),
     supabase.from('notes').select('user_id'),
     supabase.from('commands').select('user_id'),
   ]);
@@ -1413,6 +1445,7 @@ export async function fetchAllUsersSummaries(): Promise<UserSummary[]> {
 
   const bookCounts = new Map<string, number>();
   for (const b of booksRes.data ?? []) {
+    if (b.section === 'courses') continue;
     bookCounts.set(b.user_id, (bookCounts.get(b.user_id) ?? 0) + 1);
   }
 

@@ -162,3 +162,82 @@ input:focus, textarea:focus, select:focus {
     transition-duration: 120ms !important;
   }
 }
+
+/* Rich-text notes (Word-style editor + rendered notes) */
+.rich-text {
+  overflow-wrap: anywhere;
+}
+.rich-text > *:first-child { margin-top: 0; }
+.rich-text > *:last-child { margin-bottom: 0; }
+.rich-text p { margin: 0.45em 0; }
+.rich-text h1 {
+  font-family: var(--font-display);
+  font-size: 1.65em;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #f3f4f6;
+  margin: 0.7em 0 0.35em;
+}
+.rich-text h2 {
+  font-family: var(--font-display);
+  font-size: 1.35em;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #f3f4f6;
+  margin: 0.65em 0 0.3em;
+}
+.rich-text h3, .rich-text h4 {
+  font-family: var(--font-display);
+  font-size: 1.12em;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #f3f4f6;
+  margin: 0.6em 0 0.25em;
+}
+.rich-text strong, .rich-text b { color: #f3f4f6; font-weight: 700; }
+.rich-text ul { list-style: disc; padding-left: 1.4em; margin: 0.45em 0; }
+.rich-text ol { list-style: decimal; padding-left: 1.4em; margin: 0.45em 0; }
+.rich-text li { margin: 0.2em 0; }
+.rich-text li > ul, .rich-text li > ol { margin: 0.15em 0; }
+.rich-text blockquote {
+  border-left: 3px solid #e11d2e;
+  padding: 0.15em 0 0.15em 0.9em;
+  margin: 0.6em 0;
+  color: #c6cbd4;
+  font-style: italic;
+}
+.rich-text pre {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  line-height: 1.55;
+  background: #050507;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  padding: 0.8em 1em;
+  margin: 0.6em 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  color: #e5e7eb;
+}
+.rich-text code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 0.35rem;
+  padding: 0.08em 0.35em;
+  color: #ff8a93;
+}
+.rich-text pre code { background: transparent; padding: 0; color: inherit; }
+.rich-text a {
+  color: #ff4d58;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.rich-text a:hover { color: #ff8a93; }
+.rich-text hr {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  margin: 0.9em 0;
+}

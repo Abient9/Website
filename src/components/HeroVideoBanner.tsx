@@ -48,6 +48,84 @@ interface HeroVideoBannerProps {
   onOpenTab: (tab: VaultTabId) => void;
 }
 
+// Hero video loading — built so download managers (IDM) can NEVER grab
+// it. IDM intercepted the direct .mp4, then the fetch for the renamed
+// .bin (it sniffs the MP4 header / video content and pops its download
+// dialog, which also left the hero static on the poster). So the video
+// ships as 12 small XOR-obfuscated text parts
+// (public/video/hero-part-00.txt … hero-part-11.txt): no .mp4/.bin URL
+// is ever requested, no part contains a recognisable video header, and
+// there is deliberately NO direct-URL fallback. The parts are fetched,
+// decoded in memory, reassembled into a Blob and played from an object
+// URL. (This is anti-sniffing, not encryption — the key is right here.)
+//
+// Stuck-video fix: the old loader used Promise.all with no timeout, so
+// one hung part request left the poster frozen until a manual refresh,
+// and every remount (login, tab switch) refetched all 12 parts. Now
+// each attempt times out and retries, and the finished blob URL is
+// cached for the whole session so remounts play instantly.
+let cachedHeroUrl: string | null = null;
+let heroLoadPromise: Promise<string> | null = null;
+
+async function fetchHeroBlob(signal: AbortSignal): Promise<Blob> {
+  const PARTS = 12;
+  const KEY = [0xa7, 0x3c, 0x91, 0x5e];
+  const buffers = await Promise.all(
+    Array.from({ length: PARTS }, async (_, i) => {
+      const res = await fetch(
+        `/video/hero-part-${String(i).padStart(2, '0')}.txt`,
+        { signal }
+      );
+      if (!res.ok) throw new Error(`Hero part ${i} failed: ${res.status}`);
+      return res.arrayBuffer();
+    })
+  );
+  let offset = 0;
+  const decoded = buffers.map((buf) => {
+    const bytes = new Uint8Array(buf);
+    for (let j = 0; j < bytes.length; j++) {
+      bytes[j] ^= KEY[(offset + j) & 3];
+    }
+    offset += bytes.length;
+    return bytes;
+  });
+  return new Blob(decoded as BlobPart[], { type: 'video/mp4' });
+}
+
+function loadHeroVideo(force = false): Promise<string> {
+  if (force) {
+    cachedHeroUrl = null;
+    heroLoadPromise = null;
+  }
+  if (cachedHeroUrl) return Promise.resolve(cachedHeroUrl);
+  if (heroLoadPromise) return heroLoadPromise;
+
+  heroLoadPromise = (async () => {
+    let lastError: unknown = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 15000);
+      try {
+        const blob = await fetchHeroBlob(controller.signal);
+        cachedHeroUrl = URL.createObjectURL(blob);
+        return cachedHeroUrl;
+      } catch (err) {
+        lastError = err;
+        if (attempt < 2) {
+          await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
+        }
+      } finally {
+        window.clearTimeout(timer);
+      }
+    }
+    // Let the next mount try again instead of caching the failure.
+    heroLoadPromise = null;
+    throw lastError ?? new Error('Hero video failed to load');
+  })();
+
+  return heroLoadPromise;
+}
+
 // Buttons never move themselves under the pointer (taste: no magnetic
 // button; impeccable: hover moves a child, not the element). The old
 // MagneticButton slid the whole button toward the cursor, so the target
@@ -80,83 +158,100 @@ export function HeroVideoBanner({ onOpenTab }: HeroVideoBannerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const prefersReduced = useReducedMotion();
 
-  // Hero video loading — built so download managers (IDM) can NEVER grab
-  // it. IDM intercepted the direct .mp4, then the fetch for the renamed
-  // .bin (it sniffs the MP4 header / video content and pops its download
-  // dialog, which also left the hero static on the poster). So the video
-  // now ships as 12 small XOR-obfuscated text parts
-  // (public/video/hero-part-00.txt … hero-part-11.txt): no .mp4/.bin URL
-  // is ever requested, no part contains a recognisable video header, and
-  // there is deliberately NO direct-URL fallback. The parts are fetched,
-  // decoded in memory, reassembled into a Blob and played from an object
-  // URL. (This is anti-sniffing, not encryption — the key is right here.)
-  const [videoSrc, setVideoSrc] = useState<string | null>(null);
+  const [videoSrc, setVideoSrc] = useState<string | null>(cachedHeroUrl);
+  const reloadsRef = useRef(0);
 
   useEffect(() => {
-    let objectUrl: string | null = null;
     let cancelled = false;
-    const PARTS = 12;
-    const KEY = [0xa7, 0x3c, 0x91, 0x5e];
-
-    const loadParts = async (): Promise<Blob> => {
-      const buffers = await Promise.all(
-        Array.from({ length: PARTS }, async (_, i) => {
-          const res = await fetch(
-            `/video/hero-part-${String(i).padStart(2, '0')}.txt`
-          );
-          if (!res.ok) throw new Error(`Hero part ${i} failed: ${res.status}`);
-          return res.arrayBuffer();
-        })
-      );
-      let offset = 0;
-      const decoded = buffers.map((buf) => {
-        const bytes = new Uint8Array(buf);
-        for (let j = 0; j < bytes.length; j++) {
-          bytes[j] ^= KEY[(offset + j) & 3];
-        }
-        offset += bytes.length;
-        return bytes;
+    loadHeroVideo()
+      .then((url) => {
+        if (!cancelled) setVideoSrc(url);
+      })
+      .catch(() => {
+        /* Poster remains visible; a later mount retries the load. */
       });
-      return new Blob(decoded as BlobPart[], { type: 'video/mp4' });
-    };
-
-    (async () => {
-      try {
-        const blob = await loadParts();
-        if (cancelled) return;
-        objectUrl = URL.createObjectURL(blob);
-        setVideoSrc(objectUrl);
-      } catch {
-        // One quiet retry; if that fails too, the poster stays. Never fall
-        // back to a direct video URL — that is what IDM grabs.
-        try {
-          await new Promise((r) => setTimeout(r, 1000));
-          if (cancelled) return;
-          const blob = await loadParts();
-          if (cancelled) return;
-          objectUrl = URL.createObjectURL(blob);
-          setVideoSrc(objectUrl);
-        } catch {
-          /* Poster remains visible. */
-        }
-      }
-    })();
-
     return () => {
       cancelled = true;
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
   }, []);
 
-  // The src is set after mount (once the blob URL exists), so kick off
-  // playback explicitly; the video is muted, so autoplay is allowed.
+  // Kick playback off whenever the source lands, the tab becomes visible
+  // again, or the browser reports the video stalled/waiting/paused.
+  // Autoplay is muted, so play() is allowed; failures are retried by the
+  // watchdog below instead of leaving a frozen poster.
   useEffect(() => {
-    if (videoSrc) {
-      videoRef.current?.play().catch(() => {
-        /* Autoplay blocked — poster stays visible. */
-      });
-    }
+    const video = videoRef.current;
+    if (!video || !videoSrc) return;
+
+    const ensurePlaying = () => {
+      if (document.visibilityState !== 'visible') return;
+      if (video.paused || video.ended) {
+        video.style.opacity = '1';
+        video.play().catch(() => {
+          /* Watchdog will retry. */
+        });
+      }
+    };
+
+    ensurePlaying();
+    const onVisible = () => ensurePlaying();
+    document.addEventListener('visibilitychange', onVisible);
+    video.addEventListener('canplay', ensurePlaying);
+    video.addEventListener('loadeddata', ensurePlaying);
+    video.addEventListener('stalled', ensurePlaying);
+    video.addEventListener('waiting', ensurePlaying);
+    video.addEventListener('pause', ensurePlaying);
+
+    // Watchdog: if time stops advancing while the hero should be
+    // playing, nudge play() first and reload the blob source as a last
+    // resort (throttled), so it recovers without a page refresh.
+    let lastTime = video.currentTime;
+    let stuckChecks = 0;
+    let lastReloadAt = 0;
+    const watchdog = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      const advancing = Math.abs(video.currentTime - lastTime) > 0.05;
+      lastTime = video.currentTime;
+      if (advancing && !video.paused) {
+        stuckChecks = 0;
+        return;
+      }
+      if (video.readyState < 2 && !video.paused) return; // still loading
+      stuckChecks += 1;
+      ensurePlaying();
+      if (stuckChecks >= 3 && Date.now() - lastReloadAt > 20000) {
+        lastReloadAt = Date.now();
+        stuckChecks = 0;
+        video.style.opacity = '1';
+        video.load();
+        video.play().catch(() => {
+          /* Next watchdog cycle retries. */
+        });
+      }
+    }, 3000);
+
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      video.removeEventListener('canplay', ensurePlaying);
+      video.removeEventListener('loadeddata', ensurePlaying);
+      video.removeEventListener('stalled', ensurePlaying);
+      video.removeEventListener('waiting', ensurePlaying);
+      video.removeEventListener('pause', ensurePlaying);
+      window.clearInterval(watchdog);
+    };
   }, [videoSrc]);
+
+  // A decode/source error on the blob: rebuild it from the parts (max
+  // twice) instead of sitting on the poster until refresh.
+  const handleVideoError = () => {
+    if (reloadsRef.current >= 2) return;
+    reloadsRef.current += 1;
+    loadHeroVideo(true)
+      .then((url) => setVideoSrc(url))
+      .catch(() => {
+        /* Poster remains visible. */
+      });
+  };
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -216,6 +311,7 @@ export function HeroVideoBanner({ onOpenTab }: HeroVideoBannerProps) {
           disablePictureInPicture
           onContextMenu={(e) => e.preventDefault()}
           onTimeUpdate={handleVideoTimeUpdate}
+          onError={handleVideoError}
           style={{ transition: 'opacity 260ms linear' }}
           className="h-full w-full object-cover"
         />
