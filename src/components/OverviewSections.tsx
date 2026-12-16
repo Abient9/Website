@@ -5,9 +5,6 @@ import {
   BookOpen,
   Compass,
   ExternalLink,
-  FileText,
-  GraduationCap,
-  Monitor,
   ShieldCheck,
   Terminal,
   Wrench,
@@ -215,8 +212,8 @@ interface PlacedNode {
 
 const TREE_WIDTH = 1060;
 const TREE_ROW = 48;
-const NODE_WIDTHS = [460, 560, 560];
-const DEPTH_X = [170, 250, 330];
+const NODE_WIDTHS = [460, 560, 560, 520];
+const DEPTH_X = [150, 230, 310, 390];
 
 /** Vertical cyber tree: root on top, trunk running down, branches
  *  stepping sideways into each node row by row. */
@@ -227,7 +224,7 @@ function layoutTree(root: TreeNode): { placed: PlacedNode[]; height: number } {
     const me: PlacedNode = {
       node,
       depth,
-      x: DEPTH_X[Math.min(depth, 2)],
+      x: DEPTH_X[Math.min(depth, 3)],
       y: 40 + row * TREE_ROW,
       index: row,
       parent,
@@ -241,19 +238,19 @@ function layoutTree(root: TreeNode): { placed: PlacedNode[]; height: number } {
 }
 
 function branchPath(parent: PlacedNode, child: PlacedNode): string {
+  // Organic root: leaves the parent, sways down like a growing root,
+  // then curls sideways into the child node.
   const trunkX = parent.x + 30;
-  const startY = parent.y + 20;
+  const startY = parent.y + 18;
   const endX = child.x - 8;
   const endY = child.y;
-  const r = 12;
-  if (endY - startY < r * 2) {
-    return `M ${trunkX} ${startY} L ${trunkX} ${endY} L ${endX} ${endY}`;
-  }
+  const drop = Math.max(endY - startY, 24);
+  const sway = (child.index % 2 === 0 ? 1 : -1) * Math.min(16, drop * 0.16);
   return [
     `M ${trunkX} ${startY}`,
-    `L ${trunkX} ${endY - r}`,
-    `Q ${trunkX} ${endY} ${trunkX + r} ${endY}`,
-    `L ${endX} ${endY}`,
+    `C ${trunkX + sway} ${startY + drop * 0.38},`,
+    `${endX - 64} ${endY - drop * 0.34},`,
+    `${endX} ${endY}`,
   ].join(' ');
 }
 
@@ -265,8 +262,8 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
       className="relative overflow-x-auto rounded-xl"
       style={{
         backgroundImage:
-          'linear-gradient(rgba(225,29,46,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(225,29,46,0.05) 1px, transparent 1px), radial-gradient(ellipse 60% 45% at 50% 0%, rgba(225,29,46,0.10), transparent 70%)',
-        backgroundSize: '34px 34px, 34px 34px, 100% 100%',
+          'radial-gradient(rgba(214,164,106,0.13) 1px, transparent 1.4px), radial-gradient(ellipse 55% 40% at 32% 0%, rgba(180,110,52,0.16), transparent 70%), radial-gradient(ellipse 45% 55% at 78% 100%, rgba(74,124,62,0.10), transparent 70%)',
+        backgroundSize: '26px 26px, 100% 100%, 100% 100%',
       }}
     >
       <div className="relative" style={{ width: TREE_WIDTH, height, minWidth: '100%' }}>
@@ -277,6 +274,13 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
           viewBox={`0 0 ${TREE_WIDTH} ${height}`}
           aria-hidden="true"
         >
+          <defs>
+            <linearGradient id="root-gradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#a9743f" />
+              <stop offset="55%" stopColor="#7c4a26" />
+              <stop offset="100%" stopColor="#c98d4e" />
+            </linearGradient>
+          </defs>
           {placed
             .filter((p) => p.parent)
             .map((p) => {
@@ -288,8 +292,8 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                   <motion.path
                     d={d}
                     fill="none"
-                    stroke="rgba(255,45,66,0.16)"
-                    strokeWidth="4"
+                    stroke="rgba(201,141,78,0.20)"
+                    strokeWidth={p.depth <= 1 ? 11 : 8}
                     strokeLinecap="round"
                     style={{ filter: 'blur(4px)' }}
                     initial={prefersReduced ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
@@ -300,17 +304,17 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                   <motion.path
                     d={d}
                     fill="none"
-                    stroke="rgba(255,77,88,0.85)"
-                    strokeWidth="1.6"
+                    stroke="url(#root-gradient)"
+                    strokeWidth={p.depth <= 1 ? 5.5 : p.depth === 2 ? 3.6 : 2.6}
                     strokeLinecap="round"
-                    style={{ filter: 'drop-shadow(0 0 5px rgba(255,45,66,0.65))' }}
+                    style={{ filter: 'drop-shadow(0 0 6px rgba(201,141,78,0.55))' }}
                     initial={prefersReduced ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
                     animate={{ pathLength: 1, opacity: 1 }}
                     transition={{ duration: prefersReduced ? 0.15 : 0.55, delay, ease: 'easeInOut' }}
                   />
                   {/* glow pulse travelling along the branch as it grows */}
                   {!prefersReduced && (
-                    <circle r="3.4" fill="#FFB3B9" opacity="0" style={{ filter: 'drop-shadow(0 0 7px rgba(255,77,88,0.95))' }}>
+                    <circle r="3.4" fill="#F2C894" opacity="0" style={{ filter: 'drop-shadow(0 0 8px rgba(242,200,148,0.95))' }}>
                       <animateMotion dur="0.55s" begin={`${delay}s`} fill="freeze" path={d} />
                       <animate
                         attributeName="opacity"
@@ -326,8 +330,8 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                     cx={p.x - 8}
                     cy={p.y}
                     r="3.4"
-                    fill="#FF4D58"
-                    style={{ filter: 'drop-shadow(0 0 6px rgba(255,45,66,0.9))' }}
+                    fill="#D9A45F"
+                    style={{ filter: 'drop-shadow(0 0 6px rgba(217,164,95,0.9))' }}
                     initial={{ opacity: 0, scale: 0 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: delay + (prefersReduced ? 0 : 0.42), duration: 0.22 }}
@@ -352,23 +356,24 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
             className={cn(
               'absolute flex items-center gap-2 border px-4 py-2.5 text-left transition-colors',
               p.depth === 0
-                ? 'border-[#E11D2E]/65 bg-[#E11D2E]/16 shadow-[0_0_26px_rgba(225,29,46,0.28)] hover:bg-[#E11D2E]/26'
-                : 'border-white/14 bg-[#101218]/92 shadow-[0_6px_20px_rgba(0,0,0,0.45)] hover:border-[#E11D2E]/55 hover:bg-[#171922] hover:shadow-[0_0_18px_rgba(225,29,46,0.22)]'
+                ? 'border-[#C98D4E]/70 bg-gradient-to-r from-[#3A2415] to-[#241610] shadow-[0_0_28px_rgba(180,110,52,0.30)] hover:from-[#472C19] hover:to-[#2C1B11]'
+                : 'border-[#8A5A33]/35 bg-[#171310]/94 shadow-[0_6px_20px_rgba(0,0,0,0.45)] hover:border-[#C98D4E]/65 hover:bg-[#1E1812] hover:shadow-[0_0_18px_rgba(180,110,52,0.25)]'
             )}
             style={{
               left: p.x,
               top: p.y,
-              width: NODE_WIDTHS[Math.min(p.depth, 2)],
+              width: NODE_WIDTHS[Math.min(p.depth, 3)],
               transform: 'translateY(-50%)',
-              clipPath:
-                'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)',
+              borderRadius: '999px 999px 999px 10px',
             }}
           >
             <span
               aria-hidden="true"
               className={cn(
                 'h-1.5 w-1.5 shrink-0 rotate-45',
-                p.depth === 0 ? 'bg-[#FF4D58] shadow-[0_0_8px_rgba(255,45,66,0.9)]' : 'bg-[#FF4D58]/70'
+                p.depth === 0
+                  ? 'bg-[#D9A45F] shadow-[0_0_9px_rgba(217,164,95,0.95)]'
+                  : 'bg-[#7FA95C] shadow-[0_0_7px_rgba(127,169,92,0.8)]'
               )}
             />
             <span
@@ -376,13 +381,13 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                 'min-w-0 flex-1 truncate',
                 p.depth === 0
                   ? 'font-display text-[15px] font-semibold text-[#F3F4F6]'
-                  : 'font-mono-tech text-[13px] text-[#E5E7EB]'
+                  : 'text-[13px] font-medium text-[#EDE6DA]'
               )}
             >
               {p.node.label}
             </span>
             {p.node.detail && (
-              <span className="shrink-0 font-mono-tech text-[10px] tracking-[0.06em] text-[#FF8A93]">
+              <span className="shrink-0 font-mono-tech text-[10px] tracking-[0.06em] text-[#D9A45F]">
                 {p.node.detail}
               </span>
             )}
@@ -422,21 +427,6 @@ export function OverviewSections({
 }: OverviewSectionsProps) {
   const [activeTree, setActiveTree] = useState<string | null>(null);
   const prefersReduced = useReducedMotion();
-
-  const totalBooks = books.filter((b) => b.section !== 'courses').length;
-  const totalCourses = books.filter((b) => b.section === 'courses').length;
-  const totalNotes = useMemo(
-    () => books.reduce((sum, b) => sum + b.notes.length, 0),
-    [books]
-  );
-  const windowsCount = useMemo(
-    () => commands.filter((c) => c.os === 'windows').length,
-    [commands]
-  );
-  const linuxCount = useMemo(
-    () => commands.filter((c) => c.os === 'linux').length,
-    [commands]
-  );
 
   const recentItems = useMemo<RecentItem[]>(() => {
     const items: RecentItem[] = [];
@@ -528,13 +518,13 @@ export function OverviewSections({
     };
   };
 
-  const commandTree = (label: string, os: 'windows' | 'linux'): TreeNode => {
+  const osBranch = (label: string, os: 'windows' | 'linux'): TreeNode => {
     const mine = commands.filter((c) => c.os === os);
     const categories = Array.from(
       new Set(mine.map((c) => c.category.trim() || 'GENERAL'))
     ).sort();
     return {
-      id: `root-${os}`,
+      id: `os-${os}`,
       label,
       detail: String(mine.length),
       onClick: () => onOpenTab('commands'),
@@ -563,35 +553,21 @@ export function OverviewSections({
     };
   };
 
+  const commandsTree: TreeNode = {
+    id: 'root-Commands',
+    label: 'Commands',
+    detail: String(commands.length),
+    onClick: () => onOpenTab('commands'),
+    children: [osBranch('Windows', 'windows'), osBranch('Linux', 'linux')],
+  };
+
   const booksOnly = books.filter((b) => b.section !== 'courses');
   const coursesOnly = books.filter((b) => b.section === 'courses');
   const booksWithNotes = books.filter((b) => b.notes.length > 0);
 
   const trees: Record<string, TreeNode> = {
-    Books: collectionTree('Books', booksOnly, 'No books yet'),
-    Courses: collectionTree('Courses', coursesOnly, 'No courses yet'),
-    Notes:
-      booksWithNotes.length === 1
-        ? bookNode(booksWithNotes[0])
-        : {
-            id: 'root-Notes',
-            label: 'Notes',
-            detail: String(totalNotes),
-            onClick: () => onOpenTab('my-research'),
-            children: booksWithNotes.length
-              ? capChildren(booksWithNotes.map(bookNode), 8, 'more', () =>
-                  onOpenTab('my-research')
-                )
-              : [
-                  {
-                    id: 'empty-Notes',
-                    label: 'No notes yet',
-                    onClick: () => onOpenTab('my-research'),
-                  },
-                ],
-          },
-    'Windows Commands': commandTree('Windows Commands', 'windows'),
-    'Linux Commands': commandTree('Linux Commands', 'linux'),
+    Books: collectionTree('Books', books, 'No books yet'),
+    Commands: commandsTree,
     Users: {
       id: 'root-Users',
       label: 'Users',
@@ -614,11 +590,8 @@ export function OverviewSections({
   };
 
   const stats = [
-    { label: 'Books', value: totalBooks, icon: BookOpen },
-    { label: 'Courses', value: totalCourses, icon: GraduationCap },
-    { label: 'Notes', value: totalNotes, icon: FileText },
-    { label: 'Windows Commands', value: windowsCount, icon: Monitor },
-    { label: 'Linux Commands', value: linuxCount, icon: Terminal },
+    { label: 'Books', value: books.length, icon: BookOpen },
+    { label: 'Commands', value: commands.length, icon: Terminal },
     { label: 'Users', value: userCount ?? users.length, icon: Users },
   ];
 
@@ -670,7 +643,7 @@ export function OverviewSections({
           </h2>
 
           <div onMouseLeave={() => setActiveTree(null)}>
-            <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {stats.map((stat, i) => {
                 const Icon = stat.icon;
                 const isActive = activeTree === stat.label;
@@ -725,7 +698,7 @@ export function OverviewSections({
                   transition={{ duration: prefersReduced ? 0.15 : 0.35, ease: [0.23, 1, 0.32, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="mt-4 rounded-2xl border border-[#E11D2E]/25 bg-[#0D0E12]/80 px-2 py-3">
+                  <div className="mt-4 rounded-2xl border border-[#8A5A33]/35 bg-[#0D0B09]/85 px-2 py-3">
                     <StatTree root={trees[activeTree]} prefersReduced={Boolean(prefersReduced)} />
                   </div>
                 </motion.div>
