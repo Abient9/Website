@@ -17,6 +17,7 @@ import { AmbientBackground } from '@/components/AmbientBackground';
 import { IntroOverlay } from '@/components/IntroOverlay';
 import { EntryModal } from '@/components/EntryModal';
 import { EntryDrawer } from '@/components/EntryDrawer';
+import { DownloadNotesButton } from '@/components/DownloadNotesButton';
 import { supabase } from '@/lib/supabase';
 import {
   createBookInDb,
@@ -934,6 +935,10 @@ export default function App() {
           onClose={() => setAddBookModal((prev) => ({ ...prev, open: false }))}
           onSave={handleSaveBook}
         />
+
+        {(activeTab === 'my-research' || activeTab === 'commands') && !showProfile && (
+          <DownloadNotesButton tab={activeTab} books={books} commands={commands} />
+        )}
 
         <ScoutChat currentTab={showProfile ? 'profile' : activeTab} />
 
