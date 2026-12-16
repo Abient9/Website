@@ -192,8 +192,8 @@ type RecentItem =
     };
 
 /* ------------------------------------------------------------------ */
-/* Hover tree for the stat cards: root -> branches -> leaves, drawn    */
-/* with animated SVG branch lines and clickable node pills.            */
+/* Vertical cyber hover tree for the stat cards: root on top, trunk    */
+/* running down, glowing circuit branches revealing node by node.      */
 /* ------------------------------------------------------------------ */
 
 interface TreeNode {
@@ -209,47 +209,66 @@ interface PlacedNode {
   depth: number;
   x: number;
   y: number;
+  index: number;
   parent?: PlacedNode;
 }
 
 const TREE_WIDTH = 1060;
-const TREE_ROW = 46;
-const NODE_WIDTHS = [240, 215, 225];
+const TREE_ROW = 48;
+const NODE_WIDTHS = [460, 560, 560];
+const DEPTH_X = [170, 250, 330];
 
-function layoutTree(root: TreeNode): { placed: PlacedNode[]; height: number; maxDepth: number } {
+/** Vertical cyber tree: root on top, trunk running down, branches
+ *  stepping sideways into each node row by row. */
+function layoutTree(root: TreeNode): { placed: PlacedNode[]; height: number } {
   const placed: PlacedNode[] = [];
-  let leafCursor = 0;
-  let maxDepth = 0;
-
-  const place = (node: TreeNode, depth: number, parent?: PlacedNode): PlacedNode => {
-    maxDepth = Math.max(maxDepth, depth);
-    const me: PlacedNode = { node, depth, x: 0, y: 0, parent };
+  let row = 0;
+  const place = (node: TreeNode, depth: number, parent?: PlacedNode) => {
+    const me: PlacedNode = {
+      node,
+      depth,
+      x: DEPTH_X[Math.min(depth, 2)],
+      y: 40 + row * TREE_ROW,
+      index: row,
+      parent,
+    };
+    row += 1;
     placed.push(me);
-    const kids = node.children ?? [];
-    if (!kids.length) {
-      me.y = leafCursor * TREE_ROW + TREE_ROW / 2;
-      leafCursor += 1;
-    } else {
-      const placedKids = kids.map((kid) => place(kid, depth + 1, me));
-      me.y = (placedKids[0].y + placedKids[placedKids.length - 1].y) / 2;
-    }
-    return me;
+    (node.children ?? []).forEach((kid) => place(kid, depth + 1, me));
   };
-
   place(root, 0);
-  const height = Math.max(leafCursor * TREE_ROW, 150) + 36;
-  const depthStep = maxDepth === 0 ? 0 : maxDepth === 1 ? 520 : (TREE_WIDTH - 265) / maxDepth;
-  placed.forEach((p) => {
-    p.x = 24 + p.depth * depthStep;
-    p.y += 18;
-  });
-  return { placed, height, maxDepth };
+  return { placed, height: 64 + row * TREE_ROW };
+}
+
+function branchPath(parent: PlacedNode, child: PlacedNode): string {
+  const trunkX = parent.x + 30;
+  const startY = parent.y + 20;
+  const endX = child.x - 8;
+  const endY = child.y;
+  const r = 12;
+  if (endY - startY < r * 2) {
+    return `M ${trunkX} ${startY} L ${trunkX} ${endY} L ${endX} ${endY}`;
+  }
+  return [
+    `M ${trunkX} ${startY}`,
+    `L ${trunkX} ${endY - r}`,
+    `Q ${trunkX} ${endY} ${trunkX + r} ${endY}`,
+    `L ${endX} ${endY}`,
+  ].join(' ');
 }
 
 function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: boolean }) {
   const { placed, height } = useMemo(() => layoutTree(root), [root]);
+  const stepDelay = prefersReduced ? 0 : 0.11;
   return (
-    <div className="overflow-x-auto">
+    <div
+      className="relative overflow-x-auto rounded-xl"
+      style={{
+        backgroundImage:
+          'linear-gradient(rgba(225,29,46,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(225,29,46,0.05) 1px, transparent 1px), radial-gradient(ellipse 60% 45% at 50% 0%, rgba(225,29,46,0.10), transparent 70%)',
+        backgroundSize: '34px 34px, 34px 34px, 100% 100%',
+      }}
+    >
       <div className="relative" style={{ width: TREE_WIDTH, height, minWidth: '100%' }}>
         <svg
           className="absolute inset-0"
@@ -261,80 +280,109 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
           {placed
             .filter((p) => p.parent)
             .map((p) => {
-              const parent = p.parent as PlacedNode;
-              const x1 = parent.x + NODE_WIDTHS[Math.min(parent.depth, 2)];
-              const y1 = parent.y;
-              const x2 = p.x;
-              const y2 = p.y;
-              const mid = (x1 + x2) / 2;
+              const d = branchPath(p.parent as PlacedNode, p);
+              const delay = p.index * stepDelay;
               return (
-                <motion.path
-                  key={`branch-${p.node.id}`}
-                  d={`M ${x1} ${y1} C ${mid} ${y1}, ${mid} ${y2}, ${x2} ${y2}`}
-                  fill="none"
-                  stroke="rgba(225,29,46,0.45)"
-                  strokeWidth="1.6"
-                  initial={prefersReduced ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{
-                    duration: prefersReduced ? 0.15 : 0.45,
-                    delay: prefersReduced ? 0 : p.depth * 0.14,
-                    ease: [0.23, 1, 0.32, 1],
-                  }}
-                />
+                <g key={`branch-${p.node.id}`}>
+                  {/* faint wide glow under the trace */}
+                  <motion.path
+                    d={d}
+                    fill="none"
+                    stroke="rgba(255,45,66,0.16)"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                    style={{ filter: 'blur(4px)' }}
+                    initial={prefersReduced ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 1 }}
+                    transition={{ duration: prefersReduced ? 0.15 : 0.55, delay, ease: 'easeInOut' }}
+                  />
+                  {/* bright circuit trace */}
+                  <motion.path
+                    d={d}
+                    fill="none"
+                    stroke="rgba(255,77,88,0.85)"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    style={{ filter: 'drop-shadow(0 0 5px rgba(255,45,66,0.65))' }}
+                    initial={prefersReduced ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 1 }}
+                    transition={{ duration: prefersReduced ? 0.15 : 0.55, delay, ease: 'easeInOut' }}
+                  />
+                  {/* glow pulse travelling along the branch as it grows */}
+                  {!prefersReduced && (
+                    <circle r="3.4" fill="#FFB3B9" opacity="0" style={{ filter: 'drop-shadow(0 0 7px rgba(255,77,88,0.95))' }}>
+                      <animateMotion dur="0.55s" begin={`${delay}s`} fill="freeze" path={d} />
+                      <animate
+                        attributeName="opacity"
+                        values="0;1;1;0.25"
+                        keyTimes="0;0.15;0.8;1"
+                        dur="0.55s"
+                        begin={`${delay}s`}
+                        fill="freeze"
+                      />
+                    </circle>
+                  )}
+                  <motion.circle
+                    cx={p.x - 8}
+                    cy={p.y}
+                    r="3.4"
+                    fill="#FF4D58"
+                    style={{ filter: 'drop-shadow(0 0 6px rgba(255,45,66,0.9))' }}
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: delay + (prefersReduced ? 0 : 0.42), duration: 0.22 }}
+                  />
+                </g>
               );
             })}
-          {placed.map((p) => (
-            <motion.circle
-              key={`dot-${p.node.id}`}
-              cx={p.x}
-              cy={p.y}
-              r="3.2"
-              fill="#FF4D58"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: prefersReduced ? 0 : p.depth * 0.14 + 0.1, duration: 0.2 }}
-            />
-          ))}
         </svg>
-        {placed.map((p, i) => (
+        {placed.map((p) => (
           <motion.button
             key={p.node.id}
             type="button"
             title={p.node.label}
             onClick={p.node.onClick}
-            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.82 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -14 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{
-              duration: 0.28,
-              delay: prefersReduced ? 0 : p.depth * 0.14 + Math.min(i, 14) * 0.018,
+              duration: 0.34,
+              delay: p.index * stepDelay + (p.depth === 0 ? 0 : 0.3),
               ease: [0.23, 1, 0.32, 1],
             }}
             className={cn(
-              'absolute flex -translate-y-1/2 items-center gap-2 rounded-full border px-3.5 py-2 text-left shadow-[0_6px_20px_rgba(0,0,0,0.45)] transition-colors',
+              'absolute flex items-center gap-2 border px-4 py-2.5 text-left transition-colors',
               p.depth === 0
-                ? 'border-[#E11D2E]/60 bg-[#E11D2E]/18 hover:bg-[#E11D2E]/28'
-                : 'border-white/14 bg-[#14161D] hover:border-[#E11D2E]/50 hover:bg-[#1A1C24]'
+                ? 'border-[#E11D2E]/65 bg-[#E11D2E]/16 shadow-[0_0_26px_rgba(225,29,46,0.28)] hover:bg-[#E11D2E]/26'
+                : 'border-white/14 bg-[#101218]/92 shadow-[0_6px_20px_rgba(0,0,0,0.45)] hover:border-[#E11D2E]/55 hover:bg-[#171922] hover:shadow-[0_0_18px_rgba(225,29,46,0.22)]'
             )}
             style={{
               left: p.x,
               top: p.y,
               width: NODE_WIDTHS[Math.min(p.depth, 2)],
               transform: 'translateY(-50%)',
+              clipPath:
+                'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)',
             }}
           >
+            <span
+              aria-hidden="true"
+              className={cn(
+                'h-1.5 w-1.5 shrink-0 rotate-45',
+                p.depth === 0 ? 'bg-[#FF4D58] shadow-[0_0_8px_rgba(255,45,66,0.9)]' : 'bg-[#FF4D58]/70'
+              )}
+            />
             <span
               className={cn(
                 'min-w-0 flex-1 truncate',
                 p.depth === 0
-                  ? 'font-display text-sm font-semibold text-[#F3F4F6]'
-                  : 'text-[13px] font-medium text-[#E5E7EB]'
+                  ? 'font-display text-[15px] font-semibold text-[#F3F4F6]'
+                  : 'font-mono-tech text-[13px] text-[#E5E7EB]'
               )}
             >
               {p.node.label}
             </span>
             {p.node.detail && (
-              <span className="shrink-0 font-mono-tech text-[10px] text-[#9CA3B0]">
+              <span className="shrink-0 font-mono-tech text-[10px] tracking-[0.06em] text-[#FF8A93]">
                 {p.node.detail}
               </span>
             )}
