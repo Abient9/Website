@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   AlignCenter,
+  AlignJustify,
   AlignLeft,
   AlignRight,
   Bold,
@@ -14,6 +15,8 @@ import {
   Redo2,
   RemoveFormatting,
   Strikethrough,
+  Subscript,
+  Superscript,
   Underline,
   Undo2,
 } from 'lucide-react';
@@ -67,6 +70,16 @@ export function RichTextEditor({
   const [block, setBlock] = useState<BlockStyle>('p');
   const [fontStack, setFontStack] = useState(RICH_TEXT_FONTS[0].stack);
   const [fontSizePt, setFontSizePt] = useState(12);
+  const [lineHeight, setLineHeight] = useState('1.625');
+  // Own undo/redo history. The browser's native undo stack gets corrupted
+  // when toolbar actions rewrite the DOM (font/size normalisation), which
+  // could duplicate text on Ctrl+Z, so history is tracked here instead.
+  const suppressHistoryRef = useRef(false);
+  const historyRef = useRef<{ undo: string[]; redo: string[]; current: string }>({
+    undo: [],
+    redo: [],
+    current: '',
+  });
   const [active, setActive] = useState<Record<string, boolean>>({});
 
   // Seed the editable area once; afterwards only sync external changes
@@ -77,22 +90,71 @@ export function RichTextEditor({
     if (lastEmittedRef.current === null) {
       el.innerHTML = contentToHtml(value);
       lastEmittedRef.current = value;
+      historyRef.current = { undo: [], redo: [], current: el.innerHTML };
       setEmpty(isRichTextEmpty(el.innerHTML));
       if (autoFocus) el.focus();
     } else if (value !== lastEmittedRef.current && document.activeElement !== el) {
       el.innerHTML = contentToHtml(value);
       lastEmittedRef.current = value;
+      historyRef.current = { undo: [], redo: [], current: el.innerHTML };
       setEmpty(isRichTextEmpty(el.innerHTML));
     }
   }, [value, autoFocus]);
 
-  const emit = () => {
+  const emit = (recordHistory = true) => {
     const el = editorRef.current;
     if (!el) return;
     const html = isRichTextEmpty(el.innerHTML) ? '' : el.innerHTML;
     lastEmittedRef.current = html;
     setEmpty(html === '');
+    if (recordHistory && !suppressHistoryRef.current) {
+      const h = historyRef.current;
+      if (html !== h.current) {
+        h.undo.push(h.current);
+        if (h.undo.length > 200) h.undo.shift();
+        h.redo = [];
+        h.current = html;
+      }
+    }
     onChange(html);
+  };
+
+  const restoreHistory = (html: string) => {
+    const el = editorRef.current;
+    if (!el) return;
+    el.innerHTML = html;
+    lastEmittedRef.current = html;
+    setEmpty(isRichTextEmpty(html));
+    onChange(html);
+    el.focus();
+    // Put the caret at the end of the restored content.
+    const sel = window.getSelection();
+    if (sel) {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      range.collapse(false);
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+    refreshToolbar();
+  };
+
+  const undo = () => {
+    const h = historyRef.current;
+    const prev = h.undo.pop();
+    if (prev === undefined) return;
+    h.redo.push(h.current);
+    h.current = prev;
+    restoreHistory(prev);
+  };
+
+  const redo = () => {
+    const h = historyRef.current;
+    const next = h.redo.pop();
+    if (next === undefined) return;
+    h.undo.push(h.current);
+    h.current = next;
+    restoreHistory(next);
   };
 
   const refreshToolbar = () => {
@@ -105,15 +167,40 @@ export function RichTextEditor({
       );
       const sel = window.getSelection();
       const anchor = sel?.anchorNode;
-      const anchorEl =
+      let anchorEl: HTMLElement | null =
         anchor?.nodeType === Node.ELEMENT_NODE
           ? (anchor as HTMLElement)
-          : anchor?.parentElement;
+          : anchor?.parentElement ?? null;
+      // Selection anchored on a block element: descend to the text inside.
+      if (anchorEl && anchor?.nodeType === Node.ELEMENT_NODE) {
+        const child = anchor.childNodes[sel?.anchorOffset ?? 0];
+        if (child) {
+          anchorEl =
+            child.nodeType === Node.ELEMENT_NODE
+              ? (child as HTMLElement)
+              : child.parentElement;
+        }
+      }
       if (anchorEl && editorRef.current?.contains(anchorEl)) {
+        // Inline styles on the element or its ancestors win over the
+        // block's computed style (a sized span inside a paragraph).
+        let sizePt: number | null = null;
+        let family: string | null = null;
+        let node: HTMLElement | null = anchorEl;
+        while (node && node !== editorRef.current) {
+          if (sizePt === null && node.style?.fontSize) {
+            const m = node.style.fontSize.match(/^(\d+(?:\.\d+)?)(pt|px)$/);
+            if (m) sizePt = m[2] === 'px' ? parseFloat(m[1]) * 0.75 : parseFloat(m[1]);
+          }
+          if (!family && node.style?.fontFamily) family = node.style.fontFamily;
+          if (sizePt !== null && family) break;
+          node = node.parentElement;
+        }
         const cs = window.getComputedStyle(anchorEl);
-        const pt = Math.round(parseFloat(cs.fontSize) * 0.75);
-        if (RICH_TEXT_FONT_SIZES_PT.includes(pt)) setFontSizePt(pt);
-        const firstFamily = cs.fontFamily
+        if (sizePt === null) sizePt = parseFloat(cs.fontSize) * 0.75;
+        const rounded = Math.round(sizePt);
+        if (RICH_TEXT_FONT_SIZES_PT.includes(rounded)) setFontSizePt(rounded);
+        const firstFamily = (family || cs.fontFamily)
           .split(',')[0]
           .trim()
           .replace(/^["']|["']$/g, '')
@@ -127,6 +214,10 @@ export function RichTextEditor({
               .toLowerCase() === firstFamily
         );
         if (match) setFontStack(match.stack);
+        const blockEl = anchorEl.closest('p,h1,h2,h3,blockquote,pre,li');
+        if (blockEl instanceof HTMLElement && blockEl.style.lineHeight) {
+          setLineHeight(blockEl.style.lineHeight);
+        }
       }
       setActive({
         bold: document.queryCommandState('bold'),
@@ -138,6 +229,9 @@ export function RichTextEditor({
         justifyLeft: document.queryCommandState('justifyLeft'),
         justifyCenter: document.queryCommandState('justifyCenter'),
         justifyRight: document.queryCommandState('justifyRight'),
+        justifyFull: document.queryCommandState('justifyFull'),
+        superscript: document.queryCommandState('superscript'),
+        subscript: document.queryCommandState('subscript'),
       });
     } catch {
       /* queryCommand* can throw when there is no selection; ignore. */
@@ -149,7 +243,7 @@ export function RichTextEditor({
     return () => document.removeEventListener('selectionchange', refreshToolbar);
   }, []);
 
-  const exec = (command: string, arg?: string) => {
+  const exec = (command: string, arg?: string, recordHistory = true) => {
     const el = editorRef.current;
     if (!el) return;
     el.focus();
@@ -159,7 +253,7 @@ export function RichTextEditor({
       /* not supported everywhere */
     }
     document.execCommand(command, false, arg);
-    emit();
+    emit(recordHistory);
     refreshToolbar();
   };
 
@@ -188,6 +282,24 @@ export function RichTextEditor({
       }
       span.innerHTML = font.innerHTML;
       font.replaceWith(span);
+      // A new size/font overrides any older one nested inside it, so
+      // repeated changes don't pile up spans.
+      span.querySelectorAll('span').forEach((inner) => {
+        if (span.style.fontSize) inner.style.fontSize = '';
+        if (span.style.fontFamily) inner.style.fontFamily = '';
+        if (!inner.getAttribute('style')) {
+          inner.replaceWith(...Array.from(inner.childNodes));
+        }
+      });
+    });
+    // Some browsers write keyword sizes on spans instead of <font> tags.
+    const keywordPt: Record<string, number> = {
+      'xx-small': 7.5, 'x-small': 9, small: 10, medium: 12,
+      large: 14, 'x-large': 18, 'xx-large': 24, 'xxx-large': 36,
+    };
+    el.querySelectorAll('span').forEach((span) => {
+      const kw = keywordPt[span.style.fontSize];
+      if (kw) span.style.fontSize = `${pendingSizePt ?? kw}pt`;
     });
   };
 
@@ -217,8 +329,12 @@ export function RichTextEditor({
   const applyFontFamily = (stack: string) => {
     setFontStack(stack);
     if (insertStyledSpan({ fontFamily: stack })) return;
-    exec('fontName', stack);
+    // execCommand fires an input event with the intermediate <font> tag
+    // state; keep that out of history so undo is one clean step.
+    suppressHistoryRef.current = true;
+    exec('fontName', stack, false);
     normalizeFontTags();
+    suppressHistoryRef.current = false;
     emit();
   };
 
@@ -227,9 +343,40 @@ export function RichTextEditor({
     if (insertStyledSpan({ fontSize: `${pt}pt` })) return;
     // execCommand only knows sizes 1-7; apply 7 as a marker, then
     // rewrite those tags to the exact Word-style point size.
-    exec('fontSize', '7');
+    suppressHistoryRef.current = true;
+    exec('fontSize', '7', false);
     normalizeFontTags(pt);
+    suppressHistoryRef.current = false;
     emit();
+  };
+
+  const applyLineHeight = (value: string) => {
+    setLineHeight(value);
+    const el = editorRef.current;
+    const sel = window.getSelection();
+    if (!el || !sel || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    const blockOf = (node: Node) =>
+      (node.nodeType === Node.ELEMENT_NODE
+        ? (node as HTMLElement)
+        : node.parentElement
+      )?.closest('p,h1,h2,h3,blockquote,pre,li');
+    const startBlock = blockOf(range.startContainer);
+    const endBlock =
+      range.endOffset === 0 ? startBlock : blockOf(range.endContainer);
+    const all = Array.from(el.querySelectorAll('p,h1,h2,h3,blockquote,pre,li'));
+    const from = startBlock ? all.indexOf(startBlock as HTMLElement) : -1;
+    const to = endBlock ? all.indexOf(endBlock as HTMLElement) : -1;
+    const blocks =
+      from >= 0 && to >= from ? all.slice(from, to + 1) : startBlock ? [startBlock] : [];
+    const targets = blocks.length
+      ? blocks
+      : [el.querySelector('p,h1,h2,h3,blockquote,pre,li')].filter(Boolean);
+    targets.forEach((b) => {
+      (b as HTMLElement).style.lineHeight = value;
+    });
+    emit();
+    el.focus();
   };
 
   const applyLink = () => {
@@ -330,6 +477,8 @@ export function RichTextEditor({
         {toolBtn('Italic (Ctrl+I)', <Italic className="h-4 w-4" />, () => exec('italic'), active.italic)}
         {toolBtn('Underline (Ctrl+U)', <Underline className="h-4 w-4" />, () => exec('underline'), active.underline)}
         {toolBtn('Strikethrough', <Strikethrough className="h-4 w-4" />, () => exec('strikeThrough'), active.strikeThrough)}
+        {toolBtn('Superscript', <Superscript className="h-4 w-4" />, () => exec('superscript'), active.superscript)}
+        {toolBtn('Subscript', <Subscript className="h-4 w-4" />, () => exec('subscript'), active.subscript)}
         {divider}
         {toolBtn('Bullet list', <List className="h-4 w-4" />, () => exec('insertUnorderedList'), active.insertUnorderedList)}
         {toolBtn('Numbered list', <ListOrdered className="h-4 w-4" />, () => exec('insertOrderedList'), active.insertOrderedList)}
@@ -340,6 +489,20 @@ export function RichTextEditor({
         {toolBtn('Align left', <AlignLeft className="h-4 w-4" />, () => exec('justifyLeft'), active.justifyLeft)}
         {toolBtn('Align center', <AlignCenter className="h-4 w-4" />, () => exec('justifyCenter'), active.justifyCenter)}
         {toolBtn('Align right', <AlignRight className="h-4 w-4" />, () => exec('justifyRight'), active.justifyRight)}
+        {toolBtn('Justify', <AlignJustify className="h-4 w-4" />, () => exec('justifyFull'), active.justifyFull)}
+        <select
+          aria-label="Line spacing"
+          title="Line spacing"
+          value={lineHeight}
+          onChange={(e) => applyLineHeight(e.target.value)}
+          className="h-8 w-[64px] shrink-0 rounded-lg border border-white/12 bg-[#14161D] px-1.5 text-xs text-[#F3F4F6] focus:border-[#E11D2E]/60 focus:outline-none"
+        >
+          <option value="1">1.0</option>
+          <option value="1.15">1.15</option>
+          <option value="1.5">1.5</option>
+          <option value="1.625">1.6</option>
+          <option value="2">2.0</option>
+        </select>
         {divider}
         <label
           title="Text colour"
@@ -371,8 +534,8 @@ export function RichTextEditor({
           />
         </label>
         {divider}
-        {toolBtn('Undo (Ctrl+Z)', <Undo2 className="h-4 w-4" />, () => exec('undo'))}
-        {toolBtn('Redo (Ctrl+Y)', <Redo2 className="h-4 w-4" />, () => exec('redo'))}
+        {toolBtn('Undo (Ctrl+Z)', <Undo2 className="h-4 w-4" />, undo)}
+        {toolBtn('Redo (Ctrl+Y)', <Redo2 className="h-4 w-4" />, redo)}
         {toolBtn('Clear formatting', <RemoveFormatting className="h-4 w-4" />, () => {
           exec('removeFormat');
           applyBlock('p');
@@ -400,6 +563,17 @@ export function RichTextEditor({
           onInput={() => {
             emit();
             refreshToolbar();
+          }}
+          onKeyDown={(e) => {
+            const mod = e.ctrlKey || e.metaKey;
+            if (mod && e.key.toLowerCase() === 'z') {
+              e.preventDefault();
+              if (e.shiftKey) redo();
+              else undo();
+            } else if (mod && e.key.toLowerCase() === 'y') {
+              e.preventDefault();
+              redo();
+            }
           }}
           onKeyUp={refreshToolbar}
           onMouseUp={refreshToolbar}

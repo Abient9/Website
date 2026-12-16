@@ -15,7 +15,7 @@ const ALLOWED_TAGS = new Set([
   'P', 'DIV', 'BR', 'H1', 'H2', 'H3', 'H4',
   'STRONG', 'B', 'EM', 'I', 'U', 'S', 'STRIKE', 'DEL',
   'UL', 'OL', 'LI', 'BLOCKQUOTE', 'PRE', 'CODE',
-  'A', 'SPAN', 'FONT', 'HR',
+  'A', 'SPAN', 'FONT', 'HR', 'SUP', 'SUB',
 ]);
 
 /** Tags removed together with everything inside them. */
@@ -121,11 +121,35 @@ function safeStyle(style: string): string {
       const family = safeFontFamily(rawValue);
       if (family) kept.push(`font-family: ${family}`);
     } else if (prop === 'font-size') {
-      const m = value.match(/^(\d+(?:\.\d+)?)(pt|px)$/);
+      // Some browsers write keyword/em/% sizes (e.g. Firefox writes
+      // xxx-large for the biggest execCommand size). Convert everything
+      // to points so a big size can never be silently dropped on save.
+      const keywords: Record<string, number> = {
+        'xx-small': 7.5, 'x-small': 9, small: 10, medium: 12,
+        large: 14, 'x-large': 18, 'xx-large': 24, 'xxx-large': 36,
+        smaller: 10, larger: 14,
+      };
+      let pt: number | null = keywords[value] ?? null;
+      const m = value.match(/^(\d+(?:\.\d+)?)(pt|px|em|rem|%)$/);
       if (m) {
         const size = parseFloat(m[1]);
-        const pt = m[2] === 'px' ? size * 0.75 : size;
-        if (pt >= 6 && pt <= 96) kept.push(`font-size: ${size}${m[2]}`);
+        pt =
+          m[2] === 'px' ? size * 0.75
+          : m[2] === 'pt' ? size
+          : m[2] === '%' ? (size / 100) * 12
+          : size * 12;
+      }
+      if (pt !== null && pt >= 6 && pt <= 96) {
+        kept.push(`font-size: ${Math.round(pt * 10) / 10}pt`);
+      }
+    } else if (prop === 'line-height') {
+      const m = value.match(/^(\d+(?:\.\d+)?)(%|em)?$/);
+      if (m) {
+        const n = parseFloat(m[1]);
+        const ratio = m[2] === '%' ? n / 100 : n;
+        if (ratio >= 0.8 && ratio <= 3) {
+          kept.push(`line-height: ${Math.round(ratio * 100) / 100}`);
+        }
       }
     }
   }
