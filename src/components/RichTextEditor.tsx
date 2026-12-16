@@ -18,7 +18,12 @@ import {
   Undo2,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { contentToHtml, isRichTextEmpty } from '@/lib/richText';
+import {
+  RICH_TEXT_FONT_SIZES_PT,
+  RICH_TEXT_FONTS,
+  contentToHtml,
+  isRichTextEmpty,
+} from '@/lib/richText';
 
 interface RichTextEditorProps {
   /** Stored content: rich HTML from this editor, or legacy plain text. */
@@ -60,6 +65,8 @@ export function RichTextEditor({
   const lastEmittedRef = useRef<string | null>(null);
   const [empty, setEmpty] = useState(() => isRichTextEmpty(value));
   const [block, setBlock] = useState<BlockStyle>('p');
+  const [fontStack, setFontStack] = useState(RICH_TEXT_FONTS[0].stack);
+  const [fontSizePt, setFontSizePt] = useState(12);
   const [active, setActive] = useState<Record<string, boolean>>({});
 
   // Seed the editable area once; afterwards only sync external changes
@@ -96,6 +103,31 @@ export function RichTextEditor({
       setBlock(
         (BLOCK_OPTIONS.some((o) => o.value === fmt) ? fmt : 'p') as BlockStyle
       );
+      const sel = window.getSelection();
+      const anchor = sel?.anchorNode;
+      const anchorEl =
+        anchor?.nodeType === Node.ELEMENT_NODE
+          ? (anchor as HTMLElement)
+          : anchor?.parentElement;
+      if (anchorEl && editorRef.current?.contains(anchorEl)) {
+        const cs = window.getComputedStyle(anchorEl);
+        const pt = Math.round(parseFloat(cs.fontSize) * 0.75);
+        if (RICH_TEXT_FONT_SIZES_PT.includes(pt)) setFontSizePt(pt);
+        const firstFamily = cs.fontFamily
+          .split(',')[0]
+          .trim()
+          .replace(/^["']|["']$/g, '')
+          .toLowerCase();
+        const match = RICH_TEXT_FONTS.find(
+          (f) =>
+            f.stack
+              .split(',')[0]
+              .trim()
+              .replace(/^["']|["']$/g, '')
+              .toLowerCase() === firstFamily
+        );
+        if (match) setFontStack(match.stack);
+      }
       setActive({
         bold: document.queryCommandState('bold'),
         italic: document.queryCommandState('italic'),
@@ -134,6 +166,70 @@ export function RichTextEditor({
   const applyBlock = (next: BlockStyle) => {
     setBlock(next);
     exec('formatBlock', next === 'p' ? 'p' : next);
+  };
+
+  // Browsers emit legacy <font> tags for fontName/fontSize; convert them
+  // to clean spans with inline styles so saved HTML stays tidy.
+  const normalizeFontTags = (pendingSizePt?: number) => {
+    const el = editorRef.current;
+    if (!el) return;
+    el.querySelectorAll('font').forEach((font) => {
+      const span = document.createElement('span');
+      const face = font.getAttribute('face');
+      const color = font.getAttribute('color');
+      const size = font.getAttribute('size');
+      if (face) span.style.fontFamily = face;
+      if (color) span.style.color = color;
+      if (size === '7' && pendingSizePt) {
+        span.style.fontSize = `${pendingSizePt}pt`;
+      } else if (size) {
+        const legacyPt = [8, 10, 12, 14, 18, 24, 36][Number(size) - 1];
+        if (legacyPt) span.style.fontSize = `${legacyPt}pt`;
+      }
+      span.innerHTML = font.innerHTML;
+      font.replaceWith(span);
+    });
+  };
+
+  // With a collapsed cursor (no text selected), insert a styled span and
+  // put the caret inside it, so the next typed words use the new
+  // font/size. The zero-width space is stripped again when saving.
+  const insertStyledSpan = (style: Partial<CSSStyleDeclaration>): boolean => {
+    const el = editorRef.current;
+    const sel = window.getSelection();
+    if (!el || !sel || sel.rangeCount === 0 || !sel.isCollapsed) return false;
+    const range = sel.getRangeAt(0);
+    if (!el.contains(range.startContainer)) return false;
+    el.focus();
+    const span = document.createElement('span');
+    Object.assign(span.style, style);
+    span.textContent = '\u200b';
+    range.insertNode(span);
+    const caret = document.createRange();
+    caret.setStart(span.firstChild as Node, 1);
+    caret.collapse(true);
+    sel.removeAllRanges();
+    sel.addRange(caret);
+    emit();
+    return true;
+  };
+
+  const applyFontFamily = (stack: string) => {
+    setFontStack(stack);
+    if (insertStyledSpan({ fontFamily: stack })) return;
+    exec('fontName', stack);
+    normalizeFontTags();
+    emit();
+  };
+
+  const applyFontSize = (pt: number) => {
+    setFontSizePt(pt);
+    if (insertStyledSpan({ fontSize: `${pt}pt` })) return;
+    // execCommand only knows sizes 1-7; apply 7 as a marker, then
+    // rewrite those tags to the exact Word-style point size.
+    exec('fontSize', '7');
+    normalizeFontTags(pt);
+    emit();
   };
 
   const applyLink = () => {
@@ -199,6 +295,33 @@ export function RichTextEditor({
           {BLOCK_OPTIONS.map((o) => (
             <option key={o.value} value={o.value}>
               {o.label}
+            </option>
+          ))}
+        </select>
+        <select
+          aria-label="Font"
+          title="Font"
+          value={fontStack}
+          onChange={(e) => applyFontFamily(e.target.value)}
+          className="h-8 max-w-[150px] shrink-0 rounded-lg border border-white/12 bg-[#14161D] px-2 text-xs text-[#F3F4F6] focus:border-[#E11D2E]/60 focus:outline-none"
+          style={{ fontFamily: fontStack }}
+        >
+          {RICH_TEXT_FONTS.map((f) => (
+            <option key={f.label} value={f.stack} style={{ fontFamily: f.stack }}>
+              {f.label}
+            </option>
+          ))}
+        </select>
+        <select
+          aria-label="Text size"
+          title="Text size (points)"
+          value={fontSizePt}
+          onChange={(e) => applyFontSize(Number(e.target.value))}
+          className="h-8 w-[68px] shrink-0 rounded-lg border border-white/12 bg-[#14161D] px-2 text-xs text-[#F3F4F6] focus:border-[#E11D2E]/60 focus:outline-none"
+        >
+          {RICH_TEXT_FONT_SIZES_PT.map((pt) => (
+            <option key={pt} value={pt}>
+              {pt} pt
             </option>
           ))}
         </select>
