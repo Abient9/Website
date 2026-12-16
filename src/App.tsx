@@ -36,6 +36,7 @@ import {
   updateCommandInDb,
   updateNoteInDb,
   type UserProfile,
+  type UserSummary,
 } from '@/lib/vaultApi';
 import {
   COMMANDS_STORAGE_KEY,
@@ -143,6 +144,7 @@ export default function App() {
   const [books, setBooks] = useState<BookEntry[]>([]);
   const [commands, setCommands] = useState<CommandEntry[]>([]);
   const [userCount, setUserCount] = useState<number>(0);
+  const [userSummaries, setUserSummaries] = useState<UserSummary[]>([]);
   const [vaultLoading, setVaultLoading] = useState(false);
   const [vaultError, setVaultError] = useState<string | null>(null);
 
@@ -184,6 +186,7 @@ export default function App() {
       setBooks(vault.books);
       setCommands(vault.commands);
       setUserCount(allUsers.length);
+      setUserSummaries(allUsers);
 
       const importedKey = `cybervault-imported-v1-${userId}`;
       if (!localStorage.getItem(importedKey) && hasLocalVaultData()) {
@@ -799,8 +802,10 @@ export default function App() {
                     books={books}
                     commands={commands}
                     userCount={userCount}
+                    users={userSummaries}
                     onOpenTab={handleSelectTab}
                     onOpenBook={handleOpenBook}
+                    onSelectUser={handleSelectUser}
                   />
                 </motion.div>
               )}

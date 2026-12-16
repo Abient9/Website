@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   BookOpen,
@@ -16,13 +16,16 @@ import {
 import { cn } from '@/lib/utils';
 import type { VaultTabId } from '@/components/Navbar';
 import type { BookEntry, CommandEntry } from '@/data/vaultData';
+import type { UserSummary } from '@/lib/vaultApi';
 
 interface OverviewSectionsProps {
   books: BookEntry[];
   commands: CommandEntry[];
   userCount?: number;
+  users?: UserSummary[];
   onOpenTab: (tab: VaultTabId) => void;
   onOpenBook: (book: BookEntry, expandedNoteId?: string | null) => void;
+  onSelectUser?: (name: string) => void;
 }
 
 const SECURITY_TIPS = [
@@ -188,13 +191,188 @@ type RecentItem =
       updatedAt: string;
     };
 
+/* ------------------------------------------------------------------ */
+/* Hover tree for the stat cards: root -> branches -> leaves, drawn    */
+/* with animated SVG branch lines and clickable node pills.            */
+/* ------------------------------------------------------------------ */
+
+interface TreeNode {
+  id: string;
+  label: string;
+  detail?: string;
+  children?: TreeNode[];
+  onClick?: () => void;
+}
+
+interface PlacedNode {
+  node: TreeNode;
+  depth: number;
+  x: number;
+  y: number;
+  parent?: PlacedNode;
+}
+
+const TREE_WIDTH = 1060;
+const TREE_ROW = 46;
+const NODE_WIDTHS = [240, 215, 225];
+
+function layoutTree(root: TreeNode): { placed: PlacedNode[]; height: number; maxDepth: number } {
+  const placed: PlacedNode[] = [];
+  let leafCursor = 0;
+  let maxDepth = 0;
+
+  const place = (node: TreeNode, depth: number, parent?: PlacedNode): PlacedNode => {
+    maxDepth = Math.max(maxDepth, depth);
+    const me: PlacedNode = { node, depth, x: 0, y: 0, parent };
+    placed.push(me);
+    const kids = node.children ?? [];
+    if (!kids.length) {
+      me.y = leafCursor * TREE_ROW + TREE_ROW / 2;
+      leafCursor += 1;
+    } else {
+      const placedKids = kids.map((kid) => place(kid, depth + 1, me));
+      me.y = (placedKids[0].y + placedKids[placedKids.length - 1].y) / 2;
+    }
+    return me;
+  };
+
+  place(root, 0);
+  const height = Math.max(leafCursor * TREE_ROW, 150) + 36;
+  const depthStep = maxDepth === 0 ? 0 : maxDepth === 1 ? 520 : (TREE_WIDTH - 265) / maxDepth;
+  placed.forEach((p) => {
+    p.x = 24 + p.depth * depthStep;
+    p.y += 18;
+  });
+  return { placed, height, maxDepth };
+}
+
+function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: boolean }) {
+  const { placed, height } = useMemo(() => layoutTree(root), [root]);
+  return (
+    <div className="overflow-x-auto">
+      <div className="relative" style={{ width: TREE_WIDTH, height, minWidth: '100%' }}>
+        <svg
+          className="absolute inset-0"
+          width={TREE_WIDTH}
+          height={height}
+          viewBox={`0 0 ${TREE_WIDTH} ${height}`}
+          aria-hidden="true"
+        >
+          {placed
+            .filter((p) => p.parent)
+            .map((p) => {
+              const parent = p.parent as PlacedNode;
+              const x1 = parent.x + NODE_WIDTHS[Math.min(parent.depth, 2)];
+              const y1 = parent.y;
+              const x2 = p.x;
+              const y2 = p.y;
+              const mid = (x1 + x2) / 2;
+              return (
+                <motion.path
+                  key={`branch-${p.node.id}`}
+                  d={`M ${x1} ${y1} C ${mid} ${y1}, ${mid} ${y2}, ${x2} ${y2}`}
+                  fill="none"
+                  stroke="rgba(225,29,46,0.45)"
+                  strokeWidth="1.6"
+                  initial={prefersReduced ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{
+                    duration: prefersReduced ? 0.15 : 0.45,
+                    delay: prefersReduced ? 0 : p.depth * 0.14,
+                    ease: [0.23, 1, 0.32, 1],
+                  }}
+                />
+              );
+            })}
+          {placed.map((p) => (
+            <motion.circle
+              key={`dot-${p.node.id}`}
+              cx={p.x}
+              cy={p.y}
+              r="3.2"
+              fill="#FF4D58"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: prefersReduced ? 0 : p.depth * 0.14 + 0.1, duration: 0.2 }}
+            />
+          ))}
+        </svg>
+        {placed.map((p, i) => (
+          <motion.button
+            key={p.node.id}
+            type="button"
+            title={p.node.label}
+            onClick={p.node.onClick}
+            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.82 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{
+              duration: 0.28,
+              delay: prefersReduced ? 0 : p.depth * 0.14 + Math.min(i, 14) * 0.018,
+              ease: [0.23, 1, 0.32, 1],
+            }}
+            className={cn(
+              'absolute flex -translate-y-1/2 items-center gap-2 rounded-full border px-3.5 py-2 text-left shadow-[0_6px_20px_rgba(0,0,0,0.45)] transition-colors',
+              p.depth === 0
+                ? 'border-[#E11D2E]/60 bg-[#E11D2E]/18 hover:bg-[#E11D2E]/28'
+                : 'border-white/14 bg-[#14161D] hover:border-[#E11D2E]/50 hover:bg-[#1A1C24]'
+            )}
+            style={{
+              left: p.x,
+              top: p.y,
+              width: NODE_WIDTHS[Math.min(p.depth, 2)],
+              transform: 'translateY(-50%)',
+            }}
+          >
+            <span
+              className={cn(
+                'min-w-0 flex-1 truncate',
+                p.depth === 0
+                  ? 'font-display text-sm font-semibold text-[#F3F4F6]'
+                  : 'text-[13px] font-medium text-[#E5E7EB]'
+              )}
+            >
+              {p.node.label}
+            </span>
+            {p.node.detail && (
+              <span className="shrink-0 font-mono-tech text-[10px] text-[#9CA3B0]">
+                {p.node.detail}
+              </span>
+            )}
+          </motion.button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Cap a branch list so huge vaults stay readable; overflow links onward. */
+function capChildren(
+  children: TreeNode[],
+  cap: number,
+  moreLabel: string,
+  onMore?: () => void
+): TreeNode[] {
+  if (children.length <= cap) return children;
+  return [
+    ...children.slice(0, cap),
+    {
+      id: `more-${moreLabel}`,
+      label: `+${children.length - cap} more ${moreLabel}`,
+      onClick: onMore,
+    },
+  ];
+}
+
 export function OverviewSections({
   books,
   commands,
   userCount,
+  users = [],
   onOpenTab,
   onOpenBook,
+  onSelectUser,
 }: OverviewSectionsProps) {
+  const [activeTree, setActiveTree] = useState<string | null>(null);
   const prefersReduced = useReducedMotion();
 
   const totalBooks = books.filter((b) => b.section !== 'courses').length;
@@ -257,13 +435,143 @@ export function OverviewSections({
         transition: { duration: 0.45, ease: [0.23, 1, 0.32, 1] as const },
       };
 
+  const bookNode = (book: BookEntry): TreeNode => ({
+    id: `book-${book.id}`,
+    label: book.title,
+    detail: `${book.notes.length} note${book.notes.length === 1 ? '' : 's'}`,
+    onClick: () => {
+      onOpenTab('my-research');
+      onOpenBook(book, null);
+    },
+    children: capChildren(
+      book.notes.map((note) => ({
+        id: `note-${note.id}`,
+        label: note.title,
+        onClick: () => {
+          onOpenTab('my-research');
+          onOpenBook(book, note.id);
+        },
+      })),
+      12,
+      'notes',
+      () => {
+        onOpenTab('my-research');
+        onOpenBook(book, null);
+      }
+    ),
+  });
+
+  // Root -> items -> their notes. With a single item, the item itself
+  // becomes the root (its name first) and branches straight to its notes.
+  const collectionTree = (
+    rootLabel: string,
+    items: BookEntry[],
+    emptyLabel: string
+  ): TreeNode => {
+    if (items.length === 1) return bookNode(items[0]);
+    return {
+      id: `root-${rootLabel}`,
+      label: rootLabel,
+      detail: String(items.length),
+      onClick: () => onOpenTab('my-research'),
+      children: items.length
+        ? capChildren(items.map(bookNode), 8, 'more', () => onOpenTab('my-research'))
+        : [{ id: `empty-${rootLabel}`, label: emptyLabel, onClick: () => onOpenTab('my-research') }],
+    };
+  };
+
+  const commandTree = (label: string, os: 'windows' | 'linux'): TreeNode => {
+    const mine = commands.filter((c) => c.os === os);
+    const categories = Array.from(
+      new Set(mine.map((c) => c.category.trim() || 'GENERAL'))
+    ).sort();
+    return {
+      id: `root-${os}`,
+      label,
+      detail: String(mine.length),
+      onClick: () => onOpenTab('commands'),
+      children: mine.length
+        ? categories.map((category) => ({
+            id: `cat-${os}-${category}`,
+            label: category,
+            detail: String(
+              mine.filter((c) => (c.category.trim() || 'GENERAL') === category).length
+            ),
+            onClick: () => onOpenTab('commands'),
+            children: capChildren(
+              mine
+                .filter((c) => (c.category.trim() || 'GENERAL') === category)
+                .map((cmd) => ({
+                  id: `cmd-${cmd.id}`,
+                  label: cmd.title || cmd.command,
+                  onClick: () => onOpenTab('commands'),
+                })),
+              10,
+              'commands',
+              () => onOpenTab('commands')
+            ),
+          }))
+        : [{ id: `empty-${os}`, label: 'No commands yet', onClick: () => onOpenTab('commands') }],
+    };
+  };
+
+  const booksOnly = books.filter((b) => b.section !== 'courses');
+  const coursesOnly = books.filter((b) => b.section === 'courses');
+  const booksWithNotes = books.filter((b) => b.notes.length > 0);
+
+  const trees: Record<string, TreeNode> = {
+    Books: collectionTree('Books', booksOnly, 'No books yet'),
+    Courses: collectionTree('Courses', coursesOnly, 'No courses yet'),
+    Notes:
+      booksWithNotes.length === 1
+        ? bookNode(booksWithNotes[0])
+        : {
+            id: 'root-Notes',
+            label: 'Notes',
+            detail: String(totalNotes),
+            onClick: () => onOpenTab('my-research'),
+            children: booksWithNotes.length
+              ? capChildren(booksWithNotes.map(bookNode), 8, 'more', () =>
+                  onOpenTab('my-research')
+                )
+              : [
+                  {
+                    id: 'empty-Notes',
+                    label: 'No notes yet',
+                    onClick: () => onOpenTab('my-research'),
+                  },
+                ],
+          },
+    'Windows Commands': commandTree('Windows Commands', 'windows'),
+    'Linux Commands': commandTree('Linux Commands', 'linux'),
+    Users: {
+      id: 'root-Users',
+      label: 'Users',
+      detail: String(userCount ?? users.length),
+      onClick: () => onOpenTab('users'),
+      children: users.length
+        ? capChildren(
+            users.map((user) => ({
+              id: `user-${user.id}`,
+              label: user.name,
+              detail: `${user.noteCount} notes`,
+              onClick: () => (onSelectUser ? onSelectUser(user.name) : onOpenTab('users')),
+            })),
+            12,
+            'users',
+            () => onOpenTab('users')
+          )
+        : [{ id: 'empty-Users', label: 'No users yet', onClick: () => onOpenTab('users') }],
+    },
+  };
+
   const stats = [
     { label: 'Books', value: totalBooks, icon: BookOpen },
     { label: 'Courses', value: totalCourses, icon: GraduationCap },
     { label: 'Notes', value: totalNotes, icon: FileText },
     { label: 'Windows Commands', value: windowsCount, icon: Monitor },
     { label: 'Linux Commands', value: linuxCount, icon: Terminal },
-    { label: 'Users', value: userCount ?? 0, icon: Users },
+    { label: 'Users', value: userCount ?? users.length, icon: Users },
   ];
 
   const insideCards: {
@@ -313,30 +621,68 @@ export function OverviewSections({
             Your Vault at a glance
           </h2>
 
-          <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
-            {stats.map((stat, i) => {
-              const Icon = stat.icon;
-              return (
+          <div onMouseLeave={() => setActiveTree(null)}>
+            <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+              {stats.map((stat, i) => {
+                const Icon = stat.icon;
+                const isActive = activeTree === stat.label;
+                return (
+                  <motion.div
+                    key={stat.label}
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={isActive}
+                    aria-label={`${stat.label}: ${stat.value}. Hover to see the tree.`}
+                    initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                    onMouseEnter={() => setActiveTree(stat.label)}
+                    onFocus={() => setActiveTree(stat.label)}
+                    onClick={() => setActiveTree(isActive ? null : stat.label)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActiveTree(isActive ? null : stat.label);
+                      }
+                    }}
+                    className={cn(
+                      'cursor-pointer rounded-2xl border bg-[#0D0E12] p-5 transition-colors duration-200 sm:p-6',
+                      isActive
+                        ? 'border-[#E11D2E]/55 shadow-[0_0_24px_rgba(225,29,46,0.14)]'
+                        : 'border-white/10 hover:border-white/20'
+                    )}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono-tech text-[11px] tracking-[0.06em] text-[#9CA3B0]">
+                        {stat.label.toUpperCase()}
+                      </span>
+                      <Icon className="h-4 w-4 text-[#FF4D58]" />
+                    </div>
+                    <div className="mt-3 font-display text-3xl font-semibold tabular-nums text-[#F3F4F6] sm:text-4xl">
+                      <CountUpNumber target={stat.value} />
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            <AnimatePresence initial={false}>
+              {activeTree && trees[activeTree] && (
                 <motion.div
-                  key={stat.label}
-                  initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.04, ease: [0.16, 1, 0.3, 1] }}
-                  className="rounded-2xl border border-white/10 bg-[#0D0E12] p-5 sm:p-6"
+                  key={activeTree}
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: prefersReduced ? 0.15 : 0.35, ease: [0.23, 1, 0.32, 1] }}
+                  className="overflow-hidden"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono-tech text-[11px] tracking-[0.06em] text-[#9CA3B0]">
-                      {stat.label.toUpperCase()}
-                    </span>
-                    <Icon className="h-4 w-4 text-[#FF4D58]" />
-                  </div>
-                  <div className="mt-3 font-display text-3xl font-semibold tabular-nums text-[#F3F4F6] sm:text-4xl">
-                    <CountUpNumber target={stat.value} />
+                  <div className="mt-4 rounded-2xl border border-[#E11D2E]/25 bg-[#0D0E12]/80 px-2 py-3">
+                    <StatTree root={trees[activeTree]} prefersReduced={Boolean(prefersReduced)} />
                   </div>
                 </motion.div>
-              );
-            })}
+              )}
+            </AnimatePresence>
           </div>
         </motion.section>
 
