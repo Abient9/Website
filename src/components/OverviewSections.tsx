@@ -210,189 +210,218 @@ interface PlacedNode {
   parent?: PlacedNode;
 }
 
-const TREE_WIDTH = 1060;
-const TREE_ROW = 48;
-const NODE_WIDTHS = [460, 560, 560, 520];
-const DEPTH_X = [150, 230, 310, 390];
+const LEAF_SLOT = 208;
+const LEVEL_HEIGHT = 118;
 
-/** Vertical cyber tree: root on top, trunk running down, branches
- *  stepping sideways into each node row by row. */
-function layoutTree(root: TreeNode): { placed: PlacedNode[]; height: number } {
+/** Classic top-down tree graph: root at the top centre, branches
+ *  spreading down level by level, leaves along the bottom. */
+function layoutTree(root: TreeNode): { placed: PlacedNode[]; width: number; height: number } {
   const placed: PlacedNode[] = [];
-  let row = 0;
-  const place = (node: TreeNode, depth: number, parent?: PlacedNode) => {
+  let leafCursor = 0;
+  let maxDepth = 0;
+  let order = 0;
+
+  const place = (node: TreeNode, depth: number, parent?: PlacedNode): PlacedNode => {
+    maxDepth = Math.max(maxDepth, depth);
     const me: PlacedNode = {
       node,
       depth,
-      x: DEPTH_X[Math.min(depth, 3)],
-      y: 40 + row * TREE_ROW,
-      index: row,
+      x: 0,
+      y: 44 + depth * LEVEL_HEIGHT,
+      index: order++,
       parent,
     };
-    row += 1;
     placed.push(me);
-    (node.children ?? []).forEach((kid) => place(kid, depth + 1, me));
+    const kids = node.children ?? [];
+    if (kids.length === 0) {
+      me.x = leafCursor * LEAF_SLOT + LEAF_SLOT / 2;
+      leafCursor += 1;
+    } else {
+      const placedKids = kids.map((kid) => place(kid, depth + 1, me));
+      me.x = (placedKids[0].x + placedKids[placedKids.length - 1].x) / 2;
+    }
+    return me;
   };
+
   place(root, 0);
-  return { placed, height: 64 + row * TREE_ROW };
+  const width = Math.max(leafCursor * LEAF_SLOT, 720);
+  // Centre a narrow tree inside the minimum width.
+  const shift = (width - leafCursor * LEAF_SLOT) / 2;
+  if (shift > 0) placed.forEach((p) => (p.x += shift));
+  return { placed, width, height: 96 + maxDepth * LEVEL_HEIGHT };
 }
 
 function branchPath(parent: PlacedNode, child: PlacedNode): string {
-  // Organic root: leaves the parent, sways down like a growing root,
-  // then curls sideways into the child node.
-  const trunkX = parent.x + 30;
-  const startY = parent.y + 18;
-  const endX = child.x - 8;
-  const endY = child.y;
-  const drop = Math.max(endY - startY, 24);
-  const sway = (child.index % 2 === 0 ? 1 : -1) * Math.min(16, drop * 0.16);
-  return [
-    `M ${trunkX} ${startY}`,
-    `C ${trunkX + sway} ${startY + drop * 0.38},`,
-    `${endX - 64} ${endY - drop * 0.34},`,
-    `${endX} ${endY}`,
-  ].join(' ');
+  const startY = parent.y + 22;
+  const endY = child.y - 22;
+  const midY = (startY + endY) / 2;
+  return `M ${parent.x} ${startY} C ${parent.x} ${midY}, ${child.x} ${midY}, ${child.x} ${endY}`;
 }
 
 function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: boolean }) {
-  const { placed, height } = useMemo(() => layoutTree(root), [root]);
-  const stepDelay = prefersReduced ? 0 : 0.11;
+  const { placed, width, height } = useMemo(() => layoutTree(root), [root]);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  // Start wide trees scrolled to their centre (the root).
+  useEffect(() => {
+    const centre = () => {
+      const el = scrollRef.current;
+      if (el) el.scrollLeft = Math.max(0, placed[0].x - el.clientWidth / 2);
+    };
+    const raf = requestAnimationFrame(centre);
+    const timer = setTimeout(centre, 90);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+    };
+  }, [root]);
+
   return (
     <div
+      ref={scrollRef}
       className="relative overflow-x-auto rounded-xl"
       style={{
         backgroundImage:
-          'radial-gradient(rgba(214,164,106,0.13) 1px, transparent 1.4px), radial-gradient(ellipse 55% 40% at 32% 0%, rgba(180,110,52,0.16), transparent 70%), radial-gradient(ellipse 45% 55% at 78% 100%, rgba(74,124,62,0.10), transparent 70%)',
-        backgroundSize: '26px 26px, 100% 100%, 100% 100%',
+          'linear-gradient(rgba(34,211,238,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.045) 1px, transparent 1px), radial-gradient(ellipse 55% 45% at 50% 0%, rgba(225,29,46,0.12), transparent 70%), radial-gradient(ellipse 60% 50% at 50% 100%, rgba(34,211,238,0.08), transparent 70%)',
+        backgroundSize: '34px 34px, 34px 34px, 100% 100%, 100% 100%',
       }}
     >
-      <div className="relative" style={{ width: TREE_WIDTH, height, minWidth: '100%' }}>
+      <div className="relative" style={{ width, height, minWidth: '100%' }}>
         <svg
           className="absolute inset-0"
-          width={TREE_WIDTH}
+          width={width}
           height={height}
-          viewBox={`0 0 ${TREE_WIDTH} ${height}`}
+          viewBox={`0 0 ${width} ${height}`}
           aria-hidden="true"
         >
           <defs>
-            <linearGradient id="root-gradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#a9743f" />
-              <stop offset="55%" stopColor="#7c4a26" />
-              <stop offset="100%" stopColor="#c98d4e" />
+            <linearGradient id="tree-branch-gradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#FF4D58" />
+              <stop offset="45%" stopColor="#E879C6" />
+              <stop offset="100%" stopColor="#22D3EE" />
             </linearGradient>
           </defs>
           {placed
             .filter((p) => p.parent)
             .map((p) => {
               const d = branchPath(p.parent as PlacedNode, p);
-              const delay = p.index * stepDelay;
+              const delay = prefersReduced ? 0 : p.depth * 0.38 + (p.index % 12) * 0.045;
               return (
                 <g key={`branch-${p.node.id}`}>
-                  {/* faint wide glow under the trace */}
                   <motion.path
                     d={d}
                     fill="none"
-                    stroke="rgba(201,141,78,0.20)"
-                    strokeWidth={p.depth <= 1 ? 11 : 8}
+                    stroke="rgba(34,211,238,0.22)"
+                    strokeWidth="6"
                     strokeLinecap="round"
                     style={{ filter: 'blur(4px)' }}
                     initial={prefersReduced ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
                     animate={{ pathLength: 1, opacity: 1 }}
-                    transition={{ duration: prefersReduced ? 0.15 : 0.55, delay, ease: 'easeInOut' }}
+                    transition={{ duration: prefersReduced ? 0.15 : 0.6, delay, ease: 'easeInOut' }}
                   />
-                  {/* bright circuit trace */}
                   <motion.path
                     d={d}
                     fill="none"
-                    stroke="url(#root-gradient)"
-                    strokeWidth={p.depth <= 1 ? 5.5 : p.depth === 2 ? 3.6 : 2.6}
+                    stroke="url(#tree-branch-gradient)"
+                    strokeWidth={p.depth <= 1 ? 2.4 : 1.8}
                     strokeLinecap="round"
-                    style={{ filter: 'drop-shadow(0 0 6px rgba(201,141,78,0.55))' }}
+                    style={{ filter: 'drop-shadow(0 0 5px rgba(34,211,238,0.55))' }}
                     initial={prefersReduced ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
                     animate={{ pathLength: 1, opacity: 1 }}
-                    transition={{ duration: prefersReduced ? 0.15 : 0.55, delay, ease: 'easeInOut' }}
+                    transition={{ duration: prefersReduced ? 0.15 : 0.6, delay, ease: 'easeInOut' }}
                   />
-                  {/* glow pulse travelling along the branch as it grows */}
                   {!prefersReduced && (
-                    <circle r="3.4" fill="#F2C894" opacity="0" style={{ filter: 'drop-shadow(0 0 8px rgba(242,200,148,0.95))' }}>
-                      <animateMotion dur="0.55s" begin={`${delay}s`} fill="freeze" path={d} />
+                    <circle
+                      r="3.2"
+                      fill="#A5F3FC"
+                      opacity="0"
+                      style={{ filter: 'drop-shadow(0 0 8px rgba(34,211,238,0.95))' }}
+                    >
+                      <animateMotion dur="0.6s" begin={`${delay}s`} fill="freeze" path={d} />
                       <animate
                         attributeName="opacity"
-                        values="0;1;1;0.25"
+                        values="0;1;1;0.2"
                         keyTimes="0;0.15;0.8;1"
-                        dur="0.55s"
+                        dur="0.6s"
                         begin={`${delay}s`}
                         fill="freeze"
                       />
                     </circle>
                   )}
                   <motion.circle
-                    cx={p.x - 8}
-                    cy={p.y}
-                    r="3.4"
-                    fill="#D9A45F"
-                    style={{ filter: 'drop-shadow(0 0 6px rgba(217,164,95,0.9))' }}
+                    cx={p.x}
+                    cy={p.y - 22}
+                    r="3.2"
+                    fill="#22D3EE"
+                    style={{ filter: 'drop-shadow(0 0 6px rgba(34,211,238,0.9))' }}
                     initial={{ opacity: 0, scale: 0 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: delay + (prefersReduced ? 0 : 0.42), duration: 0.22 }}
+                    transition={{ delay: delay + (prefersReduced ? 0 : 0.45), duration: 0.22 }}
                   />
                 </g>
               );
             })}
         </svg>
-        {placed.map((p) => (
-          <motion.button
-            key={p.node.id}
-            type="button"
-            title={p.node.label}
-            onClick={p.node.onClick}
-            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -14 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{
-              duration: 0.34,
-              delay: p.index * stepDelay + (p.depth === 0 ? 0 : 0.3),
-              ease: [0.23, 1, 0.32, 1],
-            }}
-            className={cn(
-              'absolute flex items-center gap-2 border px-4 py-2.5 text-left transition-colors',
-              p.depth === 0
-                ? 'border-[#C98D4E]/70 bg-gradient-to-r from-[#3A2415] to-[#241610] shadow-[0_0_28px_rgba(180,110,52,0.30)] hover:from-[#472C19] hover:to-[#2C1B11]'
-                : 'border-[#8A5A33]/35 bg-[#171310]/94 shadow-[0_6px_20px_rgba(0,0,0,0.45)] hover:border-[#C98D4E]/65 hover:bg-[#1E1812] hover:shadow-[0_0_18px_rgba(180,110,52,0.25)]'
-            )}
-            style={{
-              left: p.x,
-              top: p.y,
-              width: NODE_WIDTHS[Math.min(p.depth, 3)],
-              transform: 'translateY(-50%)',
-              borderRadius: '999px 999px 999px 10px',
-            }}
-          >
-            <span
-              aria-hidden="true"
+        {placed.map((p) => {
+          const isLeaf = !(p.node.children && p.node.children.length);
+          return (
+            <motion.button
+              key={p.node.id}
+              type="button"
+              title={p.node.label}
+              onClick={p.node.onClick}
+              initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -12, scale: 0.92 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{
+                duration: 0.36,
+                delay: prefersReduced
+                  ? 0
+                  : p.depth === 0
+                    ? 0
+                    : p.depth * 0.38 + (p.index % 12) * 0.045 + 0.32,
+                ease: [0.23, 1, 0.32, 1],
+              }}
               className={cn(
-                'h-1.5 w-1.5 shrink-0 rotate-45',
+                'absolute flex items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-center transition-colors',
                 p.depth === 0
-                  ? 'bg-[#D9A45F] shadow-[0_0_9px_rgba(217,164,95,0.95)]'
-                  : 'bg-[#7FA95C] shadow-[0_0_7px_rgba(127,169,92,0.8)]'
+                  ? 'border-[#E11D2E]/70 bg-[#E11D2E]/18 shadow-[0_0_28px_rgba(225,29,46,0.32)] hover:bg-[#E11D2E]/28'
+                  : 'border-[#22D3EE]/35 bg-[#0B1216]/94 shadow-[0_6px_20px_rgba(0,0,0,0.45)] hover:border-[#22D3EE]/75 hover:bg-[#0E1A20] hover:shadow-[0_0_20px_rgba(34,211,238,0.28)]'
               )}
-            />
-            <span
-              className={cn(
-                'min-w-0 flex-1 truncate',
-                p.depth === 0
-                  ? 'font-display text-[15px] font-semibold text-[#F3F4F6]'
-                  : 'text-[13px] font-medium text-[#EDE6DA]'
-              )}
+              style={{
+                left: p.x,
+                top: p.y,
+                width: p.depth === 0 ? 320 : isLeaf ? 196 : 280,
+                marginLeft: -(p.depth === 0 ? 320 : isLeaf ? 196 : 280) / 2,
+                marginTop: -22,
+              }}
             >
-              {p.node.label}
-            </span>
-            {p.node.detail && (
-              <span className="shrink-0 font-mono-tech text-[10px] tracking-[0.06em] text-[#D9A45F]">
-                {p.node.detail}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'h-1.5 w-1.5 shrink-0 rotate-45',
+                  p.depth === 0
+                    ? 'bg-[#FF4D58] shadow-[0_0_8px_rgba(255,45,66,0.9)]'
+                    : 'bg-[#22D3EE] shadow-[0_0_8px_rgba(34,211,238,0.85)]'
+                )}
+              />
+              <span
+                className={cn(
+                  'min-w-0 truncate',
+                  p.depth === 0
+                    ? 'font-display text-[15px] font-semibold text-[#F3F4F6]'
+                    : 'text-[12.5px] font-medium text-[#E6F6FA]'
+                )}
+              >
+                {p.node.label}
               </span>
-            )}
-          </motion.button>
-        ))}
+              {p.node.detail && (
+                <span className="shrink-0 font-mono-tech text-[10px] tracking-[0.06em] text-[#67E8F9]">
+                  {p.node.detail}
+                </span>
+              )}
+            </motion.button>
+          );
+        })}
       </div>
     </div>
   );
@@ -668,7 +697,7 @@ export function OverviewSections({
                     className={cn(
                       'cursor-pointer rounded-2xl border bg-[#0D0E12] p-5 transition-colors duration-200 sm:p-6',
                       isActive
-                        ? 'border-[#E11D2E]/55 shadow-[0_0_24px_rgba(225,29,46,0.14)]'
+                        ? 'border-[#22D3EE]/50 shadow-[0_0_24px_rgba(34,211,238,0.16)]'
                         : 'border-white/10 hover:border-white/20'
                     )}
                   >
@@ -676,7 +705,7 @@ export function OverviewSections({
                       <span className="font-mono-tech text-[11px] tracking-[0.06em] text-[#9CA3B0]">
                         {stat.label.toUpperCase()}
                       </span>
-                      <Icon className="h-4 w-4 text-[#FF4D58]" />
+                      <Icon className="h-4 w-4 text-[#22D3EE]" />
                     </div>
                     <div className="mt-3 font-display text-3xl font-semibold tabular-nums text-[#F3F4F6] sm:text-4xl">
                       <CountUpNumber target={stat.value} />
@@ -696,7 +725,7 @@ export function OverviewSections({
                   transition={{ duration: prefersReduced ? 0.15 : 0.35, ease: [0.23, 1, 0.32, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="mt-4 rounded-2xl border border-[#8A5A33]/35 bg-[#0D0B09]/85 px-2 py-3">
+                  <div className="mt-4 rounded-2xl border border-[#22D3EE]/25 bg-[#0A0F12]/85 px-2 py-3">
                     <StatTree root={trees[activeTree]} prefersReduced={Boolean(prefersReduced)} />
                   </div>
                 </motion.div>
@@ -759,7 +788,7 @@ export function OverviewSections({
                       className={cn(
                         'inline-block rounded-full border px-2.5 py-0.5 font-mono-tech text-[10px] tracking-[0.08em]',
                         item.badge === 'BOOK' || item.badge === 'NOTE'
-                          ? 'border-[#E11D2E]/40 bg-[#E11D2E]/15 text-[#FF4D58]'
+                          ? 'border-[#22D3EE]/40 bg-[#22D3EE]/12 text-[#67E8F9]'
                           : 'border-white/15 bg-white/[0.05] text-[#9CA3B0]'
                       )}
                     >
@@ -806,7 +835,7 @@ export function OverviewSections({
                   className="card-lift group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0D0E12] p-6 text-left"
                 >
                   <div>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E11D2E]/35 bg-[#E11D2E]/12 text-[#FF4D58]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#22D3EE]/35 bg-[#22D3EE]/10 text-[#22D3EE]">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h3 className="mt-4 font-display text-lg font-semibold text-[#F3F4F6]">
@@ -816,7 +845,7 @@ export function OverviewSections({
                       {card.description}
                     </p>
                   </div>
-                  <div className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#FF4D58]">
+                  <div className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#22D3EE]">
                     <span>OPEN {card.title.toUpperCase()}</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-1" />
                   </div>
@@ -872,7 +901,7 @@ export function OverviewSections({
                     {rec.description}
                   </p>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#FF4D58]">
+                <span className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#22D3EE]">
                   VISIT SITE
                   <ExternalLink className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
