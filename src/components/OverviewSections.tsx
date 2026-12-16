@@ -4,6 +4,9 @@ import {
   ArrowRight,
   BookOpen,
   Compass,
+  Maximize,
+  Minus,
+  Plus,
   ExternalLink,
   ShieldCheck,
   Terminal,
@@ -260,33 +263,131 @@ function branchPath(parent: PlacedNode, child: PlacedNode): string {
 
 function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: boolean }) {
   const { placed, width, height } = useMemo(() => layoutTree(root), [root]);
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const [view, setView] = useState({ x: 0, y: 0, k: 1 });
+  const [viewportHeight, setViewportHeight] = useState(300);
+  const dragRef = useRef<{ startX: number; startY: number; viewX: number; viewY: number; moved: boolean } | null>(null);
 
-  // Start wide trees scrolled to their centre (the root).
+  const fitView = () => {
+    const el = viewportRef.current;
+    if (!el) return;
+    const k = Math.min(1, (el.clientWidth - 24) / width);
+    const vh = Math.round(Math.min(460, Math.max(175, height * k + 28)));
+    setViewportHeight(vh);
+    setView({ x: (el.clientWidth - width * k) / 2, y: Math.max(8, (vh - height * k) / 2), k });
+  };
+
+  // Start fitted so the whole tree is in view, like a map.
   useEffect(() => {
-    const centre = () => {
-      const el = scrollRef.current;
-      if (el) el.scrollLeft = Math.max(0, placed[0].x - el.clientWidth / 2);
-    };
-    const raf = requestAnimationFrame(centre);
-    const timer = setTimeout(centre, 90);
+    const raf = requestAnimationFrame(fitView);
+    const timer = setTimeout(fitView, 90);
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(timer);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [root]);
+
+  const zoomAt = (cx: number, cy: number, factor: number) => {
+    setView((v) => {
+      const k = Math.min(2.4, Math.max(0.18, v.k * factor));
+      const ratio = k / v.k;
+      return { k, x: cx - (cx - v.x) * ratio, y: cy - (cy - v.y) * ratio };
+    });
+  };
+
+  // Scroll to zoom (non-passive so the page does not scroll instead).
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const rect = el.getBoundingClientRect();
+      zoomAt(e.clientX - rect.left, e.clientY - rect.top, e.deltaY < 0 ? 1.14 : 1 / 1.14);
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, []);
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    dragRef.current = { startX: e.clientX, startY: e.clientY, viewX: view.x, viewY: view.y, moved: false };
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const drag = dragRef.current;
+    if (!drag) return;
+    const dx = e.clientX - drag.startX;
+    const dy = e.clientY - drag.startY;
+    if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+    if (drag.moved) setView((v) => ({ ...v, x: drag.viewX + dx, y: drag.viewY + dy }));
+  };
+  const endDrag = () => {
+    // Keep `moved` readable for the click that follows pointerup.
+    setTimeout(() => (dragRef.current = null), 0);
+  };
+
+  const zoomButton =
+    'btn-tactile flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#0D0E12]/90 text-[#F3F4F6] backdrop-blur transition-colors hover:border-[#A78BFA]/70 hover:text-[#C4B5FD]';
 
   return (
     <div
-      ref={scrollRef}
-      className="relative overflow-x-auto rounded-xl"
+      ref={viewportRef}
+      role="application"
+      aria-label="Tree map. Drag to move, scroll to zoom."
+      className="relative cursor-grab overflow-hidden rounded-xl active:cursor-grabbing"
       style={{
+        height: viewportHeight,
+        touchAction: 'none',
         backgroundImage:
-          'linear-gradient(rgba(34,211,238,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.045) 1px, transparent 1px), radial-gradient(ellipse 55% 45% at 50% 0%, rgba(225,29,46,0.12), transparent 70%), radial-gradient(ellipse 60% 50% at 50% 100%, rgba(34,211,238,0.08), transparent 70%)',
+          'linear-gradient(rgba(167,139,250,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,0.045) 1px, transparent 1px), radial-gradient(ellipse 55% 45% at 50% 0%, rgba(225,29,46,0.12), transparent 70%), radial-gradient(ellipse 60% 50% at 50% 100%, rgba(167,139,250,0.08), transparent 70%)',
         backgroundSize: '34px 34px, 34px 34px, 100% 100%, 100% 100%',
       }}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+      onClickCapture={(e) => {
+        if (dragRef.current?.moved) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
     >
-      <div className="relative" style={{ width, height, minWidth: '100%' }}>
+      <div className="absolute right-3 top-3 z-10 flex gap-1.5" onPointerDown={(e) => e.stopPropagation()}>
+        <button
+          type="button"
+          aria-label="Zoom in"
+          className={zoomButton}
+          onClick={() => {
+            const el = viewportRef.current;
+            if (el) zoomAt(el.clientWidth / 2, el.clientHeight / 2, 1.3);
+          }}
+        >
+          <Plus className="h-4 w-4" />
+        </button>
+        <button
+          type="button"
+          aria-label="Zoom out"
+          className={zoomButton}
+          onClick={() => {
+            const el = viewportRef.current;
+            if (el) zoomAt(el.clientWidth / 2, el.clientHeight / 2, 1 / 1.3);
+          }}
+        >
+          <Minus className="h-4 w-4" />
+        </button>
+        <button type="button" aria-label="Fit whole tree in view" className={zoomButton} onClick={fitView}>
+          <Maximize className="h-4 w-4" />
+        </button>
+      </div>
+      <div
+        className="absolute left-0 top-0 origin-top-left"
+        style={{
+          width,
+          height,
+          transform: `translate(${view.x}px, ${view.y}px) scale(${view.k})`,
+        }}
+      >
         <svg
           className="absolute inset-0"
           width={width}
@@ -297,8 +398,8 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
           <defs>
             <linearGradient id="tree-branch-gradient" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#FF4D58" />
-              <stop offset="45%" stopColor="#E879C6" />
-              <stop offset="100%" stopColor="#22D3EE" />
+              <stop offset="45%" stopColor="#C084FC" />
+              <stop offset="100%" stopColor="#8B5CF6" />
             </linearGradient>
           </defs>
           {placed
@@ -311,7 +412,7 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                   <motion.path
                     d={d}
                     fill="none"
-                    stroke="rgba(34,211,238,0.22)"
+                    stroke="rgba(167,139,250,0.22)"
                     strokeWidth="6"
                     strokeLinecap="round"
                     style={{ filter: 'blur(4px)' }}
@@ -325,7 +426,7 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                     stroke="url(#tree-branch-gradient)"
                     strokeWidth={p.depth <= 1 ? 2.4 : 1.8}
                     strokeLinecap="round"
-                    style={{ filter: 'drop-shadow(0 0 5px rgba(34,211,238,0.55))' }}
+                    style={{ filter: 'drop-shadow(0 0 5px rgba(167,139,250,0.55))' }}
                     initial={prefersReduced ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
                     animate={{ pathLength: 1, opacity: 1 }}
                     transition={{ duration: prefersReduced ? 0.15 : 0.6, delay, ease: 'easeInOut' }}
@@ -333,9 +434,9 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                   {!prefersReduced && (
                     <circle
                       r="3.2"
-                      fill="#A5F3FC"
+                      fill="#DDD6FE"
                       opacity="0"
-                      style={{ filter: 'drop-shadow(0 0 8px rgba(34,211,238,0.95))' }}
+                      style={{ filter: 'drop-shadow(0 0 8px rgba(167,139,250,0.95))' }}
                     >
                       <animateMotion dur="0.6s" begin={`${delay}s`} fill="freeze" path={d} />
                       <animate
@@ -352,8 +453,8 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                     cx={p.x}
                     cy={p.y - 22}
                     r="3.2"
-                    fill="#22D3EE"
-                    style={{ filter: 'drop-shadow(0 0 6px rgba(34,211,238,0.9))' }}
+                    fill="#A78BFA"
+                    style={{ filter: 'drop-shadow(0 0 6px rgba(167,139,250,0.9))' }}
                     initial={{ opacity: 0, scale: 0 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: delay + (prefersReduced ? 0 : 0.45), duration: 0.22 }}
@@ -385,7 +486,7 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                 'absolute flex items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-center transition-colors',
                 p.depth === 0
                   ? 'border-[#E11D2E]/70 bg-[#E11D2E]/18 shadow-[0_0_28px_rgba(225,29,46,0.32)] hover:bg-[#E11D2E]/28'
-                  : 'border-[#22D3EE]/35 bg-[#0B1216]/94 shadow-[0_6px_20px_rgba(0,0,0,0.45)] hover:border-[#22D3EE]/75 hover:bg-[#0E1A20] hover:shadow-[0_0_20px_rgba(34,211,238,0.28)]'
+                  : 'border-[#A78BFA]/35 bg-[#0B1216]/94 shadow-[0_6px_20px_rgba(0,0,0,0.45)] hover:border-[#A78BFA]/75 hover:bg-[#0E1A20] hover:shadow-[0_0_20px_rgba(167,139,250,0.28)]'
               )}
               style={{
                 left: p.x,
@@ -401,7 +502,7 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                   'h-1.5 w-1.5 shrink-0 rotate-45',
                   p.depth === 0
                     ? 'bg-[#FF4D58] shadow-[0_0_8px_rgba(255,45,66,0.9)]'
-                    : 'bg-[#22D3EE] shadow-[0_0_8px_rgba(34,211,238,0.85)]'
+                    : 'bg-[#A78BFA] shadow-[0_0_8px_rgba(167,139,250,0.85)]'
                 )}
               />
               <span
@@ -409,13 +510,13 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                   'min-w-0 truncate',
                   p.depth === 0
                     ? 'font-display text-[15px] font-semibold text-[#F3F4F6]'
-                    : 'text-[12.5px] font-medium text-[#E6F6FA]'
+                    : 'text-[12.5px] font-medium text-[#EDE9FE]'
                 )}
               >
                 {p.node.label}
               </span>
               {p.node.detail && (
-                <span className="shrink-0 font-mono-tech text-[10px] tracking-[0.06em] text-[#67E8F9]">
+                <span className="shrink-0 font-mono-tech text-[10px] tracking-[0.06em] text-[#C4B5FD]">
                   {p.node.detail}
                 </span>
               )}
@@ -697,7 +798,7 @@ export function OverviewSections({
                     className={cn(
                       'cursor-pointer rounded-2xl border bg-[#0D0E12] p-5 transition-colors duration-200 sm:p-6',
                       isActive
-                        ? 'border-[#22D3EE]/50 shadow-[0_0_24px_rgba(34,211,238,0.16)]'
+                        ? 'border-[#A78BFA]/50 shadow-[0_0_24px_rgba(167,139,250,0.16)]'
                         : 'border-white/10 hover:border-white/20'
                     )}
                   >
@@ -705,7 +806,7 @@ export function OverviewSections({
                       <span className="font-mono-tech text-[11px] tracking-[0.06em] text-[#9CA3B0]">
                         {stat.label.toUpperCase()}
                       </span>
-                      <Icon className="h-4 w-4 text-[#22D3EE]" />
+                      <Icon className="h-4 w-4 text-[#A78BFA]" />
                     </div>
                     <div className="mt-3 font-display text-3xl font-semibold tabular-nums text-[#F3F4F6] sm:text-4xl">
                       <CountUpNumber target={stat.value} />
@@ -725,7 +826,7 @@ export function OverviewSections({
                   transition={{ duration: prefersReduced ? 0.15 : 0.35, ease: [0.23, 1, 0.32, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="mt-4 rounded-2xl border border-[#22D3EE]/25 bg-[#0A0F12]/85 px-2 py-3">
+                  <div className="mt-4 rounded-2xl border border-[#A78BFA]/25 bg-[#0A0F12]/85 px-2 py-3">
                     <StatTree root={trees[activeTree]} prefersReduced={Boolean(prefersReduced)} />
                   </div>
                 </motion.div>
@@ -788,7 +889,7 @@ export function OverviewSections({
                       className={cn(
                         'inline-block rounded-full border px-2.5 py-0.5 font-mono-tech text-[10px] tracking-[0.08em]',
                         item.badge === 'BOOK' || item.badge === 'NOTE'
-                          ? 'border-[#22D3EE]/40 bg-[#22D3EE]/12 text-[#67E8F9]'
+                          ? 'border-[#A78BFA]/40 bg-[#A78BFA]/12 text-[#C4B5FD]'
                           : 'border-white/15 bg-white/[0.05] text-[#9CA3B0]'
                       )}
                     >
@@ -835,7 +936,7 @@ export function OverviewSections({
                   className="card-lift group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0D0E12] p-6 text-left"
                 >
                   <div>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#22D3EE]/35 bg-[#22D3EE]/10 text-[#22D3EE]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#A78BFA]/35 bg-[#A78BFA]/10 text-[#A78BFA]">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h3 className="mt-4 font-display text-lg font-semibold text-[#F3F4F6]">
@@ -845,7 +946,7 @@ export function OverviewSections({
                       {card.description}
                     </p>
                   </div>
-                  <div className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#22D3EE]">
+                  <div className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#A78BFA]">
                     <span>OPEN {card.title.toUpperCase()}</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-1" />
                   </div>
@@ -901,7 +1002,7 @@ export function OverviewSections({
                     {rec.description}
                   </p>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#22D3EE]">
+                <span className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#A78BFA]">
                   VISIT SITE
                   <ExternalLink className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>

@@ -188,9 +188,9 @@ export function DownloadNotesButton({ tab, books, commands }: DownloadNotesButto
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="btn-tactile flex items-center gap-2 rounded-full border border-[#22D3EE]/45 bg-[#0D0E12]/95 py-2.5 pl-4 pr-3 font-mono-tech text-[11px] font-semibold tracking-[0.06em] text-[#F3F4F6] shadow-[0_8px_28px_rgba(0,0,0,0.55)] backdrop-blur transition-colors hover:border-[#22D3EE]/75 hover:bg-[#14161D]"
+        className="btn-tactile flex items-center gap-2 rounded-full border border-[#A78BFA]/45 bg-[#0D0E12]/95 py-2.5 pl-4 pr-3 font-mono-tech text-[11px] font-semibold tracking-[0.06em] text-[#F3F4F6] shadow-[0_8px_28px_rgba(0,0,0,0.55)] backdrop-blur transition-colors hover:border-[#A78BFA]/75 hover:bg-[#14161D]"
       >
-        <Download className="h-4 w-4 text-[#22D3EE]" />
+        <Download className="h-4 w-4 text-[#A78BFA]" />
         Download notes
         <ChevronUp
           className={`h-3.5 w-3.5 text-[#9CA3B0] transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
