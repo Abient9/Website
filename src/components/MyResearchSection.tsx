@@ -6,7 +6,6 @@ import {
   BookPlus,
   BookOpen,
   GraduationCap,
-  Plus,
   ArrowUpRight,
   Trash2,
 } from 'lucide-react';
@@ -43,9 +42,9 @@ function BookCard({
 }) {
   const noteCount = book.notes.length;
   const noteLabel = `${noteCount} ${noteCount === 1 ? 'note' : 'notes'}`;
-  const isCourse = book.section === 'courses';
-  const statusLabel =
-    isCourse && book.status === 'Reading' ? 'In Progress' : book.status;
+  // Courses-section entries are books too; legacy 'In Progress'
+  // status displays as Reading.
+  const statusLabel = book.status === 'In Progress' ? 'Reading' : book.status;
 
   return (
     <SpotlightCard
@@ -59,17 +58,13 @@ function BookCard({
       }}
       tabIndex={0}
       role="button"
-      ariaLabel={`Open ${isCourse ? 'course' : 'book'} ${book.title}`}
+      ariaLabel={`Open book ${book.title}`}
       className="card-lift group cursor-pointer rounded-2xl border border-white/10 bg-[#14161D]/90 p-5 text-left focus-visible:outline-none"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0D0E12] px-2.5 py-0.5 font-mono-tech text-[10px] tracking-[0.08em] text-[#FF4D58]">
-          {isCourse ? (
-            <GraduationCap className="h-3 w-3" />
-          ) : (
-            <BookOpen className="h-3 w-3" />
-          )}
-          {isCourse ? 'COURSE' : 'BOOK'}
+          <BookOpen className="h-3 w-3" />
+          BOOK
         </span>
 
         <div className="flex items-center gap-2">
@@ -199,12 +194,8 @@ export function MyResearchSection({
                   : 'border-white/15 bg-[#14161D] text-[#F3F4F6] hover:border-[#E11D2E]/50'
               )}
             >
-              {isCourses ? (
-                <Plus className="h-3.5 w-3.5" />
-              ) : (
-                <BookPlus className="h-3.5 w-3.5 text-[#FF4D58]" />
-              )}
-              {isCourses ? 'ADD COURSE' : 'ADD BOOK'}
+              <BookPlus className="h-3.5 w-3.5 text-[#FF4D58]" />
+              ADD BOOK
             </button>
           )}
         </div>
@@ -212,7 +203,7 @@ export function MyResearchSection({
         {items.length === 0 ? (
           <div className="mt-6 rounded-2xl border border-dashed border-white/10 bg-[#050507]/60 px-6 py-12 text-center">
             <p className="text-sm text-[#9CA3B0]">
-              {isCourses ? 'No courses yet.' : `No books in ${title} yet.`}
+              {`No books in ${title} yet.`}
             </p>
           </div>
         ) : (

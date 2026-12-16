@@ -456,11 +456,7 @@ export default function App() {
       });
     } catch {
       setBooks((prev) => prev.filter((b) => b.id !== id));
-      showErrorToast(
-        bookWithId.section === 'courses'
-          ? 'Could not save course. Changes reverted.'
-          : 'Could not save book. Changes reverted.'
-      );
+      showErrorToast('Could not save book. Changes reverted.');
     }
   };
 
@@ -763,7 +759,7 @@ export default function App() {
             <ProfilePage
               profile={profile}
               counts={{
-                books: books.filter((b) => b.section !== 'courses').length,
+                books: books.length,
                 notes: totalNotes,
                 commands: commands.length,
               }}

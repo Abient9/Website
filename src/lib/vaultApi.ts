@@ -1445,7 +1445,6 @@ export async function fetchAllUsersSummaries(): Promise<UserSummary[]> {
 
   const bookCounts = new Map<string, number>();
   for (const b of booksRes.data ?? []) {
-    if (b.section === 'courses') continue;
     bookCounts.set(b.user_id, (bookCounts.get(b.user_id) ?? 0) + 1);
   }
 

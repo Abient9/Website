@@ -1,5 +1,5 @@
 export type ResearchSection = 'cybersec' | 'ethical-hacking' | 'courses';
-/** 'Reading' is for books; courses use 'In Progress' instead. */
+/** Legacy 'In Progress' rows (old courses) display as 'Reading'. */
 export type BookStatus = 'Reading' | 'In Progress' | 'Queued' | 'Completed';
 
 export interface BookNote {

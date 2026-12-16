@@ -168,7 +168,7 @@ function CountUpNumber({ target }: { target: number }) {
 type RecentItem =
   | {
       id: string;
-      badge: 'BOOK' | 'COURSE';
+      badge: 'BOOK';
       title: string;
       updatedAt: string;
       book: BookEntry;
@@ -433,7 +433,7 @@ export function OverviewSections({
     for (const book of books) {
       items.push({
         id: `book-${book.id}`,
-        badge: book.section === 'courses' ? 'COURSE' : 'BOOK',
+        badge: 'BOOK',
         title: book.title,
         updatedAt: book.updatedAt,
         book,
@@ -561,8 +561,6 @@ export function OverviewSections({
     children: [osBranch('Windows', 'windows'), osBranch('Linux', 'linux')],
   };
 
-  const booksOnly = books.filter((b) => b.section !== 'courses');
-  const coursesOnly = books.filter((b) => b.section === 'courses');
   const booksWithNotes = books.filter((b) => b.notes.length > 0);
 
   const trees: Record<string, TreeNode> = {
@@ -744,7 +742,7 @@ export function OverviewSections({
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.04, ease: [0.16, 1, 0.3, 1] }}
                   onClick={() => {
-                    if (item.badge === 'BOOK' || item.badge === 'COURSE') {
+                    if (item.badge === 'BOOK') {
                       onOpenTab('my-research');
                       onOpenBook(item.book, null);
                     } else if (item.badge === 'NOTE') {
@@ -760,7 +758,7 @@ export function OverviewSections({
                     <span
                       className={cn(
                         'inline-block rounded-full border px-2.5 py-0.5 font-mono-tech text-[10px] tracking-[0.08em]',
-                        item.badge === 'BOOK' || item.badge === 'COURSE' || item.badge === 'NOTE'
+                        item.badge === 'BOOK' || item.badge === 'NOTE'
                           ? 'border-[#E11D2E]/40 bg-[#E11D2E]/15 text-[#FF4D58]'
                           : 'border-white/15 bg-white/[0.05] text-[#9CA3B0]'
                       )}

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { X, BookPlus, GraduationCap } from 'lucide-react';
+import { X, BookPlus } from 'lucide-react';
 import type { BookEntry, ResearchSection } from '@/data/vaultData';
 
 interface EntryModalProps {
@@ -46,7 +46,7 @@ export function EntryModal({ open, section, onClose, onSave }: EntryModalProps) 
       id: `book-${Date.now()}`,
       section,
       title: title.trim(),
-      status: section === 'courses' ? 'In Progress' : 'Reading',
+      status: 'Reading',
       notes: [],
       createdAt: today,
       updatedAt: today,
@@ -62,7 +62,7 @@ export function EntryModal({ open, section, onClose, onSave }: EntryModalProps) 
     : section === 'ethical-hacking'
       ? 'Ethical Hacking'
       : 'Cyber Sec Research';
-  const kindLabel = isCourse ? 'Course' : 'Book';
+  const kindLabel = 'Book';
 
   if (typeof document === 'undefined') return null;
 
@@ -94,11 +94,7 @@ export function EntryModal({ open, section, onClose, onSave }: EntryModalProps) 
             <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-6 py-4 sm:px-7">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E11D2E]/40 bg-[#E11D2E]/15 text-[#FF4D58]">
-                  {isCourse ? (
-                    <GraduationCap className="h-4 w-4" />
-                  ) : (
-                    <BookPlus className="h-4 w-4" />
-                  )}
+                  <BookPlus className="h-4 w-4" />
                 </span>
                 <div>
                   <span className="block font-mono-tech text-[10px] tracking-[0.08em] text-[#FF4D58]">
@@ -143,7 +139,7 @@ export function EntryModal({ open, section, onClose, onSave }: EntryModalProps) 
                     required
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    placeholder={isCourse ? 'Enter the course name (e.g. IBM Ethical Hacking)...' : 'Enter the book title...'}
+                    placeholder="Enter the book title..."
                     className="w-full rounded-xl border border-white/15 bg-[#050507] px-3.5 py-2.5 text-sm text-[#F3F4F6] placeholder:text-[#9CA3B0]/60 focus:border-[#E11D2E]/60 focus:outline-none"
                   />
                 </motion.div>

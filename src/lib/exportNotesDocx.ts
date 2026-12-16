@@ -351,7 +351,7 @@ export async function downloadResearchSectionDocx(
   const noteCount = books.reduce((sum, b) => sum + b.notes.length, 0);
   const body: Paragraph[] = [];
   if (!books.length) {
-    body.push(new docx.Paragraph({ text: 'No books or courses in this section yet.' }));
+    body.push(new docx.Paragraph({ text: 'No books in this section yet.' }));
   }
   books.forEach((book, bookIndex) => {
     if (bookIndex > 0) body.push(new docx.Paragraph({ pageBreakBefore: true }));

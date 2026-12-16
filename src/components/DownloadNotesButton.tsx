@@ -73,7 +73,7 @@ export function DownloadNotesButton({ tab, books, commands }: DownloadNotesButto
     return {
       key,
       label,
-      detail: `${selected.length} ${section === 'courses' ? 'course' : 'book'}${selected.length === 1 ? '' : 's'} · ${notes} note${notes === 1 ? '' : 's'}`,
+      detail: `${selected.length} book${selected.length === 1 ? '' : 's'} · ${notes} note${notes === 1 ? '' : 's'}`,
       icon,
       run: () => downloadResearchSectionDocx(label, selected),
     };

@@ -3,7 +3,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   X,
   BookOpen,
-  GraduationCap,
   Plus,
   Edit3,
   Trash2,
@@ -39,8 +38,7 @@ export function EntryDrawer({
   isReadOnly = false,
 }: EntryDrawerProps) {
   const prefersReduced = useReducedMotion();
-  const isCourse = book?.section === 'courses';
-  const kindLabel = isCourse ? 'course' : 'book';
+  const kindLabel = 'book';
 
   // Inline Add Note form state
   const [addingNote, setAddingNote] = useState(false);
@@ -152,16 +150,12 @@ export function EntryDrawer({
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E11D2E]/40 bg-[#E11D2E]/15 text-[#FF4D58]">
-                  {isCourse ? (
-                    <GraduationCap className="h-4 w-4" />
-                  ) : (
-                    <BookOpen className="h-4 w-4" />
-                  )}
+                  <BookOpen className="h-4 w-4" />
                 </span>
                 <div>
                   <span className="block font-mono-tech text-[11px] tracking-[0.1em] text-[#FF4D58]">
                     {book.section === 'courses'
-                      ? 'COURSES // COURSE'
+                      ? 'COURSES // BOOK'
                       : book.section === 'cybersec'
                         ? 'CYBER SEC RESEARCH // BOOK'
                         : 'ETHICAL HACKING // BOOK'}
@@ -204,20 +198,12 @@ export function EntryDrawer({
                   </label>
                   <select
                     id="drawer-book-status"
-                    value={
-                      isCourse && book.status === 'Reading'
-                        ? 'In Progress'
-                        : book.status
-                    }
+                    value={book.status === 'In Progress' ? 'Reading' : book.status}
                     disabled={isReadOnly}
                     onChange={(e) => onStatusChange(book.id, e.target.value as BookStatus)}
                     className="rounded-xl border border-white/15 bg-[#050507] px-3 py-2 font-mono-tech text-xs text-[#F3F4F6] focus:border-[#E11D2E]/60 focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    {isCourse ? (
-                      <option value="In Progress">In Progress</option>
-                    ) : (
-                      <option value="Reading">Reading</option>
-                    )}
+                    <option value="Reading">Reading</option>
                     <option value="Queued">Queued</option>
                     <option value="Completed">Completed</option>
                   </select>
