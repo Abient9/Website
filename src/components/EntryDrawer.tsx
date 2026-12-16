@@ -149,11 +149,11 @@ export function EntryDrawer({
             {/* Header */}
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#A78BFA]/40 bg-[#A78BFA]/12 text-[#A78BFA]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#D9A45F]/40 bg-[#D9A45F]/12 text-[#D9A45F]">
                   <BookOpen className="h-4 w-4" />
                 </span>
                 <div>
-                  <span className="block font-mono-tech text-[11px] tracking-[0.1em] text-[#C4B5FD]">
+                  <span className="block font-mono-tech text-[11px] tracking-[0.1em] text-[#E8C07A]">
                     {book.section === 'courses'
                       ? 'COURSES // BOOK'
                       : book.section === 'cybersec'

@@ -62,7 +62,7 @@ function BookCard({
       className="card-lift group cursor-pointer rounded-2xl border border-white/10 bg-[#14161D]/90 p-5 text-left focus-visible:outline-none"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#A78BFA]/30 bg-[#0D0E12] px-2.5 py-0.5 font-mono-tech text-[10px] tracking-[0.08em] text-[#C4B5FD]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D9A45F]/30 bg-[#0D0E12] px-2.5 py-0.5 font-mono-tech text-[10px] tracking-[0.08em] text-[#E8C07A]">
           <BookOpen className="h-3 w-3" />
           BOOK
         </span>
@@ -158,8 +158,8 @@ export function MyResearchSection({
               className={cn(
                 'flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border',
                 isEthical || isCourses
-                  ? 'border-[#A78BFA]/40 bg-[#A78BFA]/12 text-[#A78BFA]'
-                  : 'border-[#A78BFA]/30 bg-[#14161D] text-[#A78BFA]'
+                  ? 'border-[#D9A45F]/40 bg-[#D9A45F]/12 text-[#D9A45F]'
+                  : 'border-[#D9A45F]/30 bg-[#14161D] text-[#D9A45F]'
               )}
             >
               {isCourses ? (
