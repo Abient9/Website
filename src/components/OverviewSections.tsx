@@ -260,7 +260,7 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
   const viewportRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState({ x: 0, y: 0, k: 1 });
   const [viewportHeight, setViewportHeight] = useState(300);
-  const dragRef = useRef<{ startX: number; startY: number; viewX: number; viewY: number; moved: boolean } | null>(null);
+  const dragRef = useRef<{ startX: number; startY: number; viewX: number; viewY: number; moved: boolean; captured: boolean } | null>(null);
 
   const fitView = () => {
     const el = viewportRef.current;
@@ -304,8 +304,16 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
   }, []);
 
   const onPointerDown = (e: React.PointerEvent) => {
-    dragRef.current = { startX: e.clientX, startY: e.clientY, viewX: view.x, viewY: view.y, moved: false };
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    // No pointer capture yet: capturing here would retarget the click
+    // to the container and node buttons would never receive it.
+    dragRef.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      viewX: view.x,
+      viewY: view.y,
+      moved: false,
+      captured: false,
+    };
   };
   const onPointerMove = (e: React.PointerEvent) => {
     const drag = dragRef.current;
@@ -313,7 +321,13 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
     const dx = e.clientX - drag.startX;
     const dy = e.clientY - drag.startY;
     if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
-    if (drag.moved) setView((v) => ({ ...v, x: drag.viewX + dx, y: drag.viewY + dy }));
+    if (drag.moved) {
+      if (!drag.captured) {
+        drag.captured = true;
+        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      }
+      setView((v) => ({ ...v, x: drag.viewX + dx, y: drag.viewY + dy }));
+    }
   };
   const endDrag = () => {
     // Keep `moved` readable for the click that follows pointerup.
@@ -328,10 +342,12 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
       ref={viewportRef}
       role="application"
       aria-label="Tree map. Drag to move, scroll to zoom."
-      className="relative cursor-grab overflow-hidden rounded-xl active:cursor-grabbing"
+      className="relative cursor-grab select-none overflow-hidden rounded-xl active:cursor-grabbing"
       style={{
         height: viewportHeight,
         touchAction: 'none',
+        userSelect: 'none',
+        WebkitUserSelect: 'none',
         backgroundImage:
           'radial-gradient(rgba(214,164,106,0.13) 1px, transparent 1.4px), radial-gradient(ellipse 55% 40% at 32% 0%, rgba(180,110,52,0.16), transparent 70%), radial-gradient(ellipse 45% 55% at 78% 100%, rgba(74,124,62,0.10), transparent 70%)',
         backgroundSize: '26px 26px, 100% 100%, 100% 100%',
