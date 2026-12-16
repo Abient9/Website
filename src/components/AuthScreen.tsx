@@ -59,6 +59,42 @@ function AuthShell({
   // height changes grow downward only and the top edge never moves.
   return (
     <div className="min-h-screen text-[#F4F5F7] flex items-start justify-center p-4 pt-[max(3.5vh,20px)] sm:pt-[max(5vh,28px)] relative overflow-hidden">
+      {/* Ambient backdrop: grid + red/gold glows + faint logo watermark */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div
+          className="absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.6) 1px, transparent 1px)',
+            backgroundSize: '48px 48px',
+            maskImage: 'radial-gradient(ellipse 75% 65% at 50% 38%, black 30%, transparent 78%)',
+            WebkitMaskImage:
+              'radial-gradient(ellipse 75% 65% at 50% 38%, black 30%, transparent 78%)',
+          }}
+        />
+        <div
+          className="absolute -top-48 left-1/2 h-[620px] w-[620px] -translate-x-1/2 rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(225,29,46,0.16) 0%, rgba(225,29,46,0.05) 42%, transparent 68%)',
+          }}
+        />
+        <div
+          className="absolute -bottom-56 -left-32 h-[520px] w-[520px] rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(217,164,95,0.12) 0%, transparent 65%)',
+          }}
+        />
+        <div
+          className="absolute -bottom-40 -right-24 h-[460px] w-[460px] rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(225,29,46,0.10) 0%, transparent 65%)',
+          }}
+        />
+        <LogoMark className="absolute left-1/2 top-[46%] h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 text-white/[0.04]" />
+      </div>
       <motion.div
         initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
         animate={
@@ -69,7 +105,7 @@ function AuthShell({
               : { opacity: 1, y: 0 }
         }
         transition={{ duration: prefersReduced ? 0.2 : 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="relative w-full max-w-md rounded-2xl border border-white/10 bg-[#12141A]/90 p-5 sm:p-6"
+        className="relative z-10 w-full max-w-md rounded-2xl border border-white/10 bg-[#12141A]/90 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.6)] backdrop-blur sm:p-6"
       >
         <motion.div
           initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
@@ -640,6 +676,12 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
               }}
               placeholder="e.g. ZeroCool"
               autoComplete="username"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  passwordRef.current?.focus();
+                }
+              }}
               disabled={busy}
               maxLength={24}
               className={inputClass}

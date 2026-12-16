@@ -436,6 +436,9 @@ export default function App() {
   };
 
   const handleOpenBook = (book: BookEntry, noteId: string | null = null) => {
+    // Always land on My Research first, even when opened from the
+    // Overview tree / recent activity.
+    handleSelectTab('my-research');
     setReadOnlyBook(null);
     setSelectedBookId(book.id);
     setExpandedNoteId(noteId);
