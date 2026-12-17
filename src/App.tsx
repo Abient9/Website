@@ -708,7 +708,7 @@ export default function App() {
     const totalNotes = books.reduce((sum, b) => sum + b.notes.length, 0);
     content = (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen text-[#C7F8FE] selection:bg-[#50E8F4]/30 selection:text-[#001619]">
+      <div className="min-h-screen text-[#C7F8FE] selection:bg-gradient-to-r from-[#50E8F4] to-[#35C4D8]/30 selection:text-[#001619]">
         {showIntro && <IntroOverlay onDone={finishIntro} />}
         <Navbar
           activeTab={activeTab}
@@ -737,7 +737,7 @@ export default function App() {
                   type="button"
                   onClick={handleDismissImport}
                   disabled={importing}
-                  className="rounded-full border border-white/15 px-3 py-1.5 text-xs text-[#8FB8C4] hover:text-white"
+                  className="rounded-full border border-[#50E8F4]/15 px-3 py-1.5 text-xs text-[#8FB8C4] hover:text-[#C7F8FE]"
                 >
                   Not now
                 </button>
@@ -776,7 +776,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => loadVaultData(profile.id)}
-                  className="btn-tactile mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#00202A] px-4 py-2 font-mono-tech text-xs text-white"
+                  className="btn-tactile mt-4 inline-flex items-center gap-2 rounded-full border border-[#50E8F4]/15 bg-[#00202A] px-4 py-2 font-mono-tech text-xs text-[#C7F8FE]"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                   Retry
@@ -822,7 +822,7 @@ export default function App() {
                 >
                   {vaultLoading ? (
                     <div className="mx-auto max-w-6xl px-6 pt-28 space-y-4">
-                      <div className="skeleton-shimmer h-40 rounded-3xl border border-white/10" />
+                      <div className="skeleton-shimmer h-40 rounded-3xl border border-[#50E8F4]/10" />
                     </div>
                   ) : (
                     <MyResearchSection
@@ -971,7 +971,7 @@ export default function App() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-              className="fixed bottom-5 right-5 z-[60] flex items-center gap-3 rounded-full border border-white/15 bg-[#001619]/95 py-2.5 pl-4 pr-3 shadow-2xl"
+              className="fixed bottom-5 right-5 z-[60] flex items-center gap-3 rounded-full border border-[#50E8F4]/15 bg-[#001619]/95 py-2.5 pl-4 pr-3 shadow-2xl"
             >
               <span className="max-w-[220px] truncate text-xs text-[#C7F8FE]">
                 Deleted <span className="font-medium">&ldquo;{undoToast.item.title}&rdquo;</span>

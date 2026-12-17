@@ -34,7 +34,7 @@ function TerminalTicker() {
   const current = TERMINAL_PHRASES[phraseIdx].slice(0, charCount);
 
   return (
-    <p className="mt-5 flex h-10 w-[260px] max-w-full items-center overflow-hidden whitespace-nowrap rounded-lg border border-white/10 bg-[#001619]/70 px-3.5 font-mono-tech text-xs text-[#8FB8C4]">
+    <p className="mt-5 flex h-10 w-[260px] max-w-full items-center overflow-hidden whitespace-nowrap rounded-lg border border-[#50E8F4]/10 bg-[#001619]/70 px-3.5 font-mono-tech text-xs text-[#8FB8C4]">
       <span className="text-[#50E8F4]">{current.slice(0, 1)}</span>
       <span>{current.slice(1)}</span>
       {!prefersReduced && (
@@ -337,8 +337,8 @@ export function HeroVideoBanner({ onOpenTab }: HeroVideoBannerProps) {
         <p>VAULT // SECURE</p>
         <p>EST. 2026</p>
       </div>
-      <div aria-hidden="true" className="pointer-events-none absolute left-5 top-24 z-10 hidden h-10 w-10 border-l border-t border-white/20 lg:block" />
-      <div aria-hidden="true" className="pointer-events-none absolute bottom-8 right-5 z-10 hidden h-10 w-10 border-b border-r border-white/20 lg:block" />
+      <div aria-hidden="true" className="pointer-events-none absolute left-5 top-24 z-10 hidden h-10 w-10 border-l border-t border-[#50E8F4]/20 lg:block" />
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-8 right-5 z-10 hidden h-10 w-10 border-b border-r border-[#50E8F4]/20 lg:block" />
 
       {/* Foreground Hero Content */}
       <div className="relative z-10 w-full px-6 pb-20 pt-24 sm:px-10 lg:px-16 lg:pt-28 xl:px-24">
@@ -426,7 +426,7 @@ export function HeroVideoBanner({ onOpenTab }: HeroVideoBannerProps) {
             ? { duration: 0.3 }
             : { duration: 3.2, repeat: Infinity, ease: 'easeInOut' }
         }
-        className="absolute bottom-7 left-1/2 z-10 -translate-x-1/2 rounded-full border border-white/15 bg-[#001619]/70 p-2 text-[#8FB8C4] transition-colors hover:border-[#50E8F4]/50 hover:text-white"
+        className="absolute bottom-7 left-1/2 z-10 -translate-x-1/2 rounded-full border border-[#50E8F4]/15 bg-[#001619]/70 p-2 text-[#8FB8C4] transition-colors hover:border-[#50E8F4]/50 hover:text-[#C7F8FE]"
       >
         <ChevronDown className="h-4 w-4" />
       </motion.a>

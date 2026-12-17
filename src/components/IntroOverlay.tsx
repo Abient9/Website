@@ -142,7 +142,7 @@ export function IntroOverlay({ onDone }: { onDone: () => void }) {
       <button
         type="button"
         onClick={onDone}
-        className="pointer-events-auto absolute bottom-6 right-6 rounded-full border border-white/15 bg-[#001619]/80 px-4 py-1.5 font-mono-tech text-[11px] text-[#8FB8C4] hover:text-white"
+        className="pointer-events-auto absolute bottom-6 right-6 rounded-full border border-[#50E8F4]/15 bg-[#001619]/80 px-4 py-1.5 font-mono-tech text-[11px] text-[#8FB8C4] hover:text-[#C7F8FE]"
       >
         Skip
       </button>

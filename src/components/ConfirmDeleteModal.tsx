@@ -95,7 +95,7 @@ export function ConfirmDeleteModal({
               <div className="min-w-0">
                 <h2
                   id="confirm-delete-title"
-                  className="font-display text-base font-semibold text-white"
+                  className="font-display text-base font-semibold text-[#C7F8FE]"
                 >
                   {title}
                 </h2>
@@ -120,7 +120,7 @@ export function ConfirmDeleteModal({
                 type="button"
                 onClick={onCancel}
                 disabled={busy}
-                className="rounded-full border border-white/15 bg-[#00202A] px-4 py-2 text-sm font-medium text-[#C7F8FE] transition-colors hover:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/40 disabled:opacity-50"
+                className="rounded-full border border-[#50E8F4]/15 bg-[#00202A] px-4 py-2 text-sm font-medium text-[#C7F8FE] transition-colors hover:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/40 disabled:opacity-50"
               >
                 Cancel
               </button>

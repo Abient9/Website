@@ -3,14 +3,14 @@
 @layer base {
   :root {
     --color-bg-void: #001619;
-    --color-bg-surface: #001619;
-    --color-bg-elevated: #00202A;
+    --color-bg-surface: #001E26;
+    --color-bg-elevated: #002A36;
     --color-text-primary: #C7F8FE;
     --color-text-muted: #8FB8C4;
     --color-text-inverse: #001619;
     --color-crimson-core: #50E8F4;
     --color-crimson-ember: #50E8F4;
-    --color-border-subtle: rgba(255, 255, 255, 0.09);
+    --color-border-subtle: rgba(80, 232, 244, 0.14);
 
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease: cubic-bezier(0.16, 1, 0.3, 1); /* impeccable/animate.md confident arrival */
@@ -39,7 +39,7 @@
   }
 
   ::selection {
-    background-color: rgba(225, 29, 46, 0.35);
+    background-color: rgba(80, 232, 244, 0.35);
     color: #C7F8FE;
   }
 
@@ -83,7 +83,7 @@
   }
   .card-lift:hover {
     transform: translateY(-2px);
-    border-color: rgba(225, 29, 46, 0.42);
+    border-color: rgba(80, 232, 244, 0.42);
   }
 }
 
@@ -142,7 +142,7 @@ input, textarea, select {
     background-color 180ms var(--ease-out);
 }
 input:focus, textarea:focus, select:focus {
-  box-shadow: 0 0 0 3px rgba(225, 29, 46, 0.16);
+  box-shadow: 0 0 0 3px rgba(80, 232, 244, 0.16);
 }
 @media (hover: hover) and (pointer: fine) {
   button:not(:disabled):hover svg, a:hover svg {

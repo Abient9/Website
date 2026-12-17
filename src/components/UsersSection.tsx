@@ -50,7 +50,7 @@ function ProfileLinksRow({ profile }: { profile: UserProfile }) {
           title={label}
           aria-label={label}
           onClick={(e) => e.stopPropagation()}
-          className="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-[#8FB8C4] transition-colors hover:border-[#50E8F4]/40 hover:text-white"
+          className="flex h-7 w-7 items-center justify-center rounded-full border border-[#50E8F4]/10 bg-white/[0.04] text-[#8FB8C4] transition-colors hover:border-[#50E8F4]/40 hover:text-[#C7F8FE]"
         >
           <Icon className="h-3.5 w-3.5" />
         </a>
@@ -247,7 +247,7 @@ export function UsersSection({
             <div>
               <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-[#C7F8FE]">
                 <span>
-                  Viewing <span className="font-semibold text-white">{viewedProfile?.name ?? selectedUserName}</span>&apos;s research — read-only
+                  Viewing <span className="font-semibold text-[#C7F8FE]">{viewedProfile?.name ?? selectedUserName}</span>&apos;s research — read-only
                 </span>
                 {viewedProfile?.role === 'admin' && <AdminBadge />}
               </p>
@@ -292,7 +292,7 @@ export function UsersSection({
             <button
               type="button"
               onClick={onBackToUsers}
-              className="btn-tactile inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#001619] px-4 py-1.5 font-mono-tech text-[11px] text-[#C7F8FE] hover:border-[#50E8F4]/50"
+              className="btn-tactile inline-flex items-center gap-1.5 rounded-full border border-[#50E8F4]/15 bg-[#001619] px-4 py-1.5 font-mono-tech text-[11px] text-[#C7F8FE] hover:border-[#50E8F4]/50"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Users
@@ -302,8 +302,8 @@ export function UsersSection({
 
         {loadingUser ? (
           <div className="space-y-4">
-            <div className="skeleton-shimmer h-32 rounded-3xl border border-white/10" />
-            <div className="skeleton-shimmer h-32 rounded-3xl border border-white/10" />
+            <div className="skeleton-shimmer h-32 rounded-3xl border border-[#50E8F4]/10" />
+            <div className="skeleton-shimmer h-32 rounded-3xl border border-[#50E8F4]/10" />
           </div>
         ) : userError ? (
           <div className="rounded-3xl border border-[#50E8F4]/30 bg-[#001619] p-10 text-center">
@@ -311,14 +311,14 @@ export function UsersSection({
             <button
               type="button"
               onClick={() => loadViewedUser(selectedUserName)}
-              className="btn-tactile mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#00202A] px-4 py-2 font-mono-tech text-xs text-white"
+              className="btn-tactile mt-4 inline-flex items-center gap-2 rounded-full border border-[#50E8F4]/15 bg-[#00202A] px-4 py-2 font-mono-tech text-xs text-[#C7F8FE]"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Retry
             </button>
           </div>
         ) : viewedProfile?.isPublic === false && viewedProfile.id !== currentUserId && !isAdmin ? (
-          <div className="rounded-3xl border border-white/10 bg-[#001619] p-10 text-center">
+          <div className="rounded-3xl border border-[#50E8F4]/10 bg-[#001619] p-10 text-center">
             <Lock className="mx-auto h-8 w-8 text-[#7FA8B5]" />
             <p className="mt-3 text-sm font-medium text-[#C7F8FE]">
               {viewedProfile.name}&apos;s research is private
@@ -390,7 +390,7 @@ export function UsersSection({
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className="skeleton-shimmer h-44 rounded-2xl border border-white/10 p-5"
+              className="skeleton-shimmer h-44 rounded-2xl border border-[#50E8F4]/10 p-5"
             />
           ))}
         </div>
@@ -400,7 +400,7 @@ export function UsersSection({
           <button
             type="button"
             onClick={loadUsers}
-            className="btn-tactile mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#00202A] px-4 py-2 font-mono-tech text-xs text-white"
+            className="btn-tactile mt-4 inline-flex items-center gap-2 rounded-full border border-[#50E8F4]/15 bg-[#00202A] px-4 py-2 font-mono-tech text-xs text-[#C7F8FE]"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Retry
@@ -439,7 +439,7 @@ export function UsersSection({
                     <UserAvatar profile={user} size={40} />
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-display text-base font-semibold text-[#C7F8FE] group-hover:text-white">
+                        <span className="font-display text-base font-semibold text-[#C7F8FE] group-hover:text-[#C7F8FE]">
                           {user.name}
                         </span>
                         {isSelf && (
@@ -449,7 +449,7 @@ export function UsersSection({
                         )}
                         {user.role === 'admin' && <AdminBadge />}
                         {isPrivate && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.05] px-2 py-0.5 font-mono-tech text-[10px] text-[#8FB8C4]">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[#50E8F4]/15 bg-white/[0.05] px-2 py-0.5 font-mono-tech text-[10px] text-[#8FB8C4]">
                             <Lock className="h-3 w-3" />
                             Private
                           </span>
@@ -506,7 +506,7 @@ export function UsersSection({
             return (
               <motion.div key={user.id} variants={cardVariants} className="relative">
                 {isPrivate ? (
-                  <div className="h-full rounded-2xl border border-white/10 bg-[#001619]/90 p-5 text-left">
+                  <div className="h-full rounded-2xl border border-[#50E8F4]/10 bg-[#001619]/90 p-5 text-left">
                     {cardInner}
                   </div>
                 ) : (
@@ -515,7 +515,7 @@ export function UsersSection({
                     onClick={() =>
                       isSelf ? onNavigateToMyResearch() : onSelectUser(user.name)
                     }
-                    className="group block h-full w-full rounded-2xl border border-white/10 bg-[#001619]/90 p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#50E8F4]/40 hover:bg-[#12141B]"
+                    className="group block h-full w-full rounded-2xl border border-[#50E8F4]/10 bg-[#001619]/90 p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#50E8F4]/40 hover:bg-[#12141B]"
                   >
                     {cardInner}
                   </button>

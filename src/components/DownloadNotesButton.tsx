@@ -139,7 +139,7 @@ export function DownloadNotesButton({ tab, books, commands }: DownloadNotesButto
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-            className="absolute bottom-full left-0 mb-2.5 w-64 origin-bottom-left overflow-hidden rounded-2xl border border-white/15 bg-[#001619]/97 shadow-2xl backdrop-blur"
+            className="absolute bottom-full left-0 mb-2.5 w-64 origin-bottom-left overflow-hidden rounded-2xl border border-[#50E8F4]/15 bg-[#001619]/97 shadow-2xl backdrop-blur"
             role="menu"
             aria-label="Download notes as Word file"
           >

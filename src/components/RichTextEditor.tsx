@@ -416,7 +416,7 @@ export function RichTextEditor({
         'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors',
         isActive
           ? 'border-[#50E8F4]/60 bg-[#50E8F4]/20 text-[#50E8F4]'
-          : 'border-transparent text-[#8FB8C4] hover:border-white/15 hover:bg-white/[0.05] hover:text-[#C7F8FE]'
+          : 'border-transparent text-[#8FB8C4] hover:border-[#50E8F4]/15 hover:bg-white/[0.05] hover:text-[#C7F8FE]'
       )}
     >
       {icon}
@@ -424,13 +424,13 @@ export function RichTextEditor({
   );
 
   const divider = (
-    <span aria-hidden="true" className="mx-1 h-5 w-px shrink-0 bg-white/10" />
+    <span aria-hidden="true" className="mx-1 h-5 w-px shrink-0 bg-[#C7F8FE]/10" />
   );
 
   return (
-    <div className="overflow-hidden rounded-xl border border-white/15 bg-[#001619] focus-within:border-[#50E8F4]/60">
+    <div className="overflow-hidden rounded-xl border border-[#50E8F4]/15 bg-[#001619] focus-within:border-[#50E8F4]/60">
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center gap-0.5 border-b border-white/10 bg-[#001619] px-2 py-1.5">
+      <div className="flex flex-wrap items-center gap-0.5 border-b border-[#50E8F4]/10 bg-[#001619] px-2 py-1.5">
         <select
           aria-label="Text style"
           title="Text style (headings, quote, code)"
@@ -506,7 +506,7 @@ export function RichTextEditor({
         {divider}
         <label
           title="Text colour"
-          className="relative flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-transparent text-[#8FB8C4] transition-colors hover:border-white/15 hover:bg-white/[0.05] hover:text-[#C7F8FE]"
+          className="relative flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-transparent text-[#8FB8C4] transition-colors hover:border-[#50E8F4]/15 hover:bg-white/[0.05] hover:text-[#C7F8FE]"
         >
           <span className="font-display text-sm font-bold leading-none">
             A
@@ -522,7 +522,7 @@ export function RichTextEditor({
         </label>
         <label
           title="Highlight"
-          className="relative flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-transparent text-[#8FB8C4] transition-colors hover:border-white/15 hover:bg-white/[0.05] hover:text-[#C7F8FE]"
+          className="relative flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-transparent text-[#8FB8C4] transition-colors hover:border-[#50E8F4]/15 hover:bg-white/[0.05] hover:text-[#C7F8FE]"
         >
           <Highlighter className="h-4 w-4" />
           <input

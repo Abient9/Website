@@ -376,7 +376,7 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
   };
 
   const zoomButton =
-    'btn-tactile flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#001619]/90 text-[#C7F8FE] backdrop-blur transition-colors hover:border-[#50E8F4]/70 hover:text-[#C7F8FE]';
+    'btn-tactile flex h-8 w-8 items-center justify-center rounded-lg border border-[#50E8F4]/15 bg-[#001619]/90 text-[#C7F8FE] backdrop-blur transition-colors hover:border-[#50E8F4]/70 hover:text-[#C7F8FE]';
 
   return (
     <div
@@ -884,7 +884,7 @@ export function OverviewSections({
                       'cursor-pointer rounded-2xl border bg-[#001619] p-5 transition-colors duration-200 sm:p-6',
                       isActive
                         ? 'border-[#50E8F4]/50 shadow-[0_0_24px_rgba(80,232,244,0.16)]'
-                        : 'border-white/10 hover:border-white/20'
+                        : 'border-[#50E8F4]/10 hover:border-[#50E8F4]/20'
                     )}
                   >
                     <div className="flex items-center justify-between">
@@ -967,7 +967,7 @@ export function OverviewSections({
                       onOpenTab('commands');
                     }
                   }}
-                  className="card-lift group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#001619] p-5 text-left"
+                  className="card-lift group flex flex-col justify-between rounded-2xl border border-[#50E8F4]/10 bg-[#001619] p-5 text-left"
                 >
                   <div>
                     <span
@@ -975,12 +975,12 @@ export function OverviewSections({
                         'inline-block rounded-full border px-2.5 py-0.5 font-mono-tech text-[10px] tracking-[0.08em]',
                         item.badge === 'BOOK' || item.badge === 'NOTE'
                           ? 'border-[#50E8F4]/40 bg-[#50E8F4]/12 text-[#C7F8FE]'
-                          : 'border-white/15 bg-white/[0.05] text-[#8FB8C4]'
+                          : 'border-[#50E8F4]/15 bg-white/[0.05] text-[#8FB8C4]'
                       )}
                     >
                       {item.badge}
                     </span>
-                    <h3 className="mt-3 line-clamp-2 font-display text-base font-semibold text-[#C7F8FE] group-hover:text-white">
+                    <h3 className="mt-3 line-clamp-2 font-display text-base font-semibold text-[#C7F8FE] group-hover:text-[#C7F8FE]">
                       {item.title}
                     </h3>
                   </div>
@@ -1018,7 +1018,7 @@ export function OverviewSections({
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.04, ease: [0.16, 1, 0.3, 1] }}
                   onClick={() => onOpenTab(card.id)}
-                  className="card-lift group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#001619] p-6 text-left"
+                  className="card-lift group flex flex-col justify-between rounded-2xl border border-[#50E8F4]/10 bg-[#001619] p-6 text-left"
                 >
                   <div>
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#50E8F4]/35 bg-[#50E8F4]/10 text-[#50E8F4]">
@@ -1069,7 +1069,7 @@ export function OverviewSections({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.04, ease: [0.16, 1, 0.3, 1] }}
-                className="card-lift group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#001619] p-6"
+                className="card-lift group flex flex-col justify-between rounded-2xl border border-[#50E8F4]/10 bg-[#001619] p-6"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -1080,7 +1080,7 @@ export function OverviewSections({
                       {rec.level}
                     </span>
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-semibold text-[#C7F8FE] group-hover:text-white">
+                  <h3 className="mt-4 font-display text-lg font-semibold text-[#C7F8FE] group-hover:text-[#C7F8FE]">
                     {rec.name}
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#8FB8C4]">

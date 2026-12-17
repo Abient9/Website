@@ -176,7 +176,7 @@ export function AvatarEditor({ file, busy, onCancel, onApply }: AvatarEditorProp
   );
 
   const toolBtn =
-    'flex h-9 w-9 items-center justify-center rounded-xl border border-white/12 bg-[#00202A] text-[#C7F8FE] transition-colors hover:border-[#50E8F4]/50 hover:text-white focus:outline-none focus:ring-2 focus:ring-[#50E8F4]/60 disabled:opacity-50';
+    'flex h-9 w-9 items-center justify-center rounded-xl border border-white/12 bg-[#00202A] text-[#C7F8FE] transition-colors hover:border-[#50E8F4]/50 hover:text-[#C7F8FE] focus:outline-none focus:ring-2 focus:ring-[#50E8F4]/60 disabled:opacity-50';
 
   return createPortal(
     <AnimatePresence>
@@ -202,7 +202,7 @@ export function AvatarEditor({ file, busy, onCancel, onApply }: AvatarEditorProp
             className="my-auto w-full max-w-md rounded-2xl border border-white/12 bg-[#001619] p-5 shadow-2xl"
           >
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-base font-semibold text-white">
+              <h2 className="font-display text-base font-semibold text-[#C7F8FE]">
                 Edit profile photo
               </h2>
               <button
@@ -210,7 +210,7 @@ export function AvatarEditor({ file, busy, onCancel, onApply }: AvatarEditorProp
                 onClick={onCancel}
                 disabled={busy}
                 aria-label="Cancel editing"
-                className="rounded-lg p-1.5 text-[#8FB8C4] hover:bg-white/5 hover:text-white disabled:opacity-50"
+                className="rounded-lg p-1.5 text-[#8FB8C4] hover:bg-[#C7F8FE]/5 hover:text-[#C7F8FE] disabled:opacity-50"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -321,7 +321,7 @@ export function AvatarEditor({ file, busy, onCancel, onApply }: AvatarEditorProp
                     <span className="font-mono-tech text-[10px] uppercase tracking-[0.08em] text-[#8FB8C4]">
                       Preview
                     </span>
-                    <span className="relative block h-12 w-12 overflow-hidden rounded-full border border-white/20 bg-[#001619]">
+                    <span className="relative block h-12 w-12 overflow-hidden rounded-full border border-[#50E8F4]/20 bg-[#001619]">
                       {objectUrl && img && (
                         <img
                           src={objectUrl}
@@ -355,7 +355,7 @@ export function AvatarEditor({ file, busy, onCancel, onApply }: AvatarEditorProp
                 type="button"
                 onClick={onCancel}
                 disabled={busy}
-                className="rounded-full border border-white/15 bg-[#00202A] px-4 py-2 text-sm font-medium text-[#C7F8FE] transition-colors hover:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/40 disabled:opacity-50"
+                className="rounded-full border border-[#50E8F4]/15 bg-[#00202A] px-4 py-2 text-sm font-medium text-[#C7F8FE] transition-colors hover:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/40 disabled:opacity-50"
               >
                 Cancel
               </button>

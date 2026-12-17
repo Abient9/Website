@@ -42,7 +42,7 @@ export function SectionDivider({ label, code }: SectionDividerProps) {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 0.6 }}
             transition={{ duration: 0.45, delay: 0.12, ease: [0.23, 1, 0.32, 1] }}
-            className="absolute flex items-center gap-2.5 rounded-full border border-white/10 bg-[#001619]/95 px-4 py-1.5"
+            className="absolute flex items-center gap-2.5 rounded-full border border-[#50E8F4]/10 bg-[#001619]/95 px-4 py-1.5"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[#50E8F4] shadow-[0_0_8px_#50E8F4]" />
             {code && (

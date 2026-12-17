@@ -34,7 +34,7 @@ export function SpotlightCard({
     // Write straight to the DOM: setState here re-rendered the card on
     // every mousemove, which read as jitter across books/notes.
     if (spotRef.current) {
-      spotRef.current.style.background = `radial-gradient(240px circle at ${e.clientX - rect.left}px ${e.clientY - rect.top}px, rgba(225, 29, 46, 0.12), transparent 70%)`;
+      spotRef.current.style.background = `radial-gradient(240px circle at ${e.clientX - rect.left}px ${e.clientY - rect.top}px, rgba(80, 232, 244, 0.12), transparent 70%)`;
       spotRef.current.style.opacity = '1';
     }
   };

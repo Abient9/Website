@@ -33,14 +33,14 @@ import {
 /* ------------------------------------------------------------------ */
 
 const inputClass =
-  'w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#001014] border border-white/10 text-sm text-white placeholder-[#4E7684] focus:outline-none focus:border-[#50E8F4]/70 focus:shadow-[0_0_0_3px_rgba(80,232,244,0.15)] transition-colors transition-shadow';
+  'w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#001014] border border-[#50E8F4]/10 text-sm text-[#C7F8FE] placeholder-[#4E7684] focus:outline-none focus:border-[#50E8F4]/70 focus:shadow-[0_0_0_3px_rgba(80,232,244,0.15)] transition-colors transition-shadow';
 const labelClass =
   'block text-xs font-mono uppercase tracking-wider text-[#7FA8B5] mb-1.5';
 const errorClass = 'text-xs text-[#50E8F4] mt-1.5';
 const primaryBtnClass =
   'w-full py-2.5 px-4 rounded-xl bg-[#50E8F4] hover:bg-[#50E8F4] disabled:opacity-50 disabled:cursor-not-allowed text-[#001619] text-sm font-semibold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-[#50E8F4]/20';
 const linkBtnClass =
-  'text-[#50E8F4] hover:text-white text-xs font-semibold transition-colors underline underline-offset-2';
+  'text-[#50E8F4] hover:text-[#C7F8FE] text-xs font-semibold transition-colors underline underline-offset-2';
 
 function AuthShell({
   subtitle,
@@ -105,7 +105,7 @@ function AuthShell({
               : { opacity: 1, y: 0 }
         }
         transition={{ duration: prefersReduced ? 0.2 : 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full max-w-md rounded-2xl border border-white/10 bg-[#12141A]/90 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.6)] backdrop-blur sm:p-6"
+        className="relative z-10 w-full max-w-md rounded-2xl border border-[#50E8F4]/10 bg-[#12141A]/90 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.6)] backdrop-blur sm:p-6"
       >
         <motion.div
           initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
@@ -116,7 +116,7 @@ function AuthShell({
           <div className="w-11 h-11 rounded-xl bg-[#50E8F4]/10 border border-[#50E8F4]/30 flex items-center justify-center mb-3">
             <LogoMark className="w-6 h-6 text-[#50E8F4]" />
           </div>
-          <h1 className="font-heading text-2xl font-bold tracking-tight text-white">
+          <h1 className="font-heading text-2xl font-bold tracking-tight text-[#C7F8FE]">
             CYBER <span className="text-[#50E8F4]">VAULT</span>
           </h1>
           <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#7FA8B5] mt-1.5">
@@ -229,14 +229,14 @@ function PasswordField({
           placeholder={placeholder}
           autoComplete={autoComplete}
           disabled={disabled}
-          className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-[#001014] border border-white/10 text-sm text-white placeholder-[#4E7684] focus:outline-none focus:border-[#50E8F4]/70 focus:shadow-[0_0_0_3px_rgba(80,232,244,0.15)] transition-colors transition-shadow"
+          className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-[#001014] border border-[#50E8F4]/10 text-sm text-[#C7F8FE] placeholder-[#4E7684] focus:outline-none focus:border-[#50E8F4]/70 focus:shadow-[0_0_0_3px_rgba(80,232,244,0.15)] transition-colors transition-shadow"
         />
         <button
           type="button"
           onClick={() => setShow((v) => !v)}
           aria-label={show ? 'Hide password' : 'Show password'}
           disabled={disabled}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7FA8B5] hover:text-white transition-colors"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7FA8B5] hover:text-[#C7F8FE] transition-colors"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -366,7 +366,7 @@ export function ChooseDisplayNameScreen({
             type="button"
             onClick={onLogout}
             disabled={busy}
-            className="w-full text-center text-sm text-[#7FA8B5] underline-offset-4 transition-colors hover:text-white hover:underline disabled:opacity-50"
+            className="w-full text-center text-sm text-[#7FA8B5] underline-offset-4 transition-colors hover:text-[#C7F8FE] hover:underline disabled:opacity-50"
           >
             Log out — back to login
           </button>
@@ -611,7 +611,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
       <div
         role="tablist"
         aria-label="Account mode"
-        className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#001014] border border-white/5 mb-4"
+        className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#001014] border border-[#50E8F4]/5 mb-4"
       >
         {(
           [
@@ -627,7 +627,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
             disabled={busy || success}
             onClick={() => switchMode(tab.id)}
             className={`relative py-2 text-xs font-semibold rounded-lg transition-colors ${
-              mode === tab.id ? 'text-[#001619]' : 'text-[#7FA8B5] hover:text-white'
+              mode === tab.id ? 'text-[#001619]' : 'text-[#7FA8B5] hover:text-[#C7F8FE]'
             }`}
           >
             {mode === tab.id && (
@@ -757,7 +757,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
 
         <Expand show={mode === 'signup' && password.length > 0}>
           <div>
-            <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+            <div className="h-1.5 rounded-full bg-[#C7F8FE]/10 overflow-hidden">
               <motion.div
                 className="h-full rounded-full"
                 animate={{ width: `${strengthPct}%`, backgroundColor: strengthColor }}
@@ -766,13 +766,13 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
             </div>
             <p className="text-xs text-[#7FA8B5] mt-1.5">
               Password strength:{' '}
-              <span className="text-white">{strength.label}</span>
+              <span className="text-[#C7F8FE]">{strength.label}</span>
             </p>
           </div>
         </Expand>
 
         <Expand show={mode === 'signup'}>
-          <p className="text-[11px] leading-relaxed text-[#7FA8B5] bg-white/[0.03] border border-white/5 rounded-lg px-3 py-1.5">
+          <p className="text-[11px] leading-relaxed text-[#7FA8B5] bg-white/[0.03] border border-[#50E8F4]/5 rounded-lg px-3 py-1.5">
             Research is visible to others unless you turn it off in Profile.
           </p>
         </Expand>

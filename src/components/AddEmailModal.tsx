@@ -91,7 +91,7 @@ function OtpCodeInput({
           onKeyDown={(e) => handleKeyDown(i, e)}
           onPaste={handlePaste}
           onFocus={(e) => e.target.select()}
-          className="h-12 w-full rounded-xl border border-white/10 bg-[#001619] text-center font-mono-tech text-lg font-semibold text-[#C7F8FE] transition-colors focus:border-[#50E8F4]/60 focus:outline-none disabled:opacity-50"
+          className="h-12 w-full rounded-xl border border-[#50E8F4]/10 bg-[#001619] text-center font-mono-tech text-lg font-semibold text-[#C7F8FE] transition-colors focus:border-[#50E8F4]/60 focus:outline-none disabled:opacity-50"
         />
       ))}
     </div>
@@ -246,7 +246,7 @@ export function AddEmailModal({ open, onClose, onDone }: AddEmailModalProps) {
         initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 8 }}
         animate={prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-        className="relative z-10 w-full max-w-md rounded-3xl border border-white/15 bg-[#001619] p-6 shadow-2xl sm:p-7"
+        className="relative z-10 w-full max-w-md rounded-3xl border border-[#50E8F4]/15 bg-[#001619] p-6 shadow-2xl sm:p-7"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5">
@@ -266,7 +266,7 @@ export function AddEmailModal({ open, onClose, onDone }: AddEmailModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="btn-tactile rounded-full p-1.5 text-[#8FB8C4] hover:bg-white/5 hover:text-white"
+            className="btn-tactile rounded-full p-1.5 text-[#8FB8C4] hover:bg-[#C7F8FE]/5 hover:text-[#C7F8FE]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -296,7 +296,7 @@ export function AddEmailModal({ open, onClose, onDone }: AddEmailModalProps) {
               placeholder="you@example.com"
               autoComplete="email"
               disabled={busy}
-              className="w-full rounded-xl border border-white/10 bg-[#001619] px-3.5 py-2.5 text-sm text-[#C7F8FE] placeholder-[#4E7684] transition-colors focus:border-[#50E8F4]/60 focus:outline-none disabled:opacity-50"
+              className="w-full rounded-xl border border-[#50E8F4]/10 bg-[#001619] px-3.5 py-2.5 text-sm text-[#C7F8FE] placeholder-[#4E7684] transition-colors focus:border-[#50E8F4]/60 focus:outline-none disabled:opacity-50"
             />
             {emailError && (
               <p role="alert" className="mt-1.5 text-xs text-[#50E8F4]">
@@ -332,7 +332,7 @@ export function AddEmailModal({ open, onClose, onDone }: AddEmailModalProps) {
             </div>
 
             {info && (
-              <p role="status" className="mt-3 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-[#8FB8C4]">
+              <p role="status" className="mt-3 rounded-lg border border-[#50E8F4]/10 bg-white/[0.03] px-3 py-2 text-xs text-[#8FB8C4]">
                 {info}
               </p>
             )}
@@ -356,7 +356,7 @@ export function AddEmailModal({ open, onClose, onDone }: AddEmailModalProps) {
                 type="button"
                 onClick={handleUseDifferentEmail}
                 disabled={busy}
-                className="btn-tactile inline-flex items-center gap-1.5 text-[#8FB8C4] hover:text-white disabled:opacity-50"
+                className="btn-tactile inline-flex items-center gap-1.5 text-[#8FB8C4] hover:text-[#C7F8FE] disabled:opacity-50"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 Use a different email
@@ -365,7 +365,7 @@ export function AddEmailModal({ open, onClose, onDone }: AddEmailModalProps) {
                 type="button"
                 onClick={() => void handleResend()}
                 disabled={busy || resendBusy || resendIn > 0}
-                className="btn-tactile text-[#8FB8C4] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                className="btn-tactile text-[#8FB8C4] hover:text-[#C7F8FE] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {resendBusy
                   ? 'Sending…'

@@ -115,7 +115,7 @@ const LINK_FIELDS = [
 type LinkKey = (typeof LINK_FIELDS)[number]['key'];
 
 const inputClass =
-  'w-full rounded-xl border border-white/10 bg-[#001619] px-3.5 py-2.5 text-sm text-[#C7F8FE] placeholder-[#4E7684] transition-colors focus:border-[#50E8F4]/60 focus:outline-none disabled:opacity-50';
+  'w-full rounded-xl border border-[#50E8F4]/10 bg-[#001619] px-3.5 py-2.5 text-sm text-[#C7F8FE] placeholder-[#4E7684] transition-colors focus:border-[#50E8F4]/60 focus:outline-none disabled:opacity-50';
 const labelClass =
   'mb-1.5 block font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[#8FB8C4]';
 const errorClass = 'mt-1.5 text-xs text-[#50E8F4]';
@@ -535,7 +535,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
         initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, delay: 0, ease: [0.16, 1, 0.3, 1] }}
-        className="rounded-2xl border border-white/10 bg-[#001619] p-6 sm:p-7">
+        className="rounded-2xl border border-[#50E8F4]/10 bg-[#001619] p-6 sm:p-7">
         <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
           <motion.div
             whileHover={prefersReduced ? undefined : { scale: 1.03 }}
@@ -558,7 +558,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
                     Verified
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono-tech text-[10px] text-[#8FB8C4]">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#50E8F4]/10 bg-[#C7F8FE]/5 px-2 py-0.5 font-mono-tech text-[10px] text-[#8FB8C4]">
                     Unverified
                   </span>
                 )}
@@ -609,7 +609,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
         initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-5 rounded-2xl border border-white/10 bg-[#001619] p-6 sm:p-7">
+        className="mt-5 rounded-2xl border border-[#50E8F4]/10 bg-[#001619] p-6 sm:p-7">
         <h2 className="font-display text-lg font-semibold text-[#C7F8FE]">Edit profile</h2>
         <p className="mt-1 text-sm text-[#8FB8C4]">How you appear to other researchers.</p>
 
@@ -628,7 +628,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={avatarBusy}
-              className="btn-tactile inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#00202A] px-4 py-2 font-mono-tech text-xs text-[#C7F8FE] hover:border-[#50E8F4]/50 disabled:opacity-50"
+              className="btn-tactile inline-flex items-center gap-2 rounded-full border border-[#50E8F4]/15 bg-[#00202A] px-4 py-2 font-mono-tech text-xs text-[#C7F8FE] hover:border-[#50E8F4]/50 disabled:opacity-50"
             >
               {avatarBusy ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -774,7 +774,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
             type="button"
             onClick={handleDiscard}
             disabled={!dirty || saving}
-            className="btn-tactile rounded-full border border-white/15 bg-transparent px-4 py-2 text-sm font-medium text-[#8FB8C4] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="btn-tactile rounded-full border border-[#50E8F4]/15 bg-transparent px-4 py-2 text-sm font-medium text-[#8FB8C4] hover:text-[#C7F8FE] disabled:cursor-not-allowed disabled:opacity-40"
           >
             Discard
           </button>
@@ -794,7 +794,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
         initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-5 rounded-2xl border border-white/10 bg-[#001619] p-6 sm:p-7">
+        className="mt-5 rounded-2xl border border-[#50E8F4]/10 bg-[#001619] p-6 sm:p-7">
         <h2 className="font-display text-lg font-semibold text-[#C7F8FE]">Privacy</h2>
         <div className="mt-4 flex items-start justify-between gap-4">
           <div>
@@ -834,7 +834,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
         initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-5 rounded-2xl border border-white/10 bg-[#001619] p-6 sm:p-7">
+        className="mt-5 rounded-2xl border border-[#50E8F4]/10 bg-[#001619] p-6 sm:p-7">
         <h2 className="font-display text-lg font-semibold text-[#C7F8FE]">Account</h2>
 
         {/* Change-email is only for accounts with a real email; name
@@ -850,7 +850,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
           <button
             type="button"
             onClick={() => setEmailModalOpen(true)}
-            className="btn-tactile inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#00202A] px-4 py-2 font-mono-tech text-xs text-[#C7F8FE] hover:border-[#50E8F4]/50"
+            className="btn-tactile inline-flex items-center gap-2 rounded-full border border-[#50E8F4]/15 bg-[#00202A] px-4 py-2 font-mono-tech text-xs text-[#C7F8FE] hover:border-[#50E8F4]/50"
           >
             <Mail className="h-3.5 w-3.5" aria-hidden="true" />
             Change email
@@ -904,7 +904,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
                               : strength.score <= 3
                                 ? 'bg-amber-400'
                                 : 'bg-emerald-400'
-                            : 'bg-white/10'
+                            : 'bg-[#C7F8FE]/10'
                         }`}
                       />
                     ))}
@@ -964,7 +964,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
             className={`btn-tactile inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono-tech text-xs disabled:opacity-50 ${
               signOutArmed
                 ? 'bg-[#50E8F4] text-[#001619] hover:bg-[#50E8F4]'
-                : 'border border-white/15 bg-[#00202A] text-[#C7F8FE] hover:border-[#50E8F4]/50'
+                : 'border border-[#50E8F4]/15 bg-[#00202A] text-[#C7F8FE] hover:border-[#50E8F4]/50'
             }`}
           >
             <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
@@ -978,7 +978,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
         initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-5 rounded-2xl border border-white/10 bg-[#001619] p-6 sm:p-7">
+        className="mt-5 rounded-2xl border border-[#50E8F4]/10 bg-[#001619] p-6 sm:p-7">
         <h2 className="font-display text-lg font-semibold text-[#C7F8FE]">Your data</h2>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-5">
@@ -997,7 +997,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
             type="button"
             onClick={() => void handleExport()}
             disabled={exportBusy}
-            className="btn-tactile inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#00202A] px-4 py-2 font-mono-tech text-xs text-[#C7F8FE] hover:border-[#50E8F4]/50 disabled:opacity-50"
+            className="btn-tactile inline-flex items-center gap-2 rounded-full border border-[#50E8F4]/15 bg-[#00202A] px-4 py-2 font-mono-tech text-xs text-[#C7F8FE] hover:border-[#50E8F4]/50 disabled:opacity-50"
           >
             {exportBusy ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -1063,7 +1063,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-5 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/15 bg-[#001619]/95 px-3 py-2 shadow-2xl shadow-black/60"
+            className="fixed bottom-5 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-2 rounded-full border border-[#50E8F4]/15 bg-[#001619]/95 px-3 py-2 shadow-2xl shadow-black/60"
           >
             <span className="pl-2 font-mono-tech text-[11px] text-[#8FB8C4]">
               Unsaved changes
@@ -1072,7 +1072,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
               type="button"
               onClick={handleDiscard}
               disabled={saving}
-              className="btn-tactile rounded-full border border-white/15 px-4 py-1.5 text-xs font-medium text-[#8FB8C4] hover:text-white disabled:opacity-40"
+              className="btn-tactile rounded-full border border-[#50E8F4]/15 px-4 py-1.5 text-xs font-medium text-[#8FB8C4] hover:text-[#C7F8FE] disabled:opacity-40"
             >
               Discard
             </button>
@@ -1092,7 +1092,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
       {toast && (
         <div
           role="status"
-          className="fixed bottom-6 left-1/2 z-[80] flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-[#00202A] px-4 py-2.5 text-sm text-[#C7F8FE] shadow-2xl shadow-black/60"
+          className="fixed bottom-6 left-1/2 z-[80] flex -translate-x-1/2 items-center gap-2 rounded-full border border-[#50E8F4]/10 bg-[#00202A] px-4 py-2.5 text-sm text-[#C7F8FE] shadow-2xl shadow-black/60"
         >
           <Check className="h-4 w-4 text-[#50E8F4]" aria-hidden="true" />
           {toast}
@@ -1100,7 +1100,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
             type="button"
             onClick={() => setToast(null)}
             aria-label="Dismiss"
-            className="ml-1 text-[#8FB8C4] hover:text-white"
+            className="ml-1 text-[#8FB8C4] hover:text-[#C7F8FE]"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>

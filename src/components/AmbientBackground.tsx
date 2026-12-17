@@ -28,7 +28,7 @@ export function AmbientBackground() {
         className="absolute -inset-[10%] opacity-[0.035] will-change-transform"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.5) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(80,232,244,0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(80,232,244,0.35) 1px, transparent 1px)',
           backgroundSize: '48px 48px',
         }}
       />
@@ -43,7 +43,7 @@ export function AmbientBackground() {
       />
       <div
         className="absolute bottom-0 right-1/5 h-[460px] w-[460px] rounded-full"
-        style={{ background: 'radial-gradient(circle, rgba(80,232,244,0.08) 0%, transparent 65%)' }}
+        style={{ background: 'radial-gradient(circle, rgba(199,248,254,0.07) 0%, transparent 65%)' }}
       />
     </div>
   );

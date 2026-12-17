@@ -147,7 +147,7 @@ export function EntryDrawer({
             className="relative z-10 flex max-h-[94dvh] w-full max-w-4xl flex-col overflow-y-auto rounded-3xl border border-white/12 bg-[#001619] p-6 shadow-2xl sm:p-8"
           >
             {/* Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+            <div className="flex items-start justify-between gap-4 border-b border-[#50E8F4]/10 pb-5">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#50E8F4]/40 bg-[#50E8F4]/12 text-[#50E8F4]">
                   <BookOpen className="h-4 w-4" />
@@ -201,7 +201,7 @@ export function EntryDrawer({
                     value={book.status === 'In Progress' ? 'Reading' : book.status}
                     disabled={isReadOnly}
                     onChange={(e) => onStatusChange(book.id, e.target.value as BookStatus)}
-                    className="rounded-xl border border-white/15 bg-[#001619] px-3 py-2 font-mono-tech text-xs text-[#C7F8FE] focus:border-[#50E8F4]/60 focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="rounded-xl border border-[#50E8F4]/15 bg-[#001619] px-3 py-2 font-mono-tech text-xs text-[#C7F8FE] focus:border-[#50E8F4]/60 focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     <option value="Reading">Reading</option>
                     <option value="Queued">Queued</option>
@@ -211,7 +211,7 @@ export function EntryDrawer({
               </div>
 
               {/* Notes Header */}
-              <div className="flex items-center justify-between border-t border-white/10 pt-5">
+              <div className="flex items-center justify-between border-t border-[#50E8F4]/10 pt-5">
                 <h4 className="font-display text-lg font-semibold text-[#C7F8FE]">
                   Notes ({book.notes.length})
                 </h4>
@@ -253,7 +253,7 @@ export function EntryDrawer({
                         value={newTitle}
                         onChange={(e) => setNewTitle(e.target.value)}
                         placeholder="Note title..."
-                        className="w-full rounded-xl border border-white/15 bg-[#001619] px-3 py-2 text-sm text-[#C7F8FE] placeholder:text-[#8FB8C4]/60 focus:border-[#50E8F4]/60 focus:outline-none"
+                        className="w-full rounded-xl border border-[#50E8F4]/15 bg-[#001619] px-3 py-2 text-sm text-[#C7F8FE] placeholder:text-[#8FB8C4]/60 focus:border-[#50E8F4]/60 focus:outline-none"
                       />
                     </div>
 
@@ -274,7 +274,7 @@ export function EntryDrawer({
                       <button
                         type="button"
                         onClick={resetAddForm}
-                        className="btn-tactile rounded-full border border-white/15 px-4 py-1.5 font-mono-tech text-[11px] text-[#8FB8C4] hover:text-[#C7F8FE]"
+                        className="btn-tactile rounded-full border border-[#50E8F4]/15 px-4 py-1.5 font-mono-tech text-[11px] text-[#8FB8C4] hover:text-[#C7F8FE]"
                       >
                         Cancel
                       </button>
@@ -299,7 +299,7 @@ export function EntryDrawer({
                     <button
                       type="button"
                       onClick={() => setAddingNote(true)}
-                      className="btn-tactile mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#00202A] px-4 py-2 font-mono-tech text-[11px] text-[#C7F8FE] hover:border-[#50E8F4]/50"
+                      className="btn-tactile mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#50E8F4]/15 bg-[#00202A] px-4 py-2 font-mono-tech text-[11px] text-[#C7F8FE] hover:border-[#50E8F4]/50"
                     >
                       <Plus className="h-3.5 w-3.5 text-[#50E8F4]" />
                       Add note
@@ -319,7 +319,7 @@ export function EntryDrawer({
                         animate={{ opacity: 1, y: 0 }}
                         layout={!prefersReduced}
                         transition={{ duration: 0.3, delay: Math.min(i, 8) * 0.045, ease: [0.23, 1, 0.32, 1], layout: { duration: 0.32, ease: [0.32, 0.72, 0, 1] } }}
-                        className={`overflow-hidden rounded-2xl border bg-[#00202A]/90 transition-colors duration-300 ${isExpanded ? 'border-[#50E8F4]/40 shadow-[0_0_24px_rgba(80,232,244,0.12)]' : 'border-white/10 hover:border-white/20'}`}
+                        className={`overflow-hidden rounded-2xl border bg-[#00202A]/90 transition-colors duration-300 ${isExpanded ? 'border-[#50E8F4]/40 shadow-[0_0_24px_rgba(80,232,244,0.12)]' : 'border-[#50E8F4]/10 hover:border-[#50E8F4]/20'}`}
                       >
                         <button
                           type="button"
@@ -367,7 +367,7 @@ export function EntryDrawer({
                                   required
                                   value={editTitle}
                                   onChange={(e) => setEditTitle(e.target.value)}
-                                  className="w-full rounded-xl border border-white/15 bg-[#001619] px-3 py-2 text-sm text-[#C7F8FE] focus:border-[#50E8F4]/60 focus:outline-none"
+                                  className="w-full rounded-xl border border-[#50E8F4]/15 bg-[#001619] px-3 py-2 text-sm text-[#C7F8FE] focus:border-[#50E8F4]/60 focus:outline-none"
                                 />
                                 <RichTextEditor
                                   value={editContent}
@@ -380,7 +380,7 @@ export function EntryDrawer({
                                   <button
                                     type="button"
                                     onClick={() => setEditingNoteId(null)}
-                                    className="btn-tactile rounded-full border border-white/15 px-3.5 py-1.5 font-mono-tech text-[10px] text-[#8FB8C4]"
+                                    className="btn-tactile rounded-full border border-[#50E8F4]/15 px-3.5 py-1.5 font-mono-tech text-[10px] text-[#8FB8C4]"
                                   >
                                     Cancel
                                   </button>

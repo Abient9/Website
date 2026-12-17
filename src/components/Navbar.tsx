@@ -153,7 +153,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                           : { type: 'spring', stiffness: 500, damping: 18 }
                       }
                       aria-label={`${unreadChatCount} unread chat messages`}
-                      className="absolute -right-2.5 -top-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#50E8F4] px-1 font-mono-tech text-[9px] font-bold leading-none text-[#001619] shadow-[0_0_10px_rgba(80,232,244,0.7)]"
+                      className="absolute -right-2.5 -top-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gradient-to-r from-[#50E8F4] to-[#35C4D8] px-1 font-mono-tech text-[9px] font-bold leading-none text-[#001619] shadow-[0_0_10px_rgba(80,232,244,0.7)]"
                     >
                       {unreadChatCount > 99 ? '99+' : unreadChatCount}
                     </motion.span>
@@ -175,7 +175,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
               aria-haspopup="menu"
               aria-expanded={menuOpen}
               aria-label="Account menu"
-              className="btn-tactile flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-white/15 leading-none transition-colors hover:border-[#50E8F4]/50 focus-visible:outline-none"
+              className="btn-tactile flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-[#50E8F4]/15 leading-none transition-colors hover:border-[#50E8F4]/50 focus-visible:outline-none"
             >
               <UserAvatar profile={profile} size={36} />
             </button>
@@ -187,7 +187,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -4, scale: 0.98 }}
                   transition={{ duration: 0.15, ease: [0.23, 1, 0.32, 1] }}
-                  className="absolute right-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-2xl border border-white/10 bg-[#001619]/95 shadow-2xl"
+                  className="absolute right-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-2xl border border-[#50E8F4]/10 bg-[#001619]/95 shadow-2xl"
                 >
                   <div className="flex items-center gap-3 border-b border-white/[0.07] px-4 py-3">
                     <UserAvatar profile={profile} size={36} />
@@ -221,7 +221,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                           setMenuOpen(false);
                           onLogout();
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm text-[#8FB8C4] transition-colors hover:bg-white/[0.05] hover:text-white"
+                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm text-[#8FB8C4] transition-colors hover:bg-white/[0.05] hover:text-[#C7F8FE]"
                       >
                         <LogOut className="h-4 w-4" />
                         Log out
@@ -244,7 +244,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
         >
           {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           {unreadChatCount > 0 && activeTab !== 'chat' && (
-            <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#50E8F4] px-1 font-mono-tech text-[9px] font-bold leading-none text-[#001619] shadow-[0_0_10px_rgba(80,232,244,0.7)]">
+            <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-gradient-to-r from-[#50E8F4] to-[#35C4D8] px-1 font-mono-tech text-[9px] font-bold leading-none text-[#001619] shadow-[0_0_10px_rgba(80,232,244,0.7)]">
               {unreadChatCount > 99 ? '99+' : unreadChatCount}
             </span>
           )}
@@ -259,7 +259,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-            className="border-t border-white/10 bg-[#001619]/95 px-6 py-4 md:hidden"
+            className="border-t border-[#50E8F4]/10 bg-[#001619]/95 px-6 py-4 md:hidden"
           >
             <div className="flex flex-col gap-1.5">
               {NAV_TABS.map((tab) => {
@@ -290,7 +290,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                     <span className="relative z-10">
                       <Icon className={cn('h-4 w-4', isActive || (tab.id === 'chat' && unreadChatCount > 0) ? 'text-[#50E8F4]' : 'text-[#8FB8C4]')} />
                       {tab.id === 'chat' && unreadChatCount > 0 && !isActive && (
-                        <span className="absolute -right-2.5 -top-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#50E8F4] px-1 font-mono-tech text-[9px] font-bold leading-none text-[#001619] shadow-[0_0_10px_rgba(80,232,244,0.7)]">
+                        <span className="absolute -right-2.5 -top-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gradient-to-r from-[#50E8F4] to-[#35C4D8] px-1 font-mono-tech text-[9px] font-bold leading-none text-[#001619] shadow-[0_0_10px_rgba(80,232,244,0.7)]">
                           {unreadChatCount > 99 ? '99+' : unreadChatCount}
                         </span>
                       )}
@@ -300,7 +300,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                 );
               })}
               {profile && (
-                <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-3 px-2">
+                <div className="mt-2 flex items-center justify-between border-t border-[#50E8F4]/10 pt-3 px-2">
                   <button
                     type="button"
                     onClick={openProfile}
@@ -317,7 +317,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                         setMobileOpen(false);
                         onLogout();
                       }}
-                      className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#001619] px-3 py-1.5 text-xs font-medium text-[#8FB8C4] hover:text-white"
+                      className="flex items-center gap-1.5 rounded-lg border border-[#50E8F4]/10 bg-[#001619] px-3 py-1.5 text-xs font-medium text-[#8FB8C4] hover:text-[#C7F8FE]"
                     >
                       <LogOut className="h-3.5 w-3.5" />
                       <span>Log out</span>

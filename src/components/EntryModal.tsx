@@ -89,9 +89,9 @@ export function EntryModal({ open, section, onClose, onSave }: EntryModalProps) 
             animate={prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 6, transition: { duration: 0.15, ease: [0.16, 1, 0.3, 1] } }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#001619] shadow-2xl sm:max-h-[calc(100dvh-3rem)]"
+            className="relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col overflow-hidden rounded-3xl border border-[#50E8F4]/15 bg-[#001619] shadow-2xl sm:max-h-[calc(100dvh-3rem)]"
           >
-            <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-6 py-4 sm:px-7">
+            <div className="flex shrink-0 items-center justify-between border-b border-[#50E8F4]/10 px-6 py-4 sm:px-7">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#50E8F4]/40 bg-[#50E8F4]/15 text-[#50E8F4]">
                   <BookPlus className="h-4 w-4" />
@@ -140,17 +140,17 @@ export function EntryModal({ open, section, onClose, onSave }: EntryModalProps) 
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="Enter the book title..."
-                    className="w-full rounded-xl border border-white/15 bg-[#001619] px-3.5 py-2.5 text-sm text-[#C7F8FE] placeholder:text-[#8FB8C4]/60 focus:border-[#50E8F4]/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#50E8F4]/15 bg-[#001619] px-3.5 py-2.5 text-sm text-[#C7F8FE] placeholder:text-[#8FB8C4]/60 focus:border-[#50E8F4]/60 focus:outline-none"
                   />
                 </motion.div>
 
               </div>
 
-              <div className="flex shrink-0 items-center justify-end gap-3 border-t border-white/10 bg-[#001619] px-6 py-4 sm:px-7">
+              <div className="flex shrink-0 items-center justify-end gap-3 border-t border-[#50E8F4]/10 bg-[#001619] px-6 py-4 sm:px-7">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="btn-tactile rounded-full border border-white/15 px-5 py-2.5 font-mono-tech text-xs text-[#8FB8C4] hover:text-[#C7F8FE]"
+                  className="btn-tactile rounded-full border border-[#50E8F4]/15 px-5 py-2.5 font-mono-tech text-xs text-[#8FB8C4] hover:text-[#C7F8FE]"
                 >
                   CANCEL
                 </button>
