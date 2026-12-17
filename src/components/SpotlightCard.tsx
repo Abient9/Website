@@ -34,7 +34,7 @@ export function SpotlightCard({
     // Write straight to the DOM: setState here re-rendered the card on
     // every mousemove, which read as jitter across books/notes.
     if (spotRef.current) {
-      spotRef.current.style.background = `radial-gradient(240px circle at ${e.clientX - rect.left}px ${e.clientY - rect.top}px, rgba(80, 232, 244, 0.12), transparent 70%)`;
+      spotRef.current.style.background = `radial-gradient(240px circle at ${e.clientX - rect.left}px ${e.clientY - rect.top}px, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 70%)`;
       spotRef.current.style.opacity = '1';
     }
   };
@@ -60,7 +60,7 @@ export function SpotlightCard({
       aria-label={ariaLabel}
       onKeyDown={onKeyDown}
       className={cn(
-        'relative overflow-hidden transition-[border-color,box-shadow] duration-200 hover:border-[#50E8F4]/45 hover:shadow-[0_8px_28px_rgba(80,232,244,0.12)]',
+        'relative overflow-hidden transition-[border-color,box-shadow] duration-200 hover:border-accent/45 hover:shadow-[0_8px_28px_color-mix(in_srgb,var(--color-accent)_12%,transparent)]',
         className
       )}
     >

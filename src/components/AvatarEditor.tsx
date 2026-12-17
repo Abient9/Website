@@ -136,7 +136,7 @@ export function AvatarEditor({ file, busy, onCancel, onApply }: AvatarEditorProp
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     const k = OUTPUT / VIEWPORT;
-    ctx.fillStyle = '#001619';
+    ctx.fillStyle = 'var(--color-void)';
     ctx.fillRect(0, 0, OUTPUT, OUTPUT);
     ctx.filter = filter;
     ctx.translate(OUTPUT / 2 + offsetX * k, OUTPUT / 2 + offsetY * k);
@@ -156,7 +156,7 @@ export function AvatarEditor({ file, busy, onCancel, onApply }: AvatarEditorProp
     max: number,
     onChange: (v: number) => void
   ) => (
-    <label className="flex items-center gap-3 text-xs text-[#8FB8C4]">
+    <label className="flex items-center gap-3 text-xs text-muted">
       <span className="w-20 shrink-0 font-mono-tech text-[10px] uppercase tracking-[0.08em]">
         {label}
       </span>
@@ -166,17 +166,17 @@ export function AvatarEditor({ file, busy, onCancel, onApply }: AvatarEditorProp
         max={max}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="h-1 flex-1 cursor-pointer appearance-none rounded-full bg-white/15 accent-[#50E8F4]"
+        className="h-1 flex-1 cursor-pointer appearance-none rounded-full bg-white/15 accent-accent"
         aria-label={label}
       />
-      <span className="w-10 shrink-0 text-right font-mono-tech text-[11px] text-[#C7F8FE]">
+      <span className="w-10 shrink-0 text-right font-mono-tech text-[11px] text-ink">
         {value}%
       </span>
     </label>
   );
 
   const toolBtn =
-    'flex h-9 w-9 items-center justify-center rounded-xl border border-white/12 bg-[#00202A] text-[#C7F8FE] transition-colors hover:border-[#50E8F4]/50 hover:text-[#C7F8FE] focus:outline-none focus:ring-2 focus:ring-[#50E8F4]/60 disabled:opacity-50';
+    'flex h-9 w-9 items-center justify-center rounded-xl border border-white/12 bg-panel text-ink transition-colors hover:border-accent/50 hover:text-ink focus:outline-none focus:ring-2 focus:ring-accent/60 disabled:opacity-50';
 
   return createPortal(
     <AnimatePresence>
@@ -199,10 +199,10 @@ export function AvatarEditor({ file, busy, onCancel, onApply }: AvatarEditorProp
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: prefersReduced ? 0.1 : 0.22, ease: 'easeOut' }}
-            className="my-auto w-full max-w-md rounded-2xl border border-white/12 bg-[#001619] p-5 shadow-2xl"
+            className="my-auto w-full max-w-md rounded-2xl border border-white/12 bg-void p-5 shadow-2xl"
           >
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-base font-semibold text-[#C7F8FE]">
+              <h2 className="font-display text-base font-semibold text-ink">
                 Edit profile photo
               </h2>
               <button
@@ -210,24 +210,24 @@ export function AvatarEditor({ file, busy, onCancel, onApply }: AvatarEditorProp
                 onClick={onCancel}
                 disabled={busy}
                 aria-label="Cancel editing"
-                className="rounded-lg p-1.5 text-[#8FB8C4] hover:bg-[#C7F8FE]/5 hover:text-[#C7F8FE] disabled:opacity-50"
+                className="rounded-lg p-1.5 text-muted hover:bg-ink/5 hover:text-ink disabled:opacity-50"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <p className="mt-1 text-xs text-[#8FB8C4]">
+            <p className="mt-1 text-xs text-muted">
               Drag the photo to position it inside the circle.
             </p>
 
             {loadError ? (
-              <p role="alert" className="mt-4 rounded-lg border border-[#50E8F4]/30 bg-[#50E8F4]/10 px-3 py-2 text-xs text-[#C7F8FE]">
+              <p role="alert" className="mt-4 rounded-lg border border-accent/30 bg-accent/10 px-3 py-2 text-xs text-ink">
                 {loadError}
               </p>
             ) : (
               <>
                 {/* Crop viewport with circular mask guide */}
                 <div
-                  className="relative mx-auto mt-4 cursor-grab touch-none select-none overflow-hidden rounded-2xl bg-[#001619] active:cursor-grabbing"
+                  className="relative mx-auto mt-4 cursor-grab touch-none select-none overflow-hidden rounded-2xl bg-void active:cursor-grabbing"
                   style={{ width: VIEWPORT, height: VIEWPORT, maxWidth: '100%' }}
                   onPointerDown={onPointerDown}
                   onPointerMove={onPointerMove}
@@ -252,7 +252,7 @@ export function AvatarEditor({ file, busy, onCancel, onApply }: AvatarEditorProp
                   )}
                   {!img && (
                     <div className="flex h-full items-center justify-center">
-                      <Loader2 className="h-6 w-6 animate-spin text-[#50E8F4]" />
+                      <Loader2 className="h-6 w-6 animate-spin text-accent" />
                     </div>
                   )}
                   {/* Dim everything outside the circle */}
@@ -264,17 +264,17 @@ export function AvatarEditor({ file, busy, onCancel, onApply }: AvatarEditorProp
 
                 {/* Zoom */}
                 <div className="mt-4 flex items-center gap-3">
-                  <ZoomOut className="h-4 w-4 shrink-0 text-[#8FB8C4]" aria-hidden="true" />
+                  <ZoomOut className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
                   <input
                     type="range"
                     min={100}
                     max={300}
                     value={Math.round(edit.zoom * 100)}
                     onChange={(e) => patch({ zoom: Number(e.target.value) / 100 })}
-                    className="h-1 flex-1 cursor-pointer appearance-none rounded-full bg-white/15 accent-[#50E8F4]"
+                    className="h-1 flex-1 cursor-pointer appearance-none rounded-full bg-white/15 accent-accent"
                     aria-label="Zoom"
                   />
-                  <ZoomIn className="h-4 w-4 shrink-0 text-[#8FB8C4]" aria-hidden="true" />
+                  <ZoomIn className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
                 </div>
 
                 {/* Rotate / flip / reset + live circular preview */}
@@ -318,10 +318,10 @@ export function AvatarEditor({ file, busy, onCancel, onApply }: AvatarEditorProp
                     </button>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <span className="font-mono-tech text-[10px] uppercase tracking-[0.08em] text-[#8FB8C4]">
+                    <span className="font-mono-tech text-[10px] uppercase tracking-[0.08em] text-muted">
                       Preview
                     </span>
-                    <span className="relative block h-12 w-12 overflow-hidden rounded-full border border-[#50E8F4]/20 bg-[#001619]">
+                    <span className="relative block h-12 w-12 overflow-hidden rounded-full border border-accent/20 bg-void">
                       {objectUrl && img && (
                         <img
                           src={objectUrl}
@@ -355,7 +355,7 @@ export function AvatarEditor({ file, busy, onCancel, onApply }: AvatarEditorProp
                 type="button"
                 onClick={onCancel}
                 disabled={busy}
-                className="rounded-full border border-[#50E8F4]/15 bg-[#00202A] px-4 py-2 text-sm font-medium text-[#C7F8FE] transition-colors hover:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/40 disabled:opacity-50"
+                className="rounded-full border border-accent/15 bg-panel px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/40 disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -363,7 +363,7 @@ export function AvatarEditor({ file, busy, onCancel, onApply }: AvatarEditorProp
                 type="button"
                 onClick={() => void apply()}
                 disabled={busy || !img}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#50E8F4] px-4 py-2 text-sm font-semibold text-[#001619] transition-colors hover:bg-[#50E8F4] focus:outline-none focus:ring-2 focus:ring-[#50E8F4]/60 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-void transition-colors hover:bg-accent focus:outline-none focus:ring-2 focus:ring-accent/60 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {busy ? (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

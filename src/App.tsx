@@ -18,6 +18,7 @@ import { IntroOverlay } from '@/components/IntroOverlay';
 import { EntryModal } from '@/components/EntryModal';
 import { EntryDrawer } from '@/components/EntryDrawer';
 import { DownloadNotesButton } from '@/components/DownloadNotesButton';
+import { PaletteButton } from '@/components/PaletteButton';
 import { supabase } from '@/lib/supabase';
 import {
   createBookInDb,
@@ -684,7 +685,7 @@ export default function App() {
     content = (
       <div className="min-h-screen flex items-center justify-center">
         {showIntro && <IntroOverlay onDone={finishIntro} />}
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#50E8F4] border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
       </div>
     );
   } else if (!profile) {
@@ -708,7 +709,7 @@ export default function App() {
     const totalNotes = books.reduce((sum, b) => sum + b.notes.length, 0);
     content = (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen text-[#C7F8FE] selection:bg-gradient-to-r from-[#50E8F4] to-[#35C4D8]/30 selection:text-[#001619]">
+      <div className="min-h-screen text-ink selection:bg-accent/35 selection:text-void">
         {showIntro && <IntroOverlay onDone={finishIntro} />}
         <Navbar
           activeTab={activeTab}
@@ -724,11 +725,11 @@ export default function App() {
 
         {/* One-time localStorage import banner */}
         {showImportPrompt && (
-          <div className="fixed top-20 left-1/2 z-50 w-[92%] max-w-xl -translate-x-1/2 rounded-2xl border border-[#50E8F4]/40 bg-[#001619]/95 p-4 shadow-2xl">
+          <div className="fixed top-20 left-1/2 z-50 w-[92%] max-w-xl -translate-x-1/2 rounded-2xl border border-accent/40 bg-void/95 p-4 shadow-2xl">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-3">
-                <Upload className="h-4 w-4 shrink-0 text-[#50E8F4]" />
-                <p className="text-xs sm:text-sm text-[#C7F8FE]">
+                <Upload className="h-4 w-4 shrink-0 text-accent" />
+                <p className="text-xs sm:text-sm text-ink">
                   Import your saved research into your account?
                 </p>
               </div>
@@ -737,7 +738,7 @@ export default function App() {
                   type="button"
                   onClick={handleDismissImport}
                   disabled={importing}
-                  className="rounded-full border border-[#50E8F4]/15 px-3 py-1.5 text-xs text-[#8FB8C4] hover:text-[#C7F8FE]"
+                  className="rounded-full border border-accent/15 px-3 py-1.5 text-xs text-muted hover:text-ink"
                 >
                   Not now
                 </button>
@@ -745,7 +746,7 @@ export default function App() {
                   type="button"
                   onClick={handleImportLocal}
                   disabled={importing}
-                  className="rounded-full bg-[#50E8F4] px-4 py-1.5 text-xs font-semibold text-[#001619] hover:bg-[#50E8F4] disabled:opacity-50"
+                  className="rounded-full bg-accent px-4 py-1.5 text-xs font-semibold text-void hover:bg-accent disabled:opacity-50"
                 >
                   {importing ? 'Importing...' : 'Import'}
                 </button>
@@ -771,12 +772,12 @@ export default function App() {
             />
           ) : vaultError ? (
             <div className="mx-auto max-w-xl px-6 pt-36 text-center">
-              <div className="rounded-3xl border border-[#50E8F4]/30 bg-[#001619] p-10">
-                <p className="text-sm text-[#50E8F4]">{vaultError}</p>
+              <div className="rounded-3xl border border-accent/30 bg-void p-10">
+                <p className="text-sm text-accent">{vaultError}</p>
                 <button
                   type="button"
                   onClick={() => loadVaultData(profile.id)}
-                  className="btn-tactile mt-4 inline-flex items-center gap-2 rounded-full border border-[#50E8F4]/15 bg-[#00202A] px-4 py-2 font-mono-tech text-xs text-[#C7F8FE]"
+                  className="btn-tactile mt-4 inline-flex items-center gap-2 rounded-full border border-accent/15 bg-panel px-4 py-2 font-mono-tech text-xs text-ink"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                   Retry
@@ -822,7 +823,7 @@ export default function App() {
                 >
                   {vaultLoading ? (
                     <div className="mx-auto max-w-6xl px-6 pt-28 space-y-4">
-                      <div className="skeleton-shimmer h-40 rounded-3xl border border-[#50E8F4]/10" />
+                      <div className="skeleton-shimmer h-40 rounded-3xl border border-accent/10" />
                     </div>
                   ) : (
                     <MyResearchSection
@@ -954,7 +955,7 @@ export default function App() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
-              className="fixed bottom-5 left-5 z-[60] rounded-full border border-[#50E8F4]/40 bg-[#001619]/95 px-4 py-2.5 text-xs text-[#50E8F4] shadow-2xl"
+              className="fixed bottom-5 left-5 z-[60] rounded-full border border-accent/40 bg-void/95 px-4 py-2.5 text-xs text-accent shadow-2xl"
             >
               {errorToast}
             </motion.div>
@@ -971,15 +972,15 @@ export default function App() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-              className="fixed bottom-5 right-5 z-[60] flex items-center gap-3 rounded-full border border-[#50E8F4]/15 bg-[#001619]/95 py-2.5 pl-4 pr-3 shadow-2xl"
+              className="fixed bottom-5 right-5 z-[60] flex items-center gap-3 rounded-full border border-accent/15 bg-void/95 py-2.5 pl-4 pr-3 shadow-2xl"
             >
-              <span className="max-w-[220px] truncate text-xs text-[#C7F8FE]">
+              <span className="max-w-[220px] truncate text-xs text-ink">
                 Deleted <span className="font-medium">&ldquo;{undoToast.item.title}&rdquo;</span>
               </span>
               <button
                 type="button"
                 onClick={handleUndoDelete}
-                className="btn-tactile flex items-center gap-1.5 rounded-full bg-[#50E8F4] px-3 py-1 font-mono-tech text-[11px] font-semibold text-[#001619] hover:bg-[#50E8F4]"
+                className="btn-tactile flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 font-mono-tech text-[11px] font-semibold text-void hover:bg-accent"
               >
                 <RotateCcw className="h-3 w-3" />
                 UNDO
@@ -988,7 +989,7 @@ export default function App() {
                 type="button"
                 aria-label="Dismiss notification"
                 onClick={() => setUndoToast(null)}
-                className="rounded-full p-1 text-[#8FB8C4] hover:text-[#C7F8FE]"
+                className="rounded-full p-1 text-muted hover:text-ink"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -1000,5 +1001,10 @@ export default function App() {
     );
   }
 
-  return <>{content}</>;
+  return (
+    <>
+      {content}
+      <PaletteButton />
+    </>
+  );
 }

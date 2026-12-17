@@ -156,7 +156,7 @@ export function ToolsSection() {
       className="mx-auto max-w-6xl px-6 pb-24 pt-28 sm:px-10"
     >
       <motion.div variants={itemVariants} className="mb-10">
-        <h2 className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-semibold tracking-[-0.03em] text-[#C7F8FE]">
+        <h2 className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-semibold tracking-[-0.03em] text-ink">
           Tools
         </h2>
       </motion.div>
@@ -164,14 +164,14 @@ export function ToolsSection() {
       <div className="grid gap-8 lg:grid-cols-12">
         <motion.div
           variants={itemVariants}
-          className="rounded-3xl border border-[#50E8F4]/10 bg-[#001619]/90 p-7 lg:col-span-7"
+          className="rounded-3xl border border-accent/10 bg-void/90 p-7 lg:col-span-7"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-5">
-            <div className="flex items-center gap-2 font-mono-tech text-xs text-[#C7F8FE]">
-              <KeyRound className="h-4 w-4 text-[#50E8F4]" />
+            <div className="flex items-center gap-2 font-mono-tech text-xs text-ink">
+              <KeyRound className="h-4 w-4 text-accent" />
               ENCODER / HASH
             </div>
-            <div className="inline-flex rounded-full border border-[#50E8F4]/10 bg-[#001619] p-1">
+            <div className="inline-flex rounded-full border border-accent/10 bg-void p-1">
               {(
                 [
                   { id: 'base64', label: 'BASE64' },
@@ -186,14 +186,14 @@ export function ToolsSection() {
                   onClick={() => setMode(item.id)}
                   className={cn(
                     'relative rounded-full px-3 py-1 font-mono-tech text-[10px] tracking-[0.06em] transition-colors',
-                    mode === item.id ? 'text-[#001619]' : 'text-[#8FB8C4] hover:text-[#C7F8FE]'
+                    mode === item.id ? 'text-void' : 'text-muted hover:text-ink'
                   )}
                 >
                   {mode === item.id && (
                     <motion.span
                       layoutId="tool-mode-pill"
                       transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.65 }}
-                      className="absolute inset-0 rounded-full bg-[#50E8F4]"
+                      className="absolute inset-0 rounded-full bg-accent"
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>
@@ -204,7 +204,7 @@ export function ToolsSection() {
 
           <div className="mt-5 space-y-4">
             <div>
-              <label htmlFor="tool-input" className="mb-1.5 block font-mono-tech text-[11px] text-[#8FB8C4]">
+              <label htmlFor="tool-input" className="mb-1.5 block font-mono-tech text-[11px] text-muted">
                 INPUT
               </label>
               <textarea
@@ -213,13 +213,13 @@ export function ToolsSection() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Paste text, payload, or JWT..."
-                className="w-full rounded-2xl border border-[#50E8F4]/10 bg-[#001619] p-3.5 font-mono-tech text-xs text-[#C7F8FE] placeholder:text-[#8FB8C4]/50 focus:border-[#50E8F4]/60 focus:outline-none"
+                className="w-full rounded-2xl border border-accent/10 bg-void p-3.5 font-mono-tech text-xs text-ink placeholder:text-muted/50 focus:border-accent/60 focus:outline-none"
               />
             </div>
 
             <div>
               <div className="mb-1.5 flex items-center justify-between">
-                <span className="font-mono-tech text-[11px] text-[#8FB8C4]">
+                <span className="font-mono-tech text-[11px] text-muted">
                   OUTPUT ({mode.toUpperCase()})
                 </span>
                 <CopyButton
@@ -230,12 +230,12 @@ export function ToolsSection() {
               </div>
               <pre
                 className={cn(
-                  'min-h-[112px] overflow-x-auto whitespace-pre-wrap break-all rounded-2xl border border-[#50E8F4]/10 bg-[#001619] p-3.5 font-mono-tech text-xs',
+                  'min-h-[112px] overflow-x-auto whitespace-pre-wrap break-all rounded-2xl border border-accent/10 bg-void p-3.5 font-mono-tech text-xs',
                   outputState.isError
-                    ? 'text-[#50E8F4]'
+                    ? 'text-accent'
                     : outputState.isPlaceholder
-                      ? 'text-[#8FB8C4]'
-                      : 'text-[#C7F8FE]'
+                      ? 'text-muted'
+                      : 'text-ink'
                 )}
               >
                 {outputState.isPlaceholder || outputState.isError ? (
@@ -253,14 +253,14 @@ export function ToolsSection() {
 
         <motion.div
           variants={itemVariants}
-          className="rounded-3xl border border-[#50E8F4]/10 bg-[#001619]/90 p-7 lg:col-span-5"
+          className="rounded-3xl border border-accent/10 bg-void/90 p-7 lg:col-span-5"
         >
           <div className="flex items-center justify-between border-b border-white/[0.08] pb-5">
-            <div className="flex items-center gap-2 font-mono-tech text-xs text-[#C7F8FE]">
-              <StickyNote className="h-4 w-4 text-[#50E8F4]" />
+            <div className="flex items-center gap-2 font-mono-tech text-xs text-ink">
+              <StickyNote className="h-4 w-4 text-accent" />
               SCRATCHPAD
             </div>
-            <span className="font-mono-tech text-[10px] text-[#8FB8C4]">AUTO-SAVED</span>
+            <span className="font-mono-tech text-[10px] text-muted">AUTO-SAVED</span>
           </div>
           <textarea
             rows={12}
@@ -268,7 +268,7 @@ export function ToolsSection() {
             onChange={(e) => setScratchpad(e.target.value)}
             placeholder="Write quick notes..."
             aria-label="Scratchpad"
-            className="mt-5 w-full rounded-2xl border border-[#50E8F4]/10 bg-[#001619] p-4 font-mono-tech text-xs leading-relaxed text-[#C7F8FE] placeholder:text-[#8FB8C4]/50 focus:border-[#50E8F4]/60 focus:outline-none"
+            className="mt-5 w-full rounded-2xl border border-accent/10 bg-void p-4 font-mono-tech text-xs leading-relaxed text-ink placeholder:text-muted/50 focus:border-accent/60 focus:outline-none"
           />
         </motion.div>
       </div>

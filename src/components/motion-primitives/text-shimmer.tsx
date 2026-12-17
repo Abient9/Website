@@ -25,7 +25,7 @@ function TextShimmerComponent({
 
   if (prefersReduced) {
     const Tag = as;
-    return <Tag className={cn('text-[#C7F8FE]', className)}>{children}</Tag>;
+    return <Tag className={cn('text-ink', className)}>{children}</Tag>;
   }
 
   return (

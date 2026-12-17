@@ -376,7 +376,7 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
   };
 
   const zoomButton =
-    'btn-tactile flex h-8 w-8 items-center justify-center rounded-lg border border-[#50E8F4]/15 bg-[#001619]/90 text-[#C7F8FE] backdrop-blur transition-colors hover:border-[#50E8F4]/70 hover:text-[#C7F8FE]';
+    'btn-tactile flex h-8 w-8 items-center justify-center rounded-lg border border-accent/15 bg-void/90 text-ink backdrop-blur transition-colors hover:border-accent/70 hover:text-ink';
 
   return (
     <div
@@ -390,7 +390,7 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
         userSelect: 'none',
         WebkitUserSelect: 'none',
         backgroundImage:
-          'radial-gradient(rgba(80,232,244,0.13) 1px, transparent 1.4px), radial-gradient(ellipse 55% 40% at 32% 0%, rgba(47,168,188,0.16), transparent 70%), radial-gradient(ellipse 45% 55% at 78% 100%, rgba(20,107,122,0.10), transparent 70%)',
+          'radial-gradient(color-mix(in srgb, var(--color-accent) 13%, transparent) 1px, transparent 1.4px), radial-gradient(ellipse 55% 40% at 32% 0%, color-mix(in srgb, var(--color-accent-soft) 16%, transparent), transparent 70%), radial-gradient(ellipse 45% 55% at 78% 100%, color-mix(in srgb, var(--color-accent-deep) 10%, transparent), transparent 70%)',
         backgroundSize: '26px 26px, 100% 100%, 100% 100%',
       }}
       onPointerDown={onPointerDown}
@@ -448,9 +448,9 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
         >
           <defs>
             <linearGradient id="tree-branch-gradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#2FA8BC" />
-              <stop offset="55%" stopColor="#146B7A" />
-              <stop offset="100%" stopColor="#50E8F4" />
+              <stop offset="0%" stopColor="var(--color-accent-soft)" />
+              <stop offset="55%" stopColor="var(--color-accent-deep)" />
+              <stop offset="100%" stopColor="var(--color-accent)" />
             </linearGradient>
           </defs>
           {placed
@@ -463,7 +463,7 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                   <motion.path
                     d={d}
                     fill="none"
-                    stroke="rgba(80,232,244,0.20)"
+                    stroke="color-mix(in srgb, var(--color-accent) 20%, transparent)"
                     strokeWidth={p.depth <= 1 ? 11 : 8}
                     strokeLinecap="round"
                     style={{ filter: 'blur(4px)' }}
@@ -477,7 +477,7 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                     stroke="url(#tree-branch-gradient)"
                     strokeWidth={p.depth <= 1 ? 5.5 : p.depth === 2 ? 3.6 : 2.6}
                     strokeLinecap="round"
-                    style={{ filter: 'drop-shadow(0 0 6px rgba(80,232,244,0.55))' }}
+                    style={{ filter: 'drop-shadow(0 0 6px color-mix(in srgb, var(--color-accent) 55%, transparent))' }}
                     initial={prefersReduced ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
                     animate={{ pathLength: 1, opacity: 1 }}
                     transition={{ duration: prefersReduced ? 0.15 : 0.6, delay, ease: 'easeInOut' }}
@@ -485,9 +485,9 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                   {!prefersReduced && (
                     <circle
                       r="3.2"
-                      fill="#C7F8FE"
+                      fill="var(--color-ink)"
                       opacity="0"
-                      style={{ filter: 'drop-shadow(0 0 8px rgba(199,248,254,0.95))' }}
+                      style={{ filter: 'drop-shadow(0 0 8px color-mix(in srgb, var(--color-ink) 95%, transparent))' }}
                     >
                       <animateMotion dur="0.6s" begin={`${delay}s`} fill="freeze" path={d} />
                       <animate
@@ -504,8 +504,8 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                     cx={p.x - 8}
                     cy={p.y}
                     r="3.2"
-                    fill="#50E8F4"
-                    style={{ filter: 'drop-shadow(0 0 6px rgba(80,232,244,0.9))' }}
+                    fill="var(--color-accent)"
+                    style={{ filter: 'drop-shadow(0 0 6px color-mix(in srgb, var(--color-accent) 90%, transparent))' }}
                     initial={{ opacity: 0, scale: 0 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: delay + (prefersReduced ? 0 : 0.45), duration: 0.22 }}
@@ -531,8 +531,8 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
               className={cn(
                 'absolute flex items-center gap-2 border px-4 py-2.5 text-left transition-colors',
                 p.depth === 0
-                  ? 'border-[#50E8F4]/70 bg-gradient-to-r from-[#00303C] to-[#001E26] shadow-[0_0_28px_rgba(47,168,188,0.30)] hover:from-[#003A48] hover:to-[#002630]'
-                  : 'border-[#1B7E8F]/35 bg-[#001C24]/94 shadow-[0_6px_20px_rgba(0,0,0,0.45)] hover:border-[#50E8F4]/65 hover:bg-[#00242E] hover:shadow-[0_0_18px_rgba(47,168,188,0.25)]'
+                  ? 'border-accent/70 bg-gradient-to-r from-panel-4 to-surface-2 shadow-[0_0_28px_color-mix(in_srgb,var(--color-accent-soft)_30%,transparent)] hover:from-panel-5 hover:to-panel-3'
+                  : 'border-accent-mid/35 bg-surface/94 shadow-[0_6px_20px_rgba(0,0,0,0.45)] hover:border-accent/65 hover:bg-panel-2 hover:shadow-[0_0_18px_color-mix(in_srgb,var(--color-accent-soft)_25%,transparent)]'
               )}
               style={{
                 left: p.x,
@@ -547,22 +547,22 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                 className={cn(
                   'h-1.5 w-1.5 shrink-0 rotate-45',
                   p.depth === 0
-                    ? 'bg-[#50E8F4] shadow-[0_0_9px_rgba(80,232,244,0.95)]'
-                    : 'bg-[#50E8F4] shadow-[0_0_7px_rgba(80,232,244,0.8)]'
+                    ? 'bg-accent shadow-[0_0_9px_color-mix(in_srgb,var(--color-accent)_95%,transparent)]'
+                    : 'bg-accent shadow-[0_0_7px_color-mix(in_srgb,var(--color-accent)_80%,transparent)]'
                 )}
               />
               <span
                 className={cn(
                   'min-w-0 flex-1 truncate',
                   p.depth === 0
-                    ? 'font-display text-[15px] font-semibold text-[#C7F8FE]'
-                    : 'text-[13px] font-medium text-[#C7F8FE]'
+                    ? 'font-display text-[15px] font-semibold text-ink'
+                    : 'text-[13px] font-medium text-ink'
                 )}
               >
                 {p.node.label}
               </span>
               {p.node.detail && (
-                <span className="shrink-0 font-mono-tech text-[10px] tracking-[0.06em] text-[#C7F8FE]">
+                <span className="shrink-0 font-mono-tech text-[10px] tracking-[0.06em] text-ink">
                   {p.node.detail}
                 </span>
               )}
@@ -841,16 +841,16 @@ export function OverviewSections({
   ];
 
   return (
-    <div id="vault-overview-content" className="bg-[#001619] pb-16 pt-16 sm:pt-20">
+    <div id="vault-overview-content" className="bg-void pb-16 pt-16 sm:pt-20">
       <div className="mx-auto max-w-6xl space-y-16 px-6 sm:px-10">
         {/* 1. Your Vault at a glance */}
         <motion.section {...sectionAnim} aria-labelledby="glance-heading">
-          <span className="font-mono-tech text-[11px] tracking-[0.12em] text-[#50E8F4]">
+          <span className="font-mono-tech text-[11px] tracking-[0.12em] text-accent">
             OVERVIEW
           </span>
           <h2
             id="glance-heading"
-            className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-[#C7F8FE] sm:text-3xl"
+            className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl"
           >
             Your Vault at a glance
           </h2>
@@ -881,19 +881,19 @@ export function OverviewSections({
                       }
                     }}
                     className={cn(
-                      'cursor-pointer rounded-2xl border bg-[#001619] p-5 transition-colors duration-200 sm:p-6',
+                      'cursor-pointer rounded-2xl border bg-void p-5 transition-colors duration-200 sm:p-6',
                       isActive
-                        ? 'border-[#50E8F4]/50 shadow-[0_0_24px_rgba(80,232,244,0.16)]'
-                        : 'border-[#50E8F4]/10 hover:border-[#50E8F4]/20'
+                        ? 'border-accent/50 shadow-[0_0_24px_color-mix(in_srgb,var(--color-accent)_16%,transparent)]'
+                        : 'border-accent/10 hover:border-accent/20'
                     )}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono-tech text-[11px] tracking-[0.06em] text-[#8FB8C4]">
+                      <span className="font-mono-tech text-[11px] tracking-[0.06em] text-muted">
                         {stat.label.toUpperCase()}
                       </span>
-                      <Icon className="h-4 w-4 text-[#50E8F4]" />
+                      <Icon className="h-4 w-4 text-accent" />
                     </div>
-                    <div className="mt-3 font-display text-3xl font-semibold tabular-nums text-[#C7F8FE] sm:text-4xl">
+                    <div className="mt-3 font-display text-3xl font-semibold tabular-nums text-ink sm:text-4xl">
                       <CountUpNumber target={stat.value} />
                     </div>
                   </motion.div>
@@ -911,7 +911,7 @@ export function OverviewSections({
                   transition={{ duration: prefersReduced ? 0.15 : 0.35, ease: [0.23, 1, 0.32, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="mt-4 rounded-2xl border border-[#1B7E8F]/35 bg-[#0D0B09]/85 px-2 py-3">
+                  <div className="mt-4 rounded-2xl border border-accent-mid/35 bg-void-deep/85 px-2 py-3">
                     <StatTree root={trees[activeTree]} prefersReduced={Boolean(prefersReduced)} />
                   </div>
                 </motion.div>
@@ -922,25 +922,25 @@ export function OverviewSections({
 
         {/* 2. Jump back in */}
         <motion.section {...sectionAnim} aria-labelledby="jump-back-heading">
-          <span className="font-mono-tech text-[11px] tracking-[0.12em] text-[#50E8F4]">
+          <span className="font-mono-tech text-[11px] tracking-[0.12em] text-accent">
             RECENT ACTIVITY
           </span>
           <h2
             id="jump-back-heading"
-            className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-[#C7F8FE] sm:text-3xl"
+            className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl"
           >
             Jump back in
           </h2>
 
           {recentItems.length === 0 ? (
-            <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-white/12 bg-[#001619]/70 p-6 sm:flex-row sm:items-center">
-              <p className="text-sm text-[#8FB8C4]">
+            <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-white/12 bg-void/70 p-6 sm:flex-row sm:items-center">
+              <p className="text-sm text-muted">
                 Your vault is empty. Start by adding a book to My Research.
               </p>
               <button
                 type="button"
                 onClick={() => onOpenTab('my-research')}
-                className="btn-tactile inline-flex items-center gap-2 rounded-full bg-[#C7F8FE] px-5 py-2.5 font-mono-tech text-xs font-semibold text-[#001619] hover:bg-white"
+                className="btn-tactile inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-mono-tech text-xs font-semibold text-void hover:bg-white"
               >
                 Add your first book
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -967,26 +967,26 @@ export function OverviewSections({
                       onOpenTab('commands');
                     }
                   }}
-                  className="card-lift group flex flex-col justify-between rounded-2xl border border-[#50E8F4]/10 bg-[#001619] p-5 text-left"
+                  className="card-lift group flex flex-col justify-between rounded-2xl border border-accent/10 bg-void p-5 text-left"
                 >
                   <div>
                     <span
                       className={cn(
                         'inline-block rounded-full border px-2.5 py-0.5 font-mono-tech text-[10px] tracking-[0.08em]',
                         item.badge === 'BOOK' || item.badge === 'NOTE'
-                          ? 'border-[#50E8F4]/40 bg-[#50E8F4]/12 text-[#C7F8FE]'
-                          : 'border-[#50E8F4]/15 bg-white/[0.05] text-[#8FB8C4]'
+                          ? 'border-accent/40 bg-accent/12 text-ink'
+                          : 'border-accent/15 bg-white/[0.05] text-muted'
                       )}
                     >
                       {item.badge}
                     </span>
-                    <h3 className="mt-3 line-clamp-2 font-display text-base font-semibold text-[#C7F8FE] group-hover:text-[#C7F8FE]">
+                    <h3 className="mt-3 line-clamp-2 font-display text-base font-semibold text-ink group-hover:text-ink">
                       {item.title}
                     </h3>
                   </div>
-                  <div className="mt-4 flex items-center justify-between font-mono-tech text-[11px] text-[#8FB8C4]">
+                  <div className="mt-4 flex items-center justify-between font-mono-tech text-[11px] text-muted">
                     <span>updated {item.updatedAt}</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#50E8F4]" />
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-accent" />
                   </div>
                 </motion.button>
               ))}
@@ -996,12 +996,12 @@ export function OverviewSections({
 
         {/* 3. What's inside */}
         <motion.section {...sectionAnim} aria-labelledby="inside-heading">
-          <span className="font-mono-tech text-[11px] tracking-[0.12em] text-[#50E8F4]">
+          <span className="font-mono-tech text-[11px] tracking-[0.12em] text-accent">
             SECTIONS
           </span>
           <h2
             id="inside-heading"
-            className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-[#C7F8FE] sm:text-3xl"
+            className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl"
           >
             What&apos;s inside
           </h2>
@@ -1018,20 +1018,20 @@ export function OverviewSections({
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.04, ease: [0.16, 1, 0.3, 1] }}
                   onClick={() => onOpenTab(card.id)}
-                  className="card-lift group flex flex-col justify-between rounded-2xl border border-[#50E8F4]/10 bg-[#001619] p-6 text-left"
+                  className="card-lift group flex flex-col justify-between rounded-2xl border border-accent/10 bg-void p-6 text-left"
                 >
                   <div>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#50E8F4]/35 bg-[#50E8F4]/10 text-[#50E8F4]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-accent/35 bg-accent/10 text-accent">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <h3 className="mt-4 font-display text-lg font-semibold text-[#C7F8FE]">
+                    <h3 className="mt-4 font-display text-lg font-semibold text-ink">
                       {card.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#8FB8C4]">
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted">
                       {card.description}
                     </p>
                   </div>
-                  <div className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#50E8F4]">
+                  <div className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-accent">
                     <span>OPEN {card.title.toUpperCase()}</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-1" />
                   </div>
@@ -1043,17 +1043,17 @@ export function OverviewSections({
 
         {/* 4. Research recommendations (rotate daily) */}
         <motion.section {...sectionAnim} aria-labelledby="recommendations-heading">
-          <span className="flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.12em] text-[#50E8F4]">
+          <span className="flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.12em] text-accent">
             <Compass className="h-3.5 w-3.5" aria-hidden="true" />
             RECOMMENDED FOR RESEARCH
           </span>
           <h2
             id="recommendations-heading"
-            className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-[#C7F8FE] sm:text-3xl"
+            className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl"
           >
             Where to research next
           </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#8FB8C4]">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
             Trusted places to practise cyber security and ethical hacking on legal
             targets. Three picks rotate in every day.
           </p>
@@ -1069,25 +1069,25 @@ export function OverviewSections({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.04, ease: [0.16, 1, 0.3, 1] }}
-                className="card-lift group flex flex-col justify-between rounded-2xl border border-[#50E8F4]/10 bg-[#001619] p-6"
+                className="card-lift group flex flex-col justify-between rounded-2xl border border-accent/10 bg-void p-6"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-block rounded-full border border-[#50E8F4]/40 bg-[#50E8F4]/15 px-2.5 py-0.5 font-mono-tech text-[10px] tracking-[0.08em] text-[#50E8F4]">
+                    <span className="inline-block rounded-full border border-accent/40 bg-accent/15 px-2.5 py-0.5 font-mono-tech text-[10px] tracking-[0.08em] text-accent">
                       {rec.category}
                     </span>
-                    <span className="font-mono-tech text-[10px] text-[#8FB8C4]">
+                    <span className="font-mono-tech text-[10px] text-muted">
                       {rec.level}
                     </span>
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-semibold text-[#C7F8FE] group-hover:text-[#C7F8FE]">
+                  <h3 className="mt-4 font-display text-lg font-semibold text-ink group-hover:text-ink">
                     {rec.name}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#8FB8C4]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">
                     {rec.description}
                   </p>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#50E8F4]">
+                <span className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-accent">
                   VISIT SITE
                   <ExternalLink className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
@@ -1098,12 +1098,12 @@ export function OverviewSections({
 
         {/* 5. Security tip of the day */}
         <motion.section {...sectionAnim} aria-labelledby="tip-heading">
-          <div className="rounded-2xl border border-[#50E8F4]/30 bg-[#001619] p-6 sm:p-8">
-            <div className="flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.12em] text-[#50E8F4]">
+          <div className="rounded-2xl border border-accent/30 bg-void p-6 sm:p-8">
+            <div className="flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.12em] text-accent">
               <ShieldCheck className="h-4 w-4" />
               <h2 id="tip-heading">SECURITY TIP OF THE DAY</h2>
             </div>
-            <p className="mt-3 font-display text-lg font-medium leading-relaxed text-[#C7F8FE] sm:text-xl">
+            <p className="mt-3 font-display text-lg font-medium leading-relaxed text-ink sm:text-xl">
               {tipOfDay}
             </p>
           </div>
@@ -1111,7 +1111,7 @@ export function OverviewSections({
 
         {/* 6. Footer */}
         <footer className="border-t border-white/[0.08] pt-8">
-          <p className="font-mono-tech text-xs tracking-[0.08em] text-[#8FB8C4]">
+          <p className="font-mono-tech text-xs tracking-[0.08em] text-muted">
             Cyber Vault // Personal Security Research &amp; Notes
           </p>
         </footer>

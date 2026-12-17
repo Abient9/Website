@@ -34,7 +34,7 @@ export function BorderTrail({
     >
       <motion.div
         className={cn(
-          'absolute aspect-square bg-gradient-to-r from-transparent via-[#50E8F4] to-[#50E8F4]',
+          'absolute aspect-square bg-gradient-to-r from-transparent via-accent to-accent',
           className
         )}
         style={{

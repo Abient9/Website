@@ -1,5 +1,101 @@
 @import "tailwindcss";
 
+/* Colour palettes — switchable at runtime via data-palette on <html>.
+   Default "blue": Blue Charcoal / Fluorescent Blue / Thin Air. */
+@theme {
+  --color-accent: #50E8F4;
+  --color-accent-grad: #35C4D8;
+  --color-accent-soft: #2FA8BC;
+  --color-accent-mid: #1B7E8F;
+  --color-accent-deep: #146B7A;
+  --color-accent-dark: #0B3D47;
+  --color-ink: #C7F8FE;
+  --color-ink-soft: #A9DCE8;
+  --color-muted: #8FB8C4;
+  --color-muted-2: #7FA8B5;
+  --color-faint: #5E8896;
+  --color-faint-2: #4E7684;
+  --color-void: #001619;
+  --color-void-deep: #001014;
+  --color-surface: #001C24;
+  --color-surface-2: #001E26;
+  --color-panel: #00202A;
+  --color-panel-2: #00242E;
+  --color-panel-3: #002630;
+  --color-panel-4: #00303C;
+  --color-panel-5: #003A48;
+}
+
+/* Pitch Black Forest / Yippie Ya Yellow / Orange Popsicle */
+:root[data-palette="forest"] {
+  --color-accent: #FC7D14;
+  --color-accent-grad: #FF9A3D;
+  --color-accent-soft: #F59A3C;
+  --color-accent-mid: #D96A0E;
+  --color-accent-deep: #B85A0E;
+  --color-accent-dark: #5A2E08;
+  --color-ink: #FAF2A0;
+  --color-ink-soft: #F0E28C;
+  --color-muted: #C2C98E;
+  --color-muted-2: #A8B98A;
+  --color-faint: #7E9670;
+  --color-faint-2: #5F7A54;
+  --color-void: #012F25;
+  --color-void-deep: #011F19;
+  --color-surface: #02362B;
+  --color-surface-2: #023A2E;
+  --color-panel: #03402F;
+  --color-panel-2: #044534;
+  --color-panel-3: #054A38;
+  --color-panel-4: #06523E;
+  --color-panel-5: #075C45;
+  --color-bg-void: #012F25;
+  --color-bg-surface: #023A2E;
+  --color-bg-elevated: #044534;
+  --color-text-primary: #FAF2A0;
+  --color-text-muted: #C2C98E;
+  --color-text-inverse: #012F25;
+}
+
+/* Liberty Blue / Aquatic Frost / Flamboyant Red
+   (the card's printed hex for the red was a blue; using the red shown) */
+:root[data-palette="liberty"] {
+  --color-accent: #FF4033;
+  --color-accent-grad: #FF6B5E;
+  --color-accent-soft: #58D4F9;
+  --color-accent-mid: #E03428;
+  --color-accent-deep: #B8281C;
+  --color-accent-dark: #5E140E;
+  --color-ink: #D9F4FE;
+  --color-ink-soft: #AEE6FC;
+  --color-muted: #8FB4DE;
+  --color-muted-2: #7FA0CC;
+  --color-faint: #5E7CA8;
+  --color-faint-2: #47638C;
+  --color-void: #0C1433;
+  --color-void-deep: #080E26;
+  --color-surface: #101A40;
+  --color-surface-2: #111C42;
+  --color-panel: #14204A;
+  --color-panel-2: #16224E;
+  --color-panel-3: #182654;
+  --color-panel-4: #1C2C60;
+  --color-panel-5: #21336C;
+  --color-bg-void: #0C1433;
+  --color-bg-surface: #111C42;
+  --color-bg-elevated: #16224E;
+  --color-text-primary: #D9F4FE;
+  --color-text-muted: #8FB4DE;
+  --color-text-inverse: #0C1433;
+}
+
+/* Scout's red dragon follows the palette */
+.scout-logo-img { filter: hue-rotate(180deg) saturate(1.15); }
+:root[data-palette="forest"] .scout-logo-img { filter: hue-rotate(32deg) saturate(1.2); }
+:root[data-palette="liberty"] .scout-logo-img { filter: none; }
+
+html, body { transition: background-color 300ms ease; }
+
 @layer base {
   :root {
     --color-bg-void: #001619;
@@ -10,7 +106,7 @@
     --color-text-inverse: #001619;
     --color-crimson-core: #50E8F4;
     --color-crimson-ember: #50E8F4;
-    --color-border-subtle: rgba(80, 232, 244, 0.14);
+    --color-border-subtle: color-mix(in srgb, var(--color-accent) 14%, transparent);
 
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease: cubic-bezier(0.16, 1, 0.3, 1); /* impeccable/animate.md confident arrival */
@@ -39,7 +135,7 @@
   }
 
   ::selection {
-    background-color: rgba(80, 232, 244, 0.35);
+    background-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
     color: #C7F8FE;
   }
 
@@ -83,7 +179,7 @@
   }
   .card-lift:hover {
     transform: translateY(-2px);
-    border-color: rgba(80, 232, 244, 0.42);
+    border-color: color-mix(in srgb, var(--color-accent) 42%, transparent);
   }
 }
 
@@ -142,7 +238,7 @@ input, textarea, select {
     background-color 180ms var(--ease-out);
 }
 input:focus, textarea:focus, select:focus {
-  box-shadow: 0 0 0 3px rgba(80, 232, 244, 0.16);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 16%, transparent);
 }
 @media (hover: hover) and (pointer: fine) {
   button:not(:disabled):hover svg, a:hover svg {

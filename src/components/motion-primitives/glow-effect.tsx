@@ -31,7 +31,7 @@ export type GlowEffectProps = {
 export function GlowEffect({
   className,
   style,
-  colors = ['#50E8F4', '#50E8F4', '#0B3D47', '#50E8F4'],
+  colors = ['var(--color-accent)', 'var(--color-accent)', 'var(--color-accent-dark)', 'var(--color-accent)'],
   mode = 'breathe',
   blur = 'strong',
   transition,

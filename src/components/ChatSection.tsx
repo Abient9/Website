@@ -88,7 +88,7 @@ function VoiceNotePlayer({
         onClick={() => void toggle()}
         aria-label={playing ? 'Pause voice note' : 'Play voice note'}
         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${
-          isOwn ? 'bg-white text-[#50E8F4]' : 'bg-gradient-to-r from-[#50E8F4] to-[#35C4D8] text-[#001619]'
+          isOwn ? 'bg-white text-accent' : 'bg-gradient-to-r from-accent to-accent-grad text-void'
         }`}
       >
         {playing ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}
@@ -101,7 +101,7 @@ function VoiceNotePlayer({
               i < litBars
                 ? isOwn
                   ? 'bg-white'
-                  : 'bg-[#50E8F4]'
+                  : 'bg-accent'
                 : isOwn
                   ? 'bg-white/40'
                   : 'bg-white/25'
@@ -110,7 +110,7 @@ function VoiceNotePlayer({
           />
         ))}
       </span>
-      <span className={`font-mono-tech text-[11px] ${isOwn ? 'text-white/85' : 'text-[#8FB8C4]'}`}>
+      <span className={`font-mono-tech text-[11px] ${isOwn ? 'text-white/85' : 'text-muted'}`}>
         {failed ? 'Unavailable' : formatDuration(duration)}
       </span>
       <audio
@@ -426,33 +426,33 @@ export function ChatSection({ currentUserId, isAdmin = false, onRead }: ChatSect
 
   return (
     <div className="mx-auto max-w-3xl px-4 pb-32 pt-24 sm:px-6 sm:pb-16 sm:pt-28">
-      <span className="flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.12em] text-[#50E8F4]">
+      <span className="flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.12em] text-accent">
         <MessagesSquare className="h-3.5 w-3.5" aria-hidden="true" />
         GROUP CHAT
       </span>
-      <h1 className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-[#C7F8FE] sm:text-3xl">
+      <h1 className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl">
         Cyber Vault Chat
       </h1>
-      <p className="mt-2 text-sm text-[#8FB8C4]">
+      <p className="mt-2 text-sm text-muted">
         Everyone on Cyber Vault is in this chat automatically. Messages
         delete themselves after 24 hours.
       </p>
 
-      <div className="mt-6 flex h-[68dvh] min-h-[440px] flex-col overflow-hidden rounded-2xl border border-[#50E8F4]/10 bg-[#001619]">
+      <div className="mt-6 flex h-[68dvh] min-h-[440px] flex-col overflow-hidden rounded-2xl border border-accent/10 bg-void">
         {/* Members bar */}
-        <div className="flex items-center gap-3 border-b border-[#50E8F4]/10 px-4 py-3">
+        <div className="flex items-center gap-3 border-b border-accent/10 px-4 py-3">
           <div className="flex -space-x-2">
             {members.slice(0, 6).map((m) => (
-              <span key={m.id} title={m.name} className="rounded-full ring-2 ring-[#001619]">
+              <span key={m.id} title={m.name} className="rounded-full ring-2 ring-void">
                 <UserAvatar profile={{ name: m.name, avatarUrl: m.avatarUrl }} size={28} />
               </span>
             ))}
           </div>
-          <p className="truncate text-sm text-[#C7F8FE]">
-            <span className="font-semibold text-[#C7F8FE]">{members.length}</span>{' '}
+          <p className="truncate text-sm text-ink">
+            <span className="font-semibold text-ink">{members.length}</span>{' '}
             {members.length === 1 ? 'member' : 'members'}
             {members.length > 0 && (
-              <span className="text-[#8FB8C4]">
+              <span className="text-muted">
                 {' · '}
                 {members.map((m) => m.name).join(', ')}
               </span>
@@ -464,15 +464,15 @@ export function ChatSection({ currentUserId, isAdmin = false, onRead }: ChatSect
         <div ref={listRef} className="flex-1 space-y-1 overflow-y-auto p-4">
           {loading ? (
             <div className="flex h-full items-center justify-center">
-              <Loader2 className="h-6 w-6 animate-spin text-[#50E8F4]" />
+              <Loader2 className="h-6 w-6 animate-spin text-accent" />
             </div>
           ) : error && messages.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
-              <p className="text-sm text-[#50E8F4]">{error}</p>
+              <p className="text-sm text-accent">{error}</p>
               <button
                 type="button"
                 onClick={() => void load()}
-                className="btn-tactile inline-flex items-center gap-2 rounded-full border border-[#50E8F4]/15 bg-[#00202A] px-4 py-2 font-mono-tech text-xs text-[#C7F8FE]"
+                className="btn-tactile inline-flex items-center gap-2 rounded-full border border-accent/15 bg-panel px-4 py-2 font-mono-tech text-xs text-ink"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 Retry
@@ -480,8 +480,8 @@ export function ChatSection({ currentUserId, isAdmin = false, onRead }: ChatSect
             </div>
           ) : messages.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
-              <MessagesSquare className="h-8 w-8 text-[#4E7684]" aria-hidden="true" />
-              <p className="text-sm text-[#8FB8C4]">
+              <MessagesSquare className="h-8 w-8 text-faint-2" aria-hidden="true" />
+              <p className="text-sm text-muted">
                 No messages yet. Say hello to the group.
               </p>
             </div>
@@ -516,7 +516,7 @@ export function ChatSection({ currentUserId, isAdmin = false, onRead }: ChatSect
                       )}
                       <div className={`group max-w-[78%] sm:max-w-[68%] ${isOwn ? 'text-right' : ''}`}>
                         {showHeader && sender && (
-                          <p className="mb-1 flex items-center gap-1.5 pl-1 text-left text-xs font-semibold text-[#C7F8FE]">
+                          <p className="mb-1 flex items-center gap-1.5 pl-1 text-left text-xs font-semibold text-ink">
                             {sender.name}
                             {sender.role === 'admin' && <AdminBadge />}
                           </p>
@@ -524,10 +524,10 @@ export function ChatSection({ currentUserId, isAdmin = false, onRead }: ChatSect
                         <div
                           className={`relative inline-block rounded-2xl px-3.5 py-2.5 text-left ${
                             m.kind === 'sticker'
-                              ? 'bg-transparent px-1 py-1 text-[#C7F8FE]'
+                              ? 'bg-transparent px-1 py-1 text-ink'
                               : isOwn
-                                ? 'rounded-br-md bg-gradient-to-r from-[#50E8F4] to-[#35C4D8] text-[#001619]'
-                                : 'rounded-bl-md border border-[#50E8F4]/10 bg-[#00202A] text-[#C7F8FE]'
+                                ? 'rounded-br-md bg-gradient-to-r from-accent to-accent-grad text-void'
+                                : 'rounded-bl-md border border-accent/10 bg-panel text-ink'
                           }`}
                         >
                           {m.kind === 'voice' ? (
@@ -543,7 +543,7 @@ export function ChatSection({ currentUserId, isAdmin = false, onRead }: ChatSect
                           )}
                           <p
                             className={`mt-1 text-right font-mono-tech text-[10px] ${
-                              isOwn ? 'text-white/70' : 'text-[#4E7684]'
+                              isOwn ? 'text-white/70' : 'text-faint-2'
                             }`}
                           >
                             {formatTime(m.createdAt)}
@@ -556,7 +556,7 @@ export function ChatSection({ currentUserId, isAdmin = false, onRead }: ChatSect
                               title="Delete message"
                               className={`absolute -top-2 ${
                                 isOwn ? '-left-2' : '-right-2'
-                              } hidden h-6 w-6 items-center justify-center rounded-full border border-[#50E8F4]/15 bg-[#001619] text-[#8FB8C4] shadow-lg transition-colors hover:text-[#50E8F4] group-hover:flex`}
+                              } hidden h-6 w-6 items-center justify-center rounded-full border border-accent/15 bg-void text-muted shadow-lg transition-colors hover:text-accent group-hover:flex`}
                             >
                               <Trash2 className="h-3 w-3" />
                             </button>
@@ -578,7 +578,7 @@ export function ChatSection({ currentUserId, isAdmin = false, onRead }: ChatSect
                       >
                         <span className="flex -space-x-1.5">
                           {seenBy.slice(0, 5).map((s) => (
-                            <span key={s.id} className="rounded-full ring-2 ring-[#001619]">
+                            <span key={s.id} className="rounded-full ring-2 ring-void">
                               <UserAvatar
                                 profile={{ name: s.name, avatarUrl: s.avatarUrl }}
                                 size={16}
@@ -586,7 +586,7 @@ export function ChatSection({ currentUserId, isAdmin = false, onRead }: ChatSect
                             </span>
                           ))}
                         </span>
-                        <span className="font-mono-tech text-[10px] text-[#4E7684]">
+                        <span className="font-mono-tech text-[10px] text-faint-2">
                           Seen by {seenBy.map((s) => s.name).join(', ')}
                         </span>
                       </motion.div>
@@ -599,13 +599,13 @@ export function ChatSection({ currentUserId, isAdmin = false, onRead }: ChatSect
         </div>
 
         {error && messages.length > 0 && (
-          <p role="alert" className="border-t border-[#50E8F4]/25 bg-[#50E8F4]/10 px-4 py-2 text-xs text-[#C7F8FE]">
+          <p role="alert" className="border-t border-accent/25 bg-accent/10 px-4 py-2 text-xs text-ink">
             {error}
           </p>
         )}
 
         {/* Composer */}
-        <div className="relative border-t border-[#50E8F4]/10 p-3">
+        <div className="relative border-t border-accent/10 p-3">
           <AnimatePresence>
             {stickersOpen && (
               <motion.div
@@ -613,7 +613,7 @@ export function ChatSection({ currentUserId, isAdmin = false, onRead }: ChatSect
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.97 }}
                 transition={{ duration: 0.18, ease: 'easeOut' }}
-                className="absolute bottom-full left-3 z-20 mb-2 grid grid-cols-6 gap-1 sm:grid-cols-8 rounded-2xl border border-white/12 bg-[#00202A] p-2 shadow-2xl"
+                className="absolute bottom-full left-3 z-20 mb-2 grid grid-cols-6 gap-1 sm:grid-cols-8 rounded-2xl border border-white/12 bg-panel p-2 shadow-2xl"
                 role="menu"
                 aria-label="Stickers"
               >
@@ -642,10 +642,10 @@ export function ChatSection({ currentUserId, isAdmin = false, onRead }: ChatSect
               aria-label={recordingStarting ? 'Starting microphone' : 'Recording voice note'}
             >
               <span className="relative flex h-3 w-3 shrink-0">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#50E8F4] opacity-70" />
-                <span className="relative inline-flex h-3 w-3 rounded-full bg-[#50E8F4]" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70" />
+                <span className="relative inline-flex h-3 w-3 rounded-full bg-accent" />
               </span>
-              <span className="w-10 shrink-0 font-mono-tech text-sm tabular-nums text-[#C7F8FE]">
+              <span className="w-10 shrink-0 font-mono-tech text-sm tabular-nums text-ink">
                 {formatDuration(recordSeconds)}
               </span>
               <span className="flex h-8 flex-1 items-center gap-[3px] overflow-hidden" aria-hidden="true">
@@ -663,11 +663,11 @@ export function ChatSection({ currentUserId, isAdmin = false, onRead }: ChatSect
                       ease: 'easeInOut',
                       delay: (i % 7) * 0.09,
                     }}
-                    className="h-6 w-[3px] shrink-0 origin-center rounded-full bg-[#50E8F4]"
+                    className="h-6 w-[3px] shrink-0 origin-center rounded-full bg-accent"
                   />
                 ))}
               </span>
-              <span className="hidden shrink-0 text-sm text-[#8FB8C4] sm:block">
+              <span className="hidden shrink-0 text-sm text-muted sm:block">
                 {recordingStarting ? 'Starting microphone…' : 'Recording…'}
               </span>
               <button
@@ -678,7 +678,7 @@ export function ChatSection({ currentUserId, isAdmin = false, onRead }: ChatSect
                 }}
                 aria-label="Cancel voice note"
                 title="Cancel"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#50E8F4]/15 bg-[#00202A] text-[#8FB8C4] transition-colors hover:text-[#C7F8FE]"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent/15 bg-panel text-muted transition-colors hover:text-ink"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -688,7 +688,7 @@ export function ChatSection({ currentUserId, isAdmin = false, onRead }: ChatSect
                 aria-label="Send voice note"
                 title="Send voice note"
                 whileTap={prefersReduced ? undefined : { scale: 0.94 }}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#50E8F4] text-[#001619] shadow-[0_0_16px_rgba(80,232,244,0.35)] transition-colors hover:bg-[#50E8F4]"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-void shadow-[0_0_16px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] transition-colors hover:bg-accent"
               >
                 <Send className="h-4 w-4" />
               </motion.button>
@@ -703,8 +703,8 @@ export function ChatSection({ currentUserId, isAdmin = false, onRead }: ChatSect
                 title="Stickers"
                 className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors ${
                   stickersOpen
-                    ? 'border-[#50E8F4]/60 bg-[#50E8F4]/15 text-[#50E8F4]'
-                    : 'border-white/12 bg-[#00202A] text-[#8FB8C4] hover:text-[#C7F8FE]'
+                    ? 'border-accent/60 bg-accent/15 text-accent'
+                    : 'border-white/12 bg-panel text-muted hover:text-ink'
                 }`}
               >
                 <Sticker className="h-4.5 w-4.5" />
@@ -724,7 +724,7 @@ export function ChatSection({ currentUserId, isAdmin = false, onRead }: ChatSect
                 }}
                 placeholder="Message the group…"
                 aria-label="Message the group"
-                className="max-h-28 min-h-[44px] flex-1 resize-none rounded-xl border border-white/12 bg-[#001619] px-3.5 py-2.5 text-sm text-[#C7F8FE] placeholder-[#4E7684] transition-shadow duration-200 focus:border-[#50E8F4]/60 focus:shadow-[0_0_0_3px_rgba(80,232,244,0.18)] focus:outline-none"
+                className="max-h-28 min-h-[44px] flex-1 resize-none rounded-xl border border-white/12 bg-void px-3.5 py-2.5 text-sm text-ink placeholder-faint-2 transition-shadow duration-200 focus:border-accent/60 focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-accent)_18%,transparent)] focus:outline-none"
               />
               {input.trim() ? (
                 <motion.button
@@ -735,7 +735,7 @@ export function ChatSection({ currentUserId, isAdmin = false, onRead }: ChatSect
                   whileHover={prefersReduced ? undefined : { scale: 1.04 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.94 }}
                   transition={{ type: 'spring', stiffness: 420, damping: 20 }}
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#50E8F4] text-[#001619] shadow-[0_0_16px_rgba(80,232,244,0.35)] transition-colors hover:bg-[#50E8F4] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-void shadow-[0_0_16px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {sending ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -753,7 +753,7 @@ export function ChatSection({ currentUserId, isAdmin = false, onRead }: ChatSect
                   whileHover={prefersReduced ? undefined : { scale: 1.04 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.94 }}
                   transition={{ type: 'spring', stiffness: 420, damping: 20 }}
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#50E8F4] text-[#001619] shadow-[0_0_16px_rgba(80,232,244,0.35)] transition-colors hover:bg-[#50E8F4] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-void shadow-[0_0_16px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {sending ? (
                     <Loader2 className="h-4 w-4 animate-spin" />

@@ -89,20 +89,20 @@ export function EntryModal({ open, section, onClose, onSave }: EntryModalProps) 
             animate={prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 6, transition: { duration: 0.15, ease: [0.16, 1, 0.3, 1] } }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col overflow-hidden rounded-3xl border border-[#50E8F4]/15 bg-[#001619] shadow-2xl sm:max-h-[calc(100dvh-3rem)]"
+            className="relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col overflow-hidden rounded-3xl border border-accent/15 bg-void shadow-2xl sm:max-h-[calc(100dvh-3rem)]"
           >
-            <div className="flex shrink-0 items-center justify-between border-b border-[#50E8F4]/10 px-6 py-4 sm:px-7">
+            <div className="flex shrink-0 items-center justify-between border-b border-accent/10 px-6 py-4 sm:px-7">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#50E8F4]/40 bg-[#50E8F4]/15 text-[#50E8F4]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/40 bg-accent/15 text-accent">
                   <BookPlus className="h-4 w-4" />
                 </span>
                 <div>
-                  <span className="block font-mono-tech text-[10px] tracking-[0.08em] text-[#50E8F4]">
+                  <span className="block font-mono-tech text-[10px] tracking-[0.08em] text-accent">
                     Adding to: {sectionLabel}
                   </span>
                   <h3
                     id="add-book-modal-title"
-                    className="font-display text-lg font-semibold text-[#C7F8FE]"
+                    className="font-display text-lg font-semibold text-ink"
                   >
                     Add {kindLabel}
                   </h3>
@@ -113,7 +113,7 @@ export function EntryModal({ open, section, onClose, onSave }: EntryModalProps) 
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="btn-tactile flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-[#00202A] text-[#C7F8FE]"
+                className="btn-tactile flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-panel text-ink"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -128,7 +128,7 @@ export function EntryModal({ open, section, onClose, onSave }: EntryModalProps) 
                 >
                   <label
                     htmlFor="book-title-input"
-                    className="mb-1.5 block font-mono-tech text-[11px] text-[#C7F8FE]"
+                    className="mb-1.5 block font-mono-tech text-[11px] text-ink"
                   >
                     {kindLabel.toUpperCase()} TITLE *
                   </label>
@@ -140,23 +140,23 @@ export function EntryModal({ open, section, onClose, onSave }: EntryModalProps) 
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="Enter the book title..."
-                    className="w-full rounded-xl border border-[#50E8F4]/15 bg-[#001619] px-3.5 py-2.5 text-sm text-[#C7F8FE] placeholder:text-[#8FB8C4]/60 focus:border-[#50E8F4]/60 focus:outline-none"
+                    className="w-full rounded-xl border border-accent/15 bg-void px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent/60 focus:outline-none"
                   />
                 </motion.div>
 
               </div>
 
-              <div className="flex shrink-0 items-center justify-end gap-3 border-t border-[#50E8F4]/10 bg-[#001619] px-6 py-4 sm:px-7">
+              <div className="flex shrink-0 items-center justify-end gap-3 border-t border-accent/10 bg-void px-6 py-4 sm:px-7">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="btn-tactile rounded-full border border-[#50E8F4]/15 px-5 py-2.5 font-mono-tech text-xs text-[#8FB8C4] hover:text-[#C7F8FE]"
+                  className="btn-tactile rounded-full border border-accent/15 px-5 py-2.5 font-mono-tech text-xs text-muted hover:text-ink"
                 >
                   CANCEL
                 </button>
                 <button
                   type="submit"
-                  className="btn-tactile rounded-full bg-[#C7F8FE] px-6 py-2.5 font-mono-tech text-xs font-semibold text-[#001619] hover:bg-white"
+                  className="btn-tactile rounded-full bg-ink px-6 py-2.5 font-mono-tech text-xs font-semibold text-void hover:bg-white"
                 >
                   SAVE {kindLabel.toUpperCase()}
                 </button>

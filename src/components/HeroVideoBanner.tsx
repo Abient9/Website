@@ -34,11 +34,11 @@ function TerminalTicker() {
   const current = TERMINAL_PHRASES[phraseIdx].slice(0, charCount);
 
   return (
-    <p className="mt-5 flex h-10 w-[260px] max-w-full items-center overflow-hidden whitespace-nowrap rounded-lg border border-[#50E8F4]/10 bg-[#001619]/70 px-3.5 font-mono-tech text-xs text-[#8FB8C4]">
-      <span className="text-[#50E8F4]">{current.slice(0, 1)}</span>
+    <p className="mt-5 flex h-10 w-[260px] max-w-full items-center overflow-hidden whitespace-nowrap rounded-lg border border-accent/10 bg-void/70 px-3.5 font-mono-tech text-xs text-muted">
+      <span className="text-accent">{current.slice(0, 1)}</span>
       <span>{current.slice(1)}</span>
       {!prefersReduced && (
-        <span className="ml-0.5 inline-block h-3.5 w-1.5 animate-pulse bg-[#50E8F4] align-middle" />
+        <span className="ml-0.5 inline-block h-3.5 w-1.5 animate-pulse bg-accent align-middle" />
       )}
     </p>
   );
@@ -291,7 +291,7 @@ export function HeroVideoBanner({ onOpenTab }: HeroVideoBannerProps) {
       id="overview"
       ref={heroRef}
       aria-label="Cyber Vault Hero"
-      className="relative flex w-full items-start overflow-hidden bg-[#001619]"
+      className="relative flex w-full items-start overflow-hidden bg-void"
     >
       {/* Full-bleed looping background video */}
       <motion.div
@@ -320,25 +320,25 @@ export function HeroVideoBanner({ onOpenTab }: HeroVideoBannerProps) {
       {/* Subtle dark gradient overlays */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#001619]/90 via-[#001619]/55 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-void/90 via-void/55 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#001619]/85 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-void/85 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#001619] to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-void to-transparent"
       />
 
       {/* HUD frame — fills the empty corners without touching the video */}
       <div aria-hidden="true" className="pointer-events-none absolute right-6 top-24 z-10 hidden text-right font-mono-tech text-[10px] leading-relaxed tracking-[0.18em] text-white/40 lg:block">
-        <p><span className="text-[#50E8F4]">●</span> SYS.ONLINE</p>
+        <p><span className="text-accent">●</span> SYS.ONLINE</p>
         <p>VAULT // SECURE</p>
         <p>EST. 2026</p>
       </div>
-      <div aria-hidden="true" className="pointer-events-none absolute left-5 top-24 z-10 hidden h-10 w-10 border-l border-t border-[#50E8F4]/20 lg:block" />
-      <div aria-hidden="true" className="pointer-events-none absolute bottom-8 right-5 z-10 hidden h-10 w-10 border-b border-r border-[#50E8F4]/20 lg:block" />
+      <div aria-hidden="true" className="pointer-events-none absolute left-5 top-24 z-10 hidden h-10 w-10 border-l border-t border-accent/20 lg:block" />
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-8 right-5 z-10 hidden h-10 w-10 border-b border-r border-accent/20 lg:block" />
 
       {/* Foreground Hero Content */}
       <div className="relative z-10 w-full px-6 pb-20 pt-24 sm:px-10 lg:px-16 lg:pt-28 xl:px-24">
@@ -347,11 +347,11 @@ export function HeroVideoBanner({ onOpenTab }: HeroVideoBannerProps) {
             initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
-            className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[#50E8F4]/40 bg-[#50E8F4]/10 px-4 py-1.5 font-mono-tech text-[11px] tracking-[0.16em] text-[#C7F8FE]"
+            className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 font-mono-tech text-[11px] tracking-[0.16em] text-ink"
           >
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#50E8F4] opacity-70" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#50E8F4]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
             CYBER VAULT // RESEARCH VAULT
           </motion.p>
@@ -360,12 +360,12 @@ export function HeroVideoBanner({ onOpenTab }: HeroVideoBannerProps) {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
-              className="block min-h-[2.5em] font-medium text-[#A9DCE8] [text-shadow:0_0_18px_rgba(199,248,254,0.18)]"
+              className="block min-h-[2.5em] font-medium text-ink-soft [text-shadow:0_0_18px_color-mix(in_srgb,var(--color-ink)_18%,transparent)]"
             >
               Your Security Is Only as Strong as
             </motion.span>
             {/* One-time decode on the second line, reusing text-scramble. */}
-            <span className="mt-2 block min-h-[2.5em] bg-gradient-to-r from-[#C7F8FE] via-[#50E8F4] to-[#50E8F4] bg-clip-text font-bold text-transparent [filter:drop-shadow(0_0_14px_rgba(80,232,244,0.45))] lg:min-h-[1.25em]">
+            <span className="mt-2 block min-h-[2.5em] bg-gradient-to-r from-ink via-accent to-accent bg-clip-text font-bold text-transparent [filter:drop-shadow(0_0_14px_color-mix(in_srgb,var(--color-accent)_45%,transparent))] lg:min-h-[1.25em]">
               <TextScramble duration={1.2} speed={0.035} as="span">
                 Your Weakest Line of Code
               </TextScramble>
@@ -376,7 +376,7 @@ export function HeroVideoBanner({ onOpenTab }: HeroVideoBannerProps) {
             initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.15, ease: [0.23, 1, 0.32, 1] }}
-            className="mt-5 max-w-xl text-base leading-relaxed text-[#A9DCE8] sm:text-lg"
+            className="mt-5 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg"
           >
             Your research books, notes and command library — locked in one
             vault, with your crew in the group chat and Scout on watch.
@@ -392,7 +392,7 @@ export function HeroVideoBanner({ onOpenTab }: HeroVideoBannerProps) {
           >
             <HeroButton
               onClick={() => onOpenTab('my-research')}
-              className="group relative overflow-hidden inline-flex items-center gap-2 rounded-full bg-[#C7F8FE] px-6 py-3 font-mono-tech text-xs font-semibold tracking-[0.04em] text-[#001619] shadow-[0_12px_32px_rgba(255,255,255,0.12)] hover:bg-white"
+              className="group relative overflow-hidden inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 font-mono-tech text-xs font-semibold tracking-[0.04em] text-void shadow-[0_12px_32px_rgba(255,255,255,0.12)] hover:bg-white"
             >
               <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-black/10 to-transparent transition-transform duration-500 group-hover:translate-x-full" />
               <span>MY RESEARCH</span>
@@ -406,11 +406,11 @@ export function HeroVideoBanner({ onOpenTab }: HeroVideoBannerProps) {
             transition={{ duration: 0.45, delay: 0.4, ease: [0.23, 1, 0.32, 1] }}
             className="mt-6 flex items-center gap-3.5"
           >
-            <span aria-hidden="true" className="h-px w-10 bg-gradient-to-r from-transparent to-[#50E8F4]" />
-            <span className="font-cyber text-[13px] font-medium uppercase tracking-[0.38em] text-[#A9DCE8]">
-              By <span className="bg-gradient-to-r from-[#C7F8FE] to-[#50E8F4] bg-clip-text font-bold text-transparent">Willix</span>
+            <span aria-hidden="true" className="h-px w-10 bg-gradient-to-r from-transparent to-accent" />
+            <span className="font-cyber text-[13px] font-medium uppercase tracking-[0.38em] text-ink-soft">
+              By <span className="bg-gradient-to-r from-ink to-accent bg-clip-text font-bold text-transparent">Willix</span>
             </span>
-            <span aria-hidden="true" className="h-px w-10 bg-gradient-to-l from-transparent to-[#50E8F4]" />
+            <span aria-hidden="true" className="h-px w-10 bg-gradient-to-l from-transparent to-accent" />
           </motion.p>
         </div>
       </div>
@@ -426,7 +426,7 @@ export function HeroVideoBanner({ onOpenTab }: HeroVideoBannerProps) {
             ? { duration: 0.3 }
             : { duration: 3.2, repeat: Infinity, ease: 'easeInOut' }
         }
-        className="absolute bottom-7 left-1/2 z-10 -translate-x-1/2 rounded-full border border-[#50E8F4]/15 bg-[#001619]/70 p-2 text-[#8FB8C4] transition-colors hover:border-[#50E8F4]/50 hover:text-[#C7F8FE]"
+        className="absolute bottom-7 left-1/2 z-10 -translate-x-1/2 rounded-full border border-accent/15 bg-void/70 p-2 text-muted transition-colors hover:border-accent/50 hover:text-ink"
       >
         <ChevronDown className="h-4 w-4" />
       </motion.a>
