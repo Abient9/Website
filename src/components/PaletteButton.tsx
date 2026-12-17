@@ -12,8 +12,17 @@ const PALETTES = [
 
 type PaletteId = (typeof PALETTES)[number]['id'];
 
+const PALETTE_BACKGROUNDS: Record<PaletteId, string> = {
+  blue: '#001619',
+  forest: '#012F25',
+  liberty: '#0C1433',
+};
+
 function applyPalette(id: PaletteId) {
   document.documentElement.dataset.palette = id;
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute('content', PALETTE_BACKGROUNDS[id]);
   try {
     localStorage.setItem('cv-palette', id);
   } catch {

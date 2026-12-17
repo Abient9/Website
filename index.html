@@ -9,6 +9,7 @@
       content="Cyber Vault — Personal cybersecurity research, ethical hacking notes, books, and Windows/Linux command reference."
     />
     <meta name="theme-color" content="#001619" />
+    <script src="/palette-init.js"></script>
     <link
       rel="icon"
       type="image/svg+xml"
@@ -24,7 +25,7 @@
   <!-- No bg-* on <body>: the page base is #001619 from index.css (html).
        A bg on <body> would paint over the fixed AmbientBackground
        (negative z-index) and hide it. -->
-  <body class="text-[#F3F4F6] antialiased selection:bg-[#E11D2E]/35 selection:text-[#F3F4F6]">
+  <body class="antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
