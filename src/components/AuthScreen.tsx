@@ -627,7 +627,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
             disabled={busy || success}
             onClick={() => switchMode(tab.id)}
             className={`relative py-2 text-xs font-semibold rounded-lg transition-colors ${
-              mode === tab.id ? 'text-white' : 'text-[#7FA8B5] hover:text-white'
+              mode === tab.id ? 'text-[#001619]' : 'text-[#7FA8B5] hover:text-white'
             }`}
           >
             {mode === tab.id && (

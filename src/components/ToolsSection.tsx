@@ -186,7 +186,7 @@ export function ToolsSection() {
                   onClick={() => setMode(item.id)}
                   className={cn(
                     'relative rounded-full px-3 py-1 font-mono-tech text-[10px] tracking-[0.06em] transition-colors',
-                    mode === item.id ? 'text-white' : 'text-[#8FB8C4] hover:text-[#C7F8FE]'
+                    mode === item.id ? 'text-[#001619]' : 'text-[#8FB8C4] hover:text-[#C7F8FE]'
                   )}
                 >
                   {mode === item.id && (
