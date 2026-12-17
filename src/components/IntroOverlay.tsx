@@ -50,7 +50,7 @@ export function IntroOverlay({ onDone }: { onDone: () => void }) {
     return (
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[100] flex items-center justify-center bg-[#050507]"
+        className="pointer-events-none fixed inset-0 z-[100] flex items-center justify-center bg-[#001619]"
       >
         <motion.div
           initial={{ opacity: 0 }}
@@ -59,8 +59,8 @@ export function IntroOverlay({ onDone }: { onDone: () => void }) {
           transition={{ duration: 0.3 }}
           className="flex flex-col items-center gap-4"
         >
-          <LogoMark className="h-12 w-12 text-[#FF4D58]" />
-          <span className="font-display text-2xl font-semibold tracking-[0.08em] text-[#F3F4F6]">
+          <LogoMark className="h-12 w-12 text-[#50E8F4]" />
+          <span className="font-display text-2xl font-semibold tracking-[0.08em] text-[#C7F8FE]">
             CYBER VAULT
           </span>
         </motion.div>
@@ -77,24 +77,24 @@ export function IntroOverlay({ onDone }: { onDone: () => void }) {
       <motion.div
         animate={phase === 'split' ? { y: '-100%' } : { y: '0%' }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute inset-x-0 top-0 h-1/2 bg-[#050507]"
+        className="absolute inset-x-0 top-0 h-1/2 bg-[#001619]"
       />
       <motion.div
         animate={phase === 'split' ? { y: '100%' } : { y: '0%' }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute inset-x-0 bottom-0 h-1/2 bg-[#050507]"
+        className="absolute inset-x-0 bottom-0 h-1/2 bg-[#001619]"
       />
       {/* Glowing centre seam */}
       <motion.div
         animate={phase === 'split' ? { opacity: 0 } : { opacity: 1 }}
         transition={{ duration: 0.2 }}
-        className="absolute inset-x-0 top-1/2 h-px bg-[#E11D2E] shadow-[0_0_24px_4px_rgba(225,29,46,0.55)]"
+        className="absolute inset-x-0 top-1/2 h-px bg-[#50E8F4] shadow-[0_0_24px_4px_rgba(80,232,244,0.55)]"
       />
       {/* Hold flash */}
       <motion.div
         animate={flash ? { opacity: [0, 0.22, 0] } : { opacity: 0 }}
         transition={{ duration: 0.3 }}
-        className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(225,29,46,0.5),transparent_65%)]"
+        className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(80,232,244,0.5),transparent_65%)]"
       />
 
       {/* Logo + wordmark */}
@@ -110,12 +110,12 @@ export function IntroOverlay({ onDone }: { onDone: () => void }) {
         <motion.div
           animate={{ opacity: [1, 0.75, 1] }}
           transition={{ duration: 0.7, delay: 0.7, times: [0, 0.5, 1] }}
-          className="drop-shadow-[0_0_18px_rgba(225,29,46,0.55)]"
+          className="drop-shadow-[0_0_18px_rgba(80,232,244,0.55)]"
         >
-          <LogoMark animated className="h-16 w-16 text-[#FF4D58]" />
+          <LogoMark animated className="h-16 w-16 text-[#50E8F4]" />
         </motion.div>
         <div className="relative overflow-hidden">
-          <div className="font-display text-3xl font-semibold tracking-[0.14em] text-[#F3F4F6]">
+          <div className="font-display text-3xl font-semibold tracking-[0.14em] text-[#C7F8FE]">
             {scrambleOn ? (
               <TextScramble duration={0.9} speed={0.03} as="span">
                 CYBER VAULT
@@ -130,11 +130,11 @@ export function IntroOverlay({ onDone }: { onDone: () => void }) {
               initial={{ x: '-120%' }}
               animate={{ x: '120%' }}
               transition={{ duration: 0.9, ease: 'easeInOut' }}
-              className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#FF4D58]/60 to-transparent"
+              className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#50E8F4]/60 to-transparent"
             />
           )}
         </div>
-        <p className="font-mono-tech text-[11px] tracking-[0.3em] text-[#9CA3B0]">
+        <p className="font-mono-tech text-[11px] tracking-[0.3em] text-[#8FB8C4]">
           OPERATOR AUTHENTICATION
         </p>
       </motion.div>
@@ -142,7 +142,7 @@ export function IntroOverlay({ onDone }: { onDone: () => void }) {
       <button
         type="button"
         onClick={onDone}
-        className="pointer-events-auto absolute bottom-6 right-6 rounded-full border border-white/15 bg-[#0D0E12]/80 px-4 py-1.5 font-mono-tech text-[11px] text-[#9CA3B0] hover:text-white"
+        className="pointer-events-auto absolute bottom-6 right-6 rounded-full border border-white/15 bg-[#001619]/80 px-4 py-1.5 font-mono-tech text-[11px] text-[#8FB8C4] hover:text-white"
       >
         Skip
       </button>

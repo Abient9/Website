@@ -91,7 +91,7 @@ function OtpCodeInput({
           onKeyDown={(e) => handleKeyDown(i, e)}
           onPaste={handlePaste}
           onFocus={(e) => e.target.select()}
-          className="h-12 w-full rounded-xl border border-white/10 bg-[#050507] text-center font-mono-tech text-lg font-semibold text-[#F3F4F6] transition-colors focus:border-[#E11D2E]/60 focus:outline-none disabled:opacity-50"
+          className="h-12 w-full rounded-xl border border-white/10 bg-[#001619] text-center font-mono-tech text-lg font-semibold text-[#C7F8FE] transition-colors focus:border-[#50E8F4]/60 focus:outline-none disabled:opacity-50"
         />
       ))}
     </div>
@@ -246,18 +246,18 @@ export function AddEmailModal({ open, onClose, onDone }: AddEmailModalProps) {
         initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 8 }}
         animate={prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-        className="relative z-10 w-full max-w-md rounded-3xl border border-white/15 bg-[#0D0E12] p-6 shadow-2xl sm:p-7"
+        className="relative z-10 w-full max-w-md rounded-3xl border border-white/15 bg-[#001619] p-6 shadow-2xl sm:p-7"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E11D2E]/40 bg-[#E11D2E]/15 text-[#FF4D58]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#50E8F4]/40 bg-[#50E8F4]/15 text-[#50E8F4]">
               <Mail className="h-4 w-4" aria-hidden="true" />
             </span>
             <div>
-              <span className="block font-mono-tech text-[10px] tracking-[0.08em] text-[#FF4D58]">
+              <span className="block font-mono-tech text-[10px] tracking-[0.08em] text-[#50E8F4]">
                 Account security
               </span>
-              <h3 id="add-email-modal-title" className="font-display text-lg font-semibold text-[#F3F4F6]">
+              <h3 id="add-email-modal-title" className="font-display text-lg font-semibold text-[#C7F8FE]">
                 {step === 'email' ? 'Add an email address' : 'Check your inbox'}
               </h3>
             </div>
@@ -266,7 +266,7 @@ export function AddEmailModal({ open, onClose, onDone }: AddEmailModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="btn-tactile rounded-full p-1.5 text-[#9CA3B0] hover:bg-white/5 hover:text-white"
+            className="btn-tactile rounded-full p-1.5 text-[#8FB8C4] hover:bg-white/5 hover:text-white"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -274,13 +274,13 @@ export function AddEmailModal({ open, onClose, onDone }: AddEmailModalProps) {
 
         {step === 'email' ? (
           <form onSubmit={(e) => void handleEmailSubmit(e)} className="mt-5">
-            <p className="text-sm leading-relaxed text-[#9CA3B0]">
+            <p className="text-sm leading-relaxed text-[#8FB8C4]">
               Add a real email address to your account so you can recover it and keep it secure.
               If email confirmation is on, we’ll send you a code to confirm it.
             </p>
             <label
               htmlFor="add-email-input"
-              className="mb-1.5 mt-4 block font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[#9CA3B0]"
+              className="mb-1.5 mt-4 block font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[#8FB8C4]"
             >
               Email address
             </label>
@@ -296,22 +296,22 @@ export function AddEmailModal({ open, onClose, onDone }: AddEmailModalProps) {
               placeholder="you@example.com"
               autoComplete="email"
               disabled={busy}
-              className="w-full rounded-xl border border-white/10 bg-[#050507] px-3.5 py-2.5 text-sm text-[#F3F4F6] placeholder-[#5C616B] transition-colors focus:border-[#E11D2E]/60 focus:outline-none disabled:opacity-50"
+              className="w-full rounded-xl border border-white/10 bg-[#001619] px-3.5 py-2.5 text-sm text-[#C7F8FE] placeholder-[#4E7684] transition-colors focus:border-[#50E8F4]/60 focus:outline-none disabled:opacity-50"
             />
             {emailError && (
-              <p role="alert" className="mt-1.5 text-xs text-[#FF6B6B]">
+              <p role="alert" className="mt-1.5 text-xs text-[#50E8F4]">
                 {emailError}
               </p>
             )}
             {error && (
-              <p role="alert" className="mt-3 rounded-lg border border-[#E11D2E]/30 bg-[#E11D2E]/10 px-3 py-2 text-xs text-[#FF6B6B]">
+              <p role="alert" className="mt-3 rounded-lg border border-[#50E8F4]/30 bg-[#50E8F4]/10 px-3 py-2 text-xs text-[#50E8F4]">
                 {error}
               </p>
             )}
             <button
               type="submit"
               disabled={busy || !email.trim()}
-              className="btn-tactile mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#E11D2E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#FF4D58] disabled:cursor-not-allowed disabled:opacity-50"
+              className="btn-tactile mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#50E8F4] px-4 py-2.5 text-sm font-semibold text-[#001619] hover:bg-[#50E8F4] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
               {busy ? 'Sending…' : 'Send confirmation code'}
@@ -319,11 +319,11 @@ export function AddEmailModal({ open, onClose, onDone }: AddEmailModalProps) {
           </form>
         ) : (
           <form onSubmit={(e) => void handleCodeSubmit(e)} className="mt-5">
-            <p className="flex items-start gap-2 text-sm leading-relaxed text-[#9CA3B0]">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4D58]" aria-hidden="true" />
+            <p className="flex items-start gap-2 text-sm leading-relaxed text-[#8FB8C4]">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#50E8F4]" aria-hidden="true" />
               <span>
                 Enter the 6-digit code we sent to{' '}
-                <span className="break-all font-medium text-[#F3F4F6]">{normalizeEmail(email)}</span>.
+                <span className="break-all font-medium text-[#C7F8FE]">{normalizeEmail(email)}</span>.
               </span>
             </p>
 
@@ -332,12 +332,12 @@ export function AddEmailModal({ open, onClose, onDone }: AddEmailModalProps) {
             </div>
 
             {info && (
-              <p role="status" className="mt-3 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-[#9CA3B0]">
+              <p role="status" className="mt-3 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-[#8FB8C4]">
                 {info}
               </p>
             )}
             {error && (
-              <p role="alert" className="mt-3 rounded-lg border border-[#E11D2E]/30 bg-[#E11D2E]/10 px-3 py-2 text-xs text-[#FF6B6B]">
+              <p role="alert" className="mt-3 rounded-lg border border-[#50E8F4]/30 bg-[#50E8F4]/10 px-3 py-2 text-xs text-[#50E8F4]">
                 {error}
               </p>
             )}
@@ -345,7 +345,7 @@ export function AddEmailModal({ open, onClose, onDone }: AddEmailModalProps) {
             <button
               type="submit"
               disabled={busy || !codeComplete}
-              className="btn-tactile mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#E11D2E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#FF4D58] disabled:cursor-not-allowed disabled:opacity-50"
+              className="btn-tactile mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#50E8F4] px-4 py-2.5 text-sm font-semibold text-[#001619] hover:bg-[#50E8F4] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
               {busy ? 'Verifying…' : 'Verify email'}
@@ -356,7 +356,7 @@ export function AddEmailModal({ open, onClose, onDone }: AddEmailModalProps) {
                 type="button"
                 onClick={handleUseDifferentEmail}
                 disabled={busy}
-                className="btn-tactile inline-flex items-center gap-1.5 text-[#9CA3B0] hover:text-white disabled:opacity-50"
+                className="btn-tactile inline-flex items-center gap-1.5 text-[#8FB8C4] hover:text-white disabled:opacity-50"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 Use a different email
@@ -365,7 +365,7 @@ export function AddEmailModal({ open, onClose, onDone }: AddEmailModalProps) {
                 type="button"
                 onClick={() => void handleResend()}
                 disabled={busy || resendBusy || resendIn > 0}
-                className="btn-tactile text-[#9CA3B0] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                className="btn-tactile text-[#8FB8C4] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {resendBusy
                   ? 'Sending…'

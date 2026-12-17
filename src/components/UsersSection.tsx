@@ -50,7 +50,7 @@ function ProfileLinksRow({ profile }: { profile: UserProfile }) {
           title={label}
           aria-label={label}
           onClick={(e) => e.stopPropagation()}
-          className="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-[#9CA3B0] transition-colors hover:border-[#E11D2E]/40 hover:text-white"
+          className="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-[#8FB8C4] transition-colors hover:border-[#50E8F4]/40 hover:text-white"
         >
           <Icon className="h-3.5 w-3.5" />
         </a>
@@ -144,7 +144,7 @@ export function UsersSection({
     {roleError && (
       <div
         role="alert"
-        className="fixed bottom-6 left-1/2 z-[85] -translate-x-1/2 rounded-full border border-[#E11D2E]/40 bg-[#0D0E12] px-4 py-2.5 text-sm text-[#FF8A93] shadow-2xl"
+        className="fixed bottom-6 left-1/2 z-[85] -translate-x-1/2 rounded-full border border-[#50E8F4]/40 bg-[#001619] px-4 py-2.5 text-sm text-[#C7F8FE] shadow-2xl"
       >
         {roleError}
       </div>
@@ -237,22 +237,22 @@ export function UsersSection({
       <>
       <div className="mx-auto max-w-6xl px-6 pb-24 pt-28 sm:px-10">
         {/* Read-only banner */}
-        <div className="mb-8 flex flex-col gap-3 rounded-2xl border border-[#E11D2E]/35 bg-[#E11D2E]/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-8 flex flex-col gap-3 rounded-2xl border border-[#50E8F4]/35 bg-[#50E8F4]/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             {viewedProfile ? (
               <UserAvatar profile={viewedProfile} size={36} />
             ) : (
-              <Eye className="h-4 w-4 shrink-0 text-[#FF4D58]" />
+              <Eye className="h-4 w-4 shrink-0 text-[#50E8F4]" />
             )}
             <div>
-              <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-[#F3F4F6]">
+              <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-[#C7F8FE]">
                 <span>
                   Viewing <span className="font-semibold text-white">{viewedProfile?.name ?? selectedUserName}</span>&apos;s research — read-only
                 </span>
                 {viewedProfile?.role === 'admin' && <AdminBadge />}
               </p>
               {viewedProfile?.bio && (
-                <p className="mt-0.5 text-xs text-[#9CA3B0]">{viewedProfile.bio}</p>
+                <p className="mt-0.5 text-xs text-[#8FB8C4]">{viewedProfile.bio}</p>
               )}
             </div>
           </div>
@@ -262,7 +262,7 @@ export function UsersSection({
                 type="button"
                 disabled={roleBusyId === viewedProfile.id}
                 onClick={() => void toggleAdminRole(viewedProfile.id, viewedProfile.role)}
-                className="btn-tactile inline-flex items-center gap-1.5 rounded-full border border-[#E11D2E]/50 bg-[#E11D2E]/12 px-4 py-1.5 font-mono-tech text-[11px] text-[#FF8A93] hover:bg-[#E11D2E]/20 disabled:opacity-50"
+                className="btn-tactile inline-flex items-center gap-1.5 rounded-full border border-[#50E8F4]/50 bg-[#50E8F4]/12 px-4 py-1.5 font-mono-tech text-[11px] text-[#C7F8FE] hover:bg-[#50E8F4]/20 disabled:opacity-50"
               >
                 {viewedProfile.role === 'admin' ? (
                   <ShieldOff className="h-3.5 w-3.5" />
@@ -283,7 +283,7 @@ export function UsersSection({
                 <button
                   type="button"
                   onClick={() => askDeleteUser(viewedProfile.id, viewedProfile.name)}
-                  className="btn-tactile inline-flex items-center gap-1.5 rounded-full border border-[#E11D2E]/50 bg-[#E11D2E]/12 px-4 py-1.5 font-mono-tech text-[11px] text-[#FF8A93] hover:bg-[#E11D2E]/20"
+                  className="btn-tactile inline-flex items-center gap-1.5 rounded-full border border-[#50E8F4]/50 bg-[#50E8F4]/12 px-4 py-1.5 font-mono-tech text-[11px] text-[#C7F8FE] hover:bg-[#50E8F4]/20"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   Delete user
@@ -292,7 +292,7 @@ export function UsersSection({
             <button
               type="button"
               onClick={onBackToUsers}
-              className="btn-tactile inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0D0E12] px-4 py-1.5 font-mono-tech text-[11px] text-[#F3F4F6] hover:border-[#E11D2E]/50"
+              className="btn-tactile inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#001619] px-4 py-1.5 font-mono-tech text-[11px] text-[#C7F8FE] hover:border-[#50E8F4]/50"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Users
@@ -306,24 +306,24 @@ export function UsersSection({
             <div className="skeleton-shimmer h-32 rounded-3xl border border-white/10" />
           </div>
         ) : userError ? (
-          <div className="rounded-3xl border border-[#E11D2E]/30 bg-[#0D0E12] p-10 text-center">
-            <p className="text-sm text-[#FF6B6B]">{userError}</p>
+          <div className="rounded-3xl border border-[#50E8F4]/30 bg-[#001619] p-10 text-center">
+            <p className="text-sm text-[#50E8F4]">{userError}</p>
             <button
               type="button"
               onClick={() => loadViewedUser(selectedUserName)}
-              className="btn-tactile mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#14161D] px-4 py-2 font-mono-tech text-xs text-white"
+              className="btn-tactile mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#00202A] px-4 py-2 font-mono-tech text-xs text-white"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Retry
             </button>
           </div>
         ) : viewedProfile?.isPublic === false && viewedProfile.id !== currentUserId && !isAdmin ? (
-          <div className="rounded-3xl border border-white/10 bg-[#0D0E12] p-10 text-center">
-            <Lock className="mx-auto h-8 w-8 text-[#8E939E]" />
-            <p className="mt-3 text-sm font-medium text-[#F3F4F6]">
+          <div className="rounded-3xl border border-white/10 bg-[#001619] p-10 text-center">
+            <Lock className="mx-auto h-8 w-8 text-[#7FA8B5]" />
+            <p className="mt-3 text-sm font-medium text-[#C7F8FE]">
               {viewedProfile.name}&apos;s research is private
             </p>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#9CA3B0]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#8FB8C4]">
               This user turned off &ldquo;Show my research to other users&rdquo; in their Profile.
             </p>
             {viewedProfile && <div className="mt-5 flex justify-center"><ProfileLinksRow profile={viewedProfile} /></div>}
@@ -364,23 +364,23 @@ export function UsersSection({
     >
       <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-semibold tracking-[-0.03em] text-[#F3F4F6]">
+          <h2 className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-semibold tracking-[-0.03em] text-[#C7F8FE]">
             Users
           </h2>
-          <p className="mt-2 text-sm text-[#9CA3B0]">
+          <p className="mt-2 text-sm text-[#8FB8C4]">
             Browse community operators and inspect their books, notes, and commands in read-only mode. Some operators keep their research private.
           </p>
         </div>
 
         {/* Search */}
         <div className="relative w-full sm:w-64">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8E939E]" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7FA8B5]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search users..."
-            className="w-full rounded-full border border-white/12 bg-[#0D0E12] py-2 pl-10 pr-4 text-sm text-[#F3F4F6] placeholder-[#5C616B] focus:border-[#E11D2E]/60 focus:outline-none"
+            className="w-full rounded-full border border-white/12 bg-[#001619] py-2 pl-10 pr-4 text-sm text-[#C7F8FE] placeholder-[#4E7684] focus:border-[#50E8F4]/60 focus:outline-none"
           />
         </div>
       </div>
@@ -395,27 +395,27 @@ export function UsersSection({
           ))}
         </div>
       ) : listError ? (
-        <div className="rounded-3xl border border-[#E11D2E]/30 bg-[#0D0E12] p-10 text-center">
-          <p className="text-sm text-[#FF6B6B]">{listError}</p>
+        <div className="rounded-3xl border border-[#50E8F4]/30 bg-[#001619] p-10 text-center">
+          <p className="text-sm text-[#50E8F4]">{listError}</p>
           <button
             type="button"
             onClick={loadUsers}
-            className="btn-tactile mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#14161D] px-4 py-2 font-mono-tech text-xs text-white"
+            className="btn-tactile mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#00202A] px-4 py-2 font-mono-tech text-xs text-white"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Retry
           </button>
         </div>
       ) : filteredUsers.length <= 1 && users.length <= 1 ? (
-        <div className="rounded-3xl border border-dashed border-white/12 bg-[#0D0E12]/60 px-6 py-16 text-center">
-          <Users className="mx-auto h-8 w-8 text-[#8E939E]" />
-          <p className="mt-3 text-sm text-[#9CA3B0]">
+        <div className="rounded-3xl border border-dashed border-white/12 bg-[#001619]/60 px-6 py-16 text-center">
+          <Users className="mx-auto h-8 w-8 text-[#7FA8B5]" />
+          <p className="mt-3 text-sm text-[#8FB8C4]">
             No other users have joined yet. Share the link so teammates can create an account.
           </p>
         </div>
       ) : filteredUsers.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-white/12 bg-[#0D0E12]/60 px-6 py-12 text-center">
-          <p className="text-sm text-[#9CA3B0]">No users match &ldquo;{search}&rdquo;.</p>
+        <div className="rounded-3xl border border-dashed border-white/12 bg-[#001619]/60 px-6 py-12 text-center">
+          <p className="text-sm text-[#8FB8C4]">No users match &ldquo;{search}&rdquo;.</p>
         </div>
       ) : (
         <motion.div
@@ -439,23 +439,23 @@ export function UsersSection({
                     <UserAvatar profile={user} size={40} />
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-display text-base font-semibold text-[#F3F4F6] group-hover:text-white">
+                        <span className="font-display text-base font-semibold text-[#C7F8FE] group-hover:text-white">
                           {user.name}
                         </span>
                         {isSelf && (
-                          <span className="rounded-full border border-[#E11D2E]/40 bg-[#E11D2E]/15 px-2 py-0.5 font-mono-tech text-[10px] text-[#FF4D58]">
+                          <span className="rounded-full border border-[#50E8F4]/40 bg-[#50E8F4]/15 px-2 py-0.5 font-mono-tech text-[10px] text-[#50E8F4]">
                             You
                           </span>
                         )}
                         {user.role === 'admin' && <AdminBadge />}
                         {isPrivate && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.05] px-2 py-0.5 font-mono-tech text-[10px] text-[#9CA3B0]">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.05] px-2 py-0.5 font-mono-tech text-[10px] text-[#8FB8C4]">
                             <Lock className="h-3 w-3" />
                             Private
                           </span>
                         )}
                       </div>
-                      <p className="font-mono-tech text-[11px] text-[#8E939E]">
+                      <p className="font-mono-tech text-[11px] text-[#7FA8B5]">
                         Joined {joinedDate}
                       </p>
                     </div>
@@ -463,7 +463,7 @@ export function UsersSection({
                 </div>
 
                 {user.bio && (
-                  <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#9CA3B0]">
+                  <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#8FB8C4]">
                     {user.bio}
                   </p>
                 )}
@@ -471,21 +471,21 @@ export function UsersSection({
                 <ProfileLinksRow profile={user} />
 
                 {isPrivate ? (
-                  <p className="mt-4 border-t border-white/[0.06] pt-3 text-[11px] text-[#8E939E]">
+                  <p className="mt-4 border-t border-white/[0.06] pt-3 text-[11px] text-[#7FA8B5]">
                     This user keeps their research private.
                   </p>
                 ) : (
-                  <div className="mt-5 grid grid-cols-3 gap-2 border-t border-white/[0.06] pt-3 font-mono-tech text-[11px] text-[#9CA3B0]">
+                  <div className="mt-5 grid grid-cols-3 gap-2 border-t border-white/[0.06] pt-3 font-mono-tech text-[11px] text-[#8FB8C4]">
                     <div className="flex items-center gap-1.5">
-                      <BookOpen className="h-3.5 w-3.5 text-[#FF4D58]" />
+                      <BookOpen className="h-3.5 w-3.5 text-[#50E8F4]" />
                       <span>{user.bookCount} books</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <FileText className="h-3.5 w-3.5 text-[#FF4D58]" />
+                      <FileText className="h-3.5 w-3.5 text-[#50E8F4]" />
                       <span>{user.noteCount} notes</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <Terminal className="h-3.5 w-3.5 text-[#FF4D58]" />
+                      <Terminal className="h-3.5 w-3.5 text-[#50E8F4]" />
                       <span>{user.commandCount} cmds</span>
                     </div>
                   </div>
@@ -506,7 +506,7 @@ export function UsersSection({
             return (
               <motion.div key={user.id} variants={cardVariants} className="relative">
                 {isPrivate ? (
-                  <div className="h-full rounded-2xl border border-white/10 bg-[#0D0E12]/90 p-5 text-left">
+                  <div className="h-full rounded-2xl border border-white/10 bg-[#001619]/90 p-5 text-left">
                     {cardInner}
                   </div>
                 ) : (
@@ -515,7 +515,7 @@ export function UsersSection({
                     onClick={() =>
                       isSelf ? onNavigateToMyResearch() : onSelectUser(user.name)
                     }
-                    className="group block h-full w-full rounded-2xl border border-white/10 bg-[#0D0E12]/90 p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E11D2E]/40 hover:bg-[#12141B]"
+                    className="group block h-full w-full rounded-2xl border border-white/10 bg-[#001619]/90 p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#50E8F4]/40 hover:bg-[#12141B]"
                   >
                     {cardInner}
                   </button>
@@ -531,7 +531,7 @@ export function UsersSection({
                         : `Make ${user.name} admin`
                     }
                     title={user.role === 'admin' ? 'Remove admin' : 'Make admin'}
-                    className={`absolute right-3 flex items-center gap-1 rounded-full border border-[#E11D2E]/45 bg-[#0D0E12]/95 px-2.5 py-1 font-mono-tech text-[10px] text-[#FF8A93] transition-colors hover:bg-[#E11D2E]/20 focus:outline-none focus:ring-2 focus:ring-[#E11D2E]/60 disabled:opacity-50 ${
+                    className={`absolute right-3 flex items-center gap-1 rounded-full border border-[#50E8F4]/45 bg-[#001619]/95 px-2.5 py-1 font-mono-tech text-[10px] text-[#C7F8FE] transition-colors hover:bg-[#50E8F4]/20 focus:outline-none focus:ring-2 focus:ring-[#50E8F4]/60 disabled:opacity-50 ${
                       showDeleteUser ? 'top-11' : 'top-3'
                     }`}
                   >
@@ -553,7 +553,7 @@ export function UsersSection({
                     onClick={() => askDeleteUser(user.id, user.name)}
                     aria-label={`Delete user ${user.name}`}
                     title="Delete user"
-                    className="absolute right-3 top-3 flex items-center gap-1 rounded-full border border-[#E11D2E]/45 bg-[#0D0E12]/95 px-2.5 py-1 font-mono-tech text-[10px] text-[#FF8A93] transition-colors hover:bg-[#E11D2E]/20 focus:outline-none focus:ring-2 focus:ring-[#E11D2E]/60"
+                    className="absolute right-3 top-3 flex items-center gap-1 rounded-full border border-[#50E8F4]/45 bg-[#001619]/95 px-2.5 py-1 font-mono-tech text-[10px] text-[#C7F8FE] transition-colors hover:bg-[#50E8F4]/20 focus:outline-none focus:ring-2 focus:ring-[#50E8F4]/60"
                   >
                     <Trash2 className="h-3 w-3" />
                     Delete user

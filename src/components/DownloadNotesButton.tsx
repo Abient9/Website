@@ -139,11 +139,11 @@ export function DownloadNotesButton({ tab, books, commands }: DownloadNotesButto
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-            className="absolute bottom-full left-0 mb-2.5 w-64 origin-bottom-left overflow-hidden rounded-2xl border border-white/15 bg-[#0D0E12]/97 shadow-2xl backdrop-blur"
+            className="absolute bottom-full left-0 mb-2.5 w-64 origin-bottom-left overflow-hidden rounded-2xl border border-white/15 bg-[#001619]/97 shadow-2xl backdrop-blur"
             role="menu"
             aria-label="Download notes as Word file"
           >
-            <p className="border-b border-white/[0.07] px-4 py-2.5 font-mono-tech text-[10px] tracking-[0.12em] text-[#9CA3B0]">
+            <p className="border-b border-white/[0.07] px-4 py-2.5 font-mono-tech text-[10px] tracking-[0.12em] text-[#8FB8C4]">
               DOWNLOAD AS WORD (.DOCX)
             </p>
             <div className="max-h-[50dvh] overflow-y-auto py-1.5">
@@ -156,7 +156,7 @@ export function DownloadNotesButton({ tab, books, commands }: DownloadNotesButto
                   onClick={() => pick(option)}
                   className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-white/[0.05] disabled:opacity-60"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E11D2E]/35 bg-[#E11D2E]/12 text-[#FF4D58]">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#50E8F4]/35 bg-[#50E8F4]/12 text-[#50E8F4]">
                     {busyKey === option.key ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
@@ -164,19 +164,19 @@ export function DownloadNotesButton({ tab, books, commands }: DownloadNotesButto
                     )}
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate text-sm font-medium text-[#F3F4F6]">
+                    <span className="block truncate text-sm font-medium text-[#C7F8FE]">
                       {option.label}
                     </span>
-                    <span className="block font-mono-tech text-[10px] text-[#9CA3B0]">
+                    <span className="block font-mono-tech text-[10px] text-[#8FB8C4]">
                       {option.detail}
                     </span>
                   </span>
-                  <Download className="ml-auto h-3.5 w-3.5 shrink-0 text-[#9CA3B0]" />
+                  <Download className="ml-auto h-3.5 w-3.5 shrink-0 text-[#8FB8C4]" />
                 </button>
               ))}
             </div>
             {error && (
-              <p className="border-t border-[#E11D2E]/30 px-4 py-2 text-xs text-[#FF6B6B]">
+              <p className="border-t border-[#50E8F4]/30 px-4 py-2 text-xs text-[#50E8F4]">
                 {error}
               </p>
             )}
@@ -188,12 +188,12 @@ export function DownloadNotesButton({ tab, books, commands }: DownloadNotesButto
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="btn-tactile flex items-center gap-2 rounded-full border border-[#D9A45F]/45 bg-[#0D0E12]/95 py-2.5 pl-4 pr-3 font-mono-tech text-[11px] font-semibold tracking-[0.06em] text-[#F3F4F6] shadow-[0_8px_28px_rgba(0,0,0,0.55)] backdrop-blur transition-colors hover:border-[#D9A45F]/75 hover:bg-[#14161D]"
+        className="btn-tactile flex items-center gap-2 rounded-full border border-[#50E8F4]/45 bg-[#001619]/95 py-2.5 pl-4 pr-3 font-mono-tech text-[11px] font-semibold tracking-[0.06em] text-[#C7F8FE] shadow-[0_8px_28px_rgba(0,0,0,0.55)] backdrop-blur transition-colors hover:border-[#50E8F4]/75 hover:bg-[#00202A]"
       >
-        <Download className="h-4 w-4 text-[#D9A45F]" />
+        <Download className="h-4 w-4 text-[#50E8F4]" />
         Download notes
         <ChevronUp
-          className={`h-3.5 w-3.5 text-[#9CA3B0] transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+          className={`h-3.5 w-3.5 text-[#8FB8C4] transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
         />
       </button>
     </div>

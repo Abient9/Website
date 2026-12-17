@@ -415,8 +415,8 @@ export function RichTextEditor({
       className={cn(
         'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors',
         isActive
-          ? 'border-[#E11D2E]/60 bg-[#E11D2E]/20 text-[#FF4D58]'
-          : 'border-transparent text-[#9CA3B0] hover:border-white/15 hover:bg-white/[0.05] hover:text-[#F3F4F6]'
+          ? 'border-[#50E8F4]/60 bg-[#50E8F4]/20 text-[#50E8F4]'
+          : 'border-transparent text-[#8FB8C4] hover:border-white/15 hover:bg-white/[0.05] hover:text-[#C7F8FE]'
       )}
     >
       {icon}
@@ -428,16 +428,16 @@ export function RichTextEditor({
   );
 
   return (
-    <div className="overflow-hidden rounded-xl border border-white/15 bg-[#050507] focus-within:border-[#E11D2E]/60">
+    <div className="overflow-hidden rounded-xl border border-white/15 bg-[#001619] focus-within:border-[#50E8F4]/60">
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center gap-0.5 border-b border-white/10 bg-[#0D0E12] px-2 py-1.5">
+      <div className="flex flex-wrap items-center gap-0.5 border-b border-white/10 bg-[#001619] px-2 py-1.5">
         <select
           aria-label="Text style"
           title="Text style (headings, quote, code)"
           value={block}
           onMouseDown={(e) => e.stopPropagation()}
           onChange={(e) => applyBlock(e.target.value as BlockStyle)}
-          className="h-8 shrink-0 rounded-lg border border-white/12 bg-[#14161D] px-2 text-xs text-[#F3F4F6] focus:border-[#E11D2E]/60 focus:outline-none"
+          className="h-8 shrink-0 rounded-lg border border-white/12 bg-[#00202A] px-2 text-xs text-[#C7F8FE] focus:border-[#50E8F4]/60 focus:outline-none"
         >
           {BLOCK_OPTIONS.map((o) => (
             <option key={o.value} value={o.value}>
@@ -450,7 +450,7 @@ export function RichTextEditor({
           title="Font"
           value={fontStack}
           onChange={(e) => applyFontFamily(e.target.value)}
-          className="h-8 max-w-[150px] shrink-0 rounded-lg border border-white/12 bg-[#14161D] px-2 text-xs text-[#F3F4F6] focus:border-[#E11D2E]/60 focus:outline-none"
+          className="h-8 max-w-[150px] shrink-0 rounded-lg border border-white/12 bg-[#00202A] px-2 text-xs text-[#C7F8FE] focus:border-[#50E8F4]/60 focus:outline-none"
           style={{ fontFamily: fontStack }}
         >
           {RICH_TEXT_FONTS.map((f) => (
@@ -464,7 +464,7 @@ export function RichTextEditor({
           title="Text size (points)"
           value={fontSizePt}
           onChange={(e) => applyFontSize(Number(e.target.value))}
-          className="h-8 w-[68px] shrink-0 rounded-lg border border-white/12 bg-[#14161D] px-2 text-xs text-[#F3F4F6] focus:border-[#E11D2E]/60 focus:outline-none"
+          className="h-8 w-[68px] shrink-0 rounded-lg border border-white/12 bg-[#00202A] px-2 text-xs text-[#C7F8FE] focus:border-[#50E8F4]/60 focus:outline-none"
         >
           {RICH_TEXT_FONT_SIZES_PT.map((pt) => (
             <option key={pt} value={pt}>
@@ -495,7 +495,7 @@ export function RichTextEditor({
           title="Line spacing"
           value={lineHeight}
           onChange={(e) => applyLineHeight(e.target.value)}
-          className="h-8 w-[64px] shrink-0 rounded-lg border border-white/12 bg-[#14161D] px-1.5 text-xs text-[#F3F4F6] focus:border-[#E11D2E]/60 focus:outline-none"
+          className="h-8 w-[64px] shrink-0 rounded-lg border border-white/12 bg-[#00202A] px-1.5 text-xs text-[#C7F8FE] focus:border-[#50E8F4]/60 focus:outline-none"
         >
           <option value="1">1.0</option>
           <option value="1.15">1.15</option>
@@ -506,29 +506,29 @@ export function RichTextEditor({
         {divider}
         <label
           title="Text colour"
-          className="relative flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-transparent text-[#9CA3B0] transition-colors hover:border-white/15 hover:bg-white/[0.05] hover:text-[#F3F4F6]"
+          className="relative flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-transparent text-[#8FB8C4] transition-colors hover:border-white/15 hover:bg-white/[0.05] hover:text-[#C7F8FE]"
         >
           <span className="font-display text-sm font-bold leading-none">
             A
-            <span className="mt-0.5 block h-[3px] rounded bg-[#FF4D58]" />
+            <span className="mt-0.5 block h-[3px] rounded bg-[#50E8F4]" />
           </span>
           <input
             type="color"
             aria-label="Text colour"
-            defaultValue="#ff4d58"
+            defaultValue="#50E8F4"
             onChange={(e) => exec('foreColor', e.target.value)}
             className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
           />
         </label>
         <label
           title="Highlight"
-          className="relative flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-transparent text-[#9CA3B0] transition-colors hover:border-white/15 hover:bg-white/[0.05] hover:text-[#F3F4F6]"
+          className="relative flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-transparent text-[#8FB8C4] transition-colors hover:border-white/15 hover:bg-white/[0.05] hover:text-[#C7F8FE]"
         >
           <Highlighter className="h-4 w-4" />
           <input
             type="color"
             aria-label="Highlight colour"
-            defaultValue="#7f1d1d"
+            defaultValue="#0B3D47"
             onChange={(e) => applyHighlight(e.target.value)}
             className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
           />
@@ -547,7 +547,7 @@ export function RichTextEditor({
         {empty && (
           <p
             aria-hidden="true"
-            className="pointer-events-none absolute left-3.5 top-3 text-sm text-[#9CA3B0]/60"
+            className="pointer-events-none absolute left-3.5 top-3 text-sm text-[#8FB8C4]/60"
           >
             {placeholder}
           </p>
@@ -586,7 +586,7 @@ export function RichTextEditor({
             emit();
           }}
           className={cn(
-            'rich-text w-full overflow-y-auto px-3.5 py-3 text-sm leading-relaxed text-[#E5E7EB] focus:outline-none',
+            'rich-text w-full overflow-y-auto px-3.5 py-3 text-sm leading-relaxed text-[#C7F8FE] focus:outline-none',
             minHeightClass
           )}
         />
@@ -606,7 +606,7 @@ export function RichTextView({
   if (!content || isRichTextEmpty(content)) return null;
   return (
     <div
-      className={cn('rich-text text-sm leading-relaxed text-[#C6CBD4]', className)}
+      className={cn('rich-text text-sm leading-relaxed text-[#A9DCE8]', className)}
       dangerouslySetInnerHTML={{ __html: contentToHtml(content) }}
     />
   );

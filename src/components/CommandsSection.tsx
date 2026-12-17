@@ -55,9 +55,9 @@ function CommandCard({
   };
 
   return (
-    <SpotlightCard index={index} className="card-lift rounded-2xl border border-white/10 bg-[#14161D]/90 p-5">
+    <SpotlightCard index={index} className="card-lift rounded-2xl border border-white/10 bg-[#00202A]/90 p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono-tech text-[11px] tracking-[0.08em] text-[#FF4D58]">
+        <span className="font-mono-tech text-[11px] tracking-[0.08em] text-[#50E8F4]">
           {entry.category}
         </span>
         <div className="flex items-center gap-2">
@@ -67,7 +67,7 @@ function CommandCard({
               type="button"
               onClick={() => setEditingNote((prev) => !prev)}
               aria-label={`Edit notes for ${entry.title}`}
-              className="btn-tactile flex items-center gap-1 rounded-full border border-white/10 bg-[#0D0E12] px-2.5 py-1 font-mono-tech text-[10px] text-[#9CA3B0] hover:text-[#F3F4F6]"
+              className="btn-tactile flex items-center gap-1 rounded-full border border-white/10 bg-[#001619] px-2.5 py-1 font-mono-tech text-[10px] text-[#8FB8C4] hover:text-[#C7F8FE]"
             >
               {editingNote ? <X className="h-3 w-3" /> : <Edit3 className="h-3 w-3" />}
               {editingNote ? 'CANCEL' : 'EDIT NOTE'}
@@ -76,7 +76,7 @@ function CommandCard({
               type="button"
               onClick={() => onDelete(entry.id)}
               aria-label={`Delete command ${entry.title}`}
-              className="rounded-full border border-white/10 p-1 text-[#9CA3B0] transition-colors hover:border-[#E11D2E]/50 hover:text-[#FF4D58]"
+              className="rounded-full border border-white/10 p-1 text-[#8FB8C4] transition-colors hover:border-[#50E8F4]/50 hover:text-[#50E8F4]"
             >
               <Trash2 className="h-3.5 w-3.5" />
             </button>
@@ -85,10 +85,10 @@ function CommandCard({
         </div>
       </div>
 
-      <h4 className="mt-2.5 font-display text-lg font-semibold text-[#F3F4F6]">{entry.title}</h4>
+      <h4 className="mt-2.5 font-display text-lg font-semibold text-[#C7F8FE]">{entry.title}</h4>
 
-      <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#050507] p-3">
-        <code className="overflow-x-auto whitespace-pre-wrap break-all font-mono-tech text-xs text-[#F3F4F6]">
+      <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#001619] p-3">
+        <code className="overflow-x-auto whitespace-pre-wrap break-all font-mono-tech text-xs text-[#C7F8FE]">
           {entry.command}
         </code>
         <CopyButton text={entry.command} label={`Copy ${entry.title}`} />
@@ -107,7 +107,7 @@ function CommandCard({
             <button
               type="button"
               onClick={handleSaveNote}
-              className="btn-tactile flex items-center gap-1.5 rounded-full bg-[#F3F4F6] px-3.5 py-1.5 font-mono-tech text-[10px] font-semibold text-[#050507]"
+              className="btn-tactile flex items-center gap-1.5 rounded-full bg-[#C7F8FE] px-3.5 py-1.5 font-mono-tech text-[10px] font-semibold text-[#001619]"
             >
               <Save className="h-3 w-3" />
               SAVE NOTE
@@ -186,8 +186,8 @@ export function CommandsSection({
         id={isLinux ? 'linux-commands' : 'windows-commands'}
         aria-labelledby={`${os}-commands-heading`}
         className={cn(
-          'rounded-3xl border bg-[#0D0E12]/90 p-7 sm:p-8',
-          isLinux ? 'border-[#E11D2E]/30' : 'border-white/10'
+          'rounded-3xl border bg-[#001619]/90 p-7 sm:p-8',
+          isLinux ? 'border-[#50E8F4]/30' : 'border-white/10'
         )}
       >
         <div className="flex flex-col gap-4 border-b border-white/[0.08] pb-6 sm:flex-row sm:items-center sm:justify-between">
@@ -196,8 +196,8 @@ export function CommandsSection({
               className={cn(
                 'flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border',
                 isLinux
-                  ? 'border-[#E11D2E]/40 bg-[#E11D2E]/15 text-[#FF4D58]'
-                  : 'border-white/12 bg-[#14161D] text-[#FF4D58]'
+                  ? 'border-[#50E8F4]/40 bg-[#50E8F4]/15 text-[#50E8F4]'
+                  : 'border-white/12 bg-[#00202A] text-[#50E8F4]'
               )}
             >
               {isLinux ? <Terminal className="h-5 w-5" /> : <Monitor className="h-5 w-5" />}
@@ -205,11 +205,11 @@ export function CommandsSection({
             <div className="flex items-center gap-3">
               <h3
                 id={`${os}-commands-heading`}
-                className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#F3F4F6]"
+                className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#C7F8FE]"
               >
                 {isLinux ? 'Linux Commands' : 'Windows Commands'}
               </h3>
-              <span className="rounded-full border border-white/12 bg-[#14161D] px-2.5 py-0.5 font-mono-tech text-[11px] text-[#9CA3B0]">
+              <span className="rounded-full border border-white/12 bg-[#00202A] px-2.5 py-0.5 font-mono-tech text-[11px] text-[#8FB8C4]">
                 {items.length}
               </span>
             </div>
@@ -219,17 +219,17 @@ export function CommandsSection({
             <button
               type="button"
               onClick={() => openModalFor(os)}
-              className="btn-tactile flex items-center gap-1.5 self-start rounded-full border border-white/15 bg-[#14161D] px-4 py-2 font-mono-tech text-[11px] text-[#F3F4F6] hover:border-[#E11D2E]/50 sm:self-auto"
+              className="btn-tactile flex items-center gap-1.5 self-start rounded-full border border-white/15 bg-[#00202A] px-4 py-2 font-mono-tech text-[11px] text-[#C7F8FE] hover:border-[#50E8F4]/50 sm:self-auto"
             >
-              <Plus className="h-3.5 w-3.5 text-[#FF4D58]" />
+              <Plus className="h-3.5 w-3.5 text-[#50E8F4]" />
               ADD COMMAND
             </button>
           )}
         </div>
 
         {items.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-dashed border-white/10 bg-[#050507]/60 px-6 py-12 text-center">
-            <p className="text-sm text-[#9CA3B0]">
+          <div className="mt-6 rounded-2xl border border-dashed border-white/10 bg-[#001619]/60 px-6 py-12 text-center">
+            <p className="text-sm text-[#8FB8C4]">
               No {isLinux ? 'Linux' : 'Windows'} commands yet.
             </p>
           </div>
@@ -277,7 +277,7 @@ export function CommandsSection({
       className="mx-auto max-w-6xl px-6 pb-24 pt-28 sm:px-10"
     >
       <motion.div variants={itemVariants} className="mb-10">
-        <h2 className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-semibold tracking-[-0.03em] text-[#F3F4F6]">
+        <h2 className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-semibold tracking-[-0.03em] text-[#C7F8FE]">
           Commands
         </h2>
       </motion.div>
@@ -310,17 +310,17 @@ export function CommandsSection({
                   animate={prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
                   exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 6, transition: { duration: 0.15, ease: [0.16, 1, 0.3, 1] } }}
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                  className="relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#0D0E12] shadow-2xl sm:max-h-[calc(100dvh-3rem)]"
+                  className="relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#001619] shadow-2xl sm:max-h-[calc(100dvh-3rem)]"
                 >
                   <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-6 py-4 sm:px-7">
-                    <h3 id="add-cmd-title" className="font-display text-lg font-semibold text-[#F3F4F6]">
+                    <h3 id="add-cmd-title" className="font-display text-lg font-semibold text-[#C7F8FE]">
                       Add Command &amp; Note
                     </h3>
                     <button
                       type="button"
                       onClick={() => setModalOpen(false)}
                       aria-label="Close modal"
-                      className="btn-tactile flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-[#14161D] text-[#F3F4F6]"
+                      className="btn-tactile flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-[#00202A] text-[#C7F8FE]"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -330,33 +330,33 @@ export function CommandsSection({
                     <div className="flex-1 space-y-4 overflow-y-auto px-6 py-5 sm:px-7">
                       <div className="grid gap-3 sm:grid-cols-2">
                         <div>
-                          <label className="mb-1.5 block font-mono-tech text-[11px] text-[#9CA3B0]">
+                          <label className="mb-1.5 block font-mono-tech text-[11px] text-[#8FB8C4]">
                             OS SECTION
                           </label>
                           <select
                             value={newOs}
                             onChange={(e) => setNewOs(e.target.value as CommandOS)}
-                            className="w-full rounded-xl border border-white/12 bg-[#050507] px-3 py-2.5 text-sm text-[#F3F4F6] focus:border-[#E11D2E]/60 focus:outline-none"
+                            className="w-full rounded-xl border border-white/12 bg-[#001619] px-3 py-2.5 text-sm text-[#C7F8FE] focus:border-[#50E8F4]/60 focus:outline-none"
                           >
                             <option value="windows">Windows Commands</option>
                             <option value="linux">Linux Commands</option>
                           </select>
                         </div>
                         <div>
-                          <label className="mb-1.5 block font-mono-tech text-[11px] text-[#9CA3B0]">
+                          <label className="mb-1.5 block font-mono-tech text-[11px] text-[#8FB8C4]">
                             CATEGORY
                           </label>
                           <input
                             type="text"
                             value={newCategory}
                             onChange={(e) => setNewCategory(e.target.value)}
-                            className="w-full rounded-xl border border-white/12 bg-[#050507] px-3 py-2.5 text-sm text-[#F3F4F6] focus:border-[#E11D2E]/60 focus:outline-none"
+                            className="w-full rounded-xl border border-white/12 bg-[#001619] px-3 py-2.5 text-sm text-[#C7F8FE] focus:border-[#50E8F4]/60 focus:outline-none"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="mb-1.5 block font-mono-tech text-[11px] text-[#F3F4F6]">
+                        <label className="mb-1.5 block font-mono-tech text-[11px] text-[#C7F8FE]">
                           COMMAND TITLE *
                         </label>
                         <input
@@ -365,12 +365,12 @@ export function CommandsSection({
                           value={newTitle}
                           onChange={(e) => setNewTitle(e.target.value)}
                           placeholder="Enter command title..."
-                          className="w-full rounded-xl border border-white/15 bg-[#050507] px-3.5 py-2.5 text-sm text-[#F3F4F6] focus:border-[#E11D2E]/60 focus:outline-none"
+                          className="w-full rounded-xl border border-white/15 bg-[#001619] px-3.5 py-2.5 text-sm text-[#C7F8FE] focus:border-[#50E8F4]/60 focus:outline-none"
                         />
                       </div>
 
                       <div>
-                        <label className="mb-1.5 block font-mono-tech text-[11px] text-[#F3F4F6]">
+                        <label className="mb-1.5 block font-mono-tech text-[11px] text-[#C7F8FE]">
                           CLI COMMAND *
                         </label>
                         <textarea
@@ -379,12 +379,12 @@ export function CommandsSection({
                           value={newCommand}
                           onChange={(e) => setNewCommand(e.target.value)}
                           placeholder="Enter command..."
-                          className="w-full rounded-xl border border-white/15 bg-[#050507] px-3.5 py-2.5 font-mono-tech text-xs text-[#F3F4F6] focus:border-[#E11D2E]/60 focus:outline-none"
+                          className="w-full rounded-xl border border-white/15 bg-[#001619] px-3.5 py-2.5 font-mono-tech text-xs text-[#C7F8FE] focus:border-[#50E8F4]/60 focus:outline-none"
                         />
                       </div>
 
                       <div>
-                        <label className="mb-1.5 block font-mono-tech text-[11px] text-[#9CA3B0]">
+                        <label className="mb-1.5 block font-mono-tech text-[11px] text-[#8FB8C4]">
                           NOTES
                         </label>
                         <RichTextEditor
@@ -397,17 +397,17 @@ export function CommandsSection({
                       </div>
                     </div>
 
-                    <div className="flex shrink-0 justify-end gap-3 border-t border-white/10 bg-[#0D0E12] px-6 py-4 sm:px-7">
+                    <div className="flex shrink-0 justify-end gap-3 border-t border-white/10 bg-[#001619] px-6 py-4 sm:px-7">
                       <button
                         type="button"
                         onClick={() => setModalOpen(false)}
-                        className="btn-tactile rounded-full border border-white/15 px-5 py-2.5 font-mono-tech text-xs text-[#9CA3B0]"
+                        className="btn-tactile rounded-full border border-white/15 px-5 py-2.5 font-mono-tech text-xs text-[#8FB8C4]"
                       >
                         CANCEL
                       </button>
                       <button
                         type="submit"
-                        className="btn-tactile rounded-full bg-[#F3F4F6] px-6 py-2.5 font-mono-tech text-xs font-semibold text-[#050507] hover:bg-white"
+                        className="btn-tactile rounded-full bg-[#C7F8FE] px-6 py-2.5 font-mono-tech text-xs font-semibold text-[#001619] hover:bg-white"
                       >
                         SAVE COMMAND
                       </button>

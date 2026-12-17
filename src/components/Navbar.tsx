@@ -37,7 +37,7 @@ const NAV_TABS: {
 
 export function AdminBadge() {
   return (
-    <span className="rounded-full border border-[#E11D2E]/50 bg-[#E11D2E]/15 px-2 py-0.5 font-mono-tech text-[10px] font-semibold uppercase tracking-[0.08em] text-[#FF4D58]">
+    <span className="rounded-full border border-[#50E8F4]/50 bg-[#50E8F4]/15 px-2 py-0.5 font-mono-tech text-[10px] font-semibold uppercase tracking-[0.08em] text-[#50E8F4]">
       Admin
     </span>
   );
@@ -79,7 +79,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-[#050507]/95">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-[#001619]/95">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:px-10">
         {/* Cyber Vault Brand */}
         <button
@@ -87,11 +87,11 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
           onClick={() => handleSelect('overview')}
           className="group flex items-center gap-3 text-left focus-visible:outline-none"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E11D2E]/50 bg-[#0D0E12] transition-transform duration-200 ease-[var(--ease-out)] group-hover:scale-105">
-            <LogoMark className="h-4 w-4 text-[#FF4D58]" />
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#50E8F4]/50 bg-[#001619] transition-transform duration-200 ease-[var(--ease-out)] group-hover:scale-105">
+            <LogoMark className="h-4 w-4 text-[#50E8F4]" />
           </span>
-          <span className="font-display text-[17px] font-medium tracking-[-0.02em] text-[#F3F4F6]">
-            Cyber <span className="text-[#9CA3B0]">Vault</span>
+          <span className="font-display text-[17px] font-medium tracking-[-0.02em] text-[#C7F8FE]">
+            Cyber <span className="text-[#8FB8C4]">Vault</span>
           </span>
         </button>
 
@@ -109,7 +109,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                 onClick={() => handleSelect(tab.id)}
                 className={cn(
                   'relative flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-150 ease-[var(--ease-out)]',
-                  isActive ? 'text-[#F3F4F6]' : 'text-[#9CA3B0] hover:text-[#F3F4F6]'
+                  isActive ? 'text-[#C7F8FE]' : 'text-[#8FB8C4] hover:text-[#C7F8FE]'
                 )}
               >
                 {isActive && (
@@ -120,7 +120,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                         ? { duration: 0.1 }
                         : { type: 'spring', stiffness: 460, damping: 32, mass: 0.65 }
                     }
-                    className="absolute inset-0 rounded-full border border-[#E11D2E]/45 bg-[#E11D2E]/15 shadow-[0_0_16px_rgba(225,29,46,0.18)]"
+                    className="absolute inset-0 rounded-full border border-[#50E8F4]/45 bg-[#50E8F4]/15 shadow-[0_0_16px_rgba(80,232,244,0.18)]"
                   />
                 )}
                 <span className="relative z-10">
@@ -131,15 +131,15 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                       initial={{ opacity: 0.9, scale: 0.7 }}
                       animate={{ opacity: 0, scale: 2.1 }}
                       transition={{ duration: 1.1, ease: 'easeOut' }}
-                      className="absolute inset-0 rounded-full bg-[#FF4D58]/70 blur-[6px]"
+                      className="absolute inset-0 rounded-full bg-[#50E8F4]/70 blur-[6px]"
                     />
                   )}
                   <Icon
                     className={cn(
                       'relative h-3.5 w-3.5 transition-colors duration-150',
                       isActive || (tab.id === 'chat' && unreadChatCount > 0)
-                        ? 'text-[#FF4D58]'
-                        : 'text-[#9CA3B0]'
+                        ? 'text-[#50E8F4]'
+                        : 'text-[#8FB8C4]'
                     )}
                   />
                   {tab.id === 'chat' && unreadChatCount > 0 && !isActive && (
@@ -153,7 +153,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                           : { type: 'spring', stiffness: 500, damping: 18 }
                       }
                       aria-label={`${unreadChatCount} unread chat messages`}
-                      className="absolute -right-2.5 -top-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E11D2E] px-1 font-mono-tech text-[9px] font-bold leading-none text-white shadow-[0_0_10px_rgba(225,29,46,0.7)]"
+                      className="absolute -right-2.5 -top-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#50E8F4] px-1 font-mono-tech text-[9px] font-bold leading-none text-[#001619] shadow-[0_0_10px_rgba(80,232,244,0.7)]"
                     >
                       {unreadChatCount > 99 ? '99+' : unreadChatCount}
                     </motion.span>
@@ -175,7 +175,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
               aria-haspopup="menu"
               aria-expanded={menuOpen}
               aria-label="Account menu"
-              className="btn-tactile flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-white/15 leading-none transition-colors hover:border-[#E11D2E]/50 focus-visible:outline-none"
+              className="btn-tactile flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-white/15 leading-none transition-colors hover:border-[#50E8F4]/50 focus-visible:outline-none"
             >
               <UserAvatar profile={profile} size={36} />
             </button>
@@ -187,17 +187,17 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -4, scale: 0.98 }}
                   transition={{ duration: 0.15, ease: [0.23, 1, 0.32, 1] }}
-                  className="absolute right-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-2xl border border-white/10 bg-[#0D0E12]/95 shadow-2xl"
+                  className="absolute right-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-2xl border border-white/10 bg-[#001619]/95 shadow-2xl"
                 >
                   <div className="flex items-center gap-3 border-b border-white/[0.07] px-4 py-3">
                     <UserAvatar profile={profile} size={36} />
                     <div className="min-w-0">
-                      <p className="flex items-center gap-2 truncate text-sm font-semibold text-[#F3F4F6]">
+                      <p className="flex items-center gap-2 truncate text-sm font-semibold text-[#C7F8FE]">
                         <span className="truncate">{profile.name}</span>
                         {profile.role === 'admin' && <AdminBadge />}
                       </p>
                       {profile.email && !isLegacyEmail(profile.email) && (
-                        <p className="truncate text-[11px] text-[#9CA3B0]">
+                        <p className="truncate text-[11px] text-[#8FB8C4]">
                           {profile.email}
                         </p>
                       )}
@@ -208,9 +208,9 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                       type="button"
                       role="menuitem"
                       onClick={openProfile}
-                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm text-[#F3F4F6] transition-colors hover:bg-white/[0.05]"
+                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm text-[#C7F8FE] transition-colors hover:bg-white/[0.05]"
                     >
-                      <UserRound className="h-4 w-4 text-[#FF4D58]" />
+                      <UserRound className="h-4 w-4 text-[#50E8F4]" />
                       Profile
                     </button>
                     {onLogout && (
@@ -221,7 +221,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                           setMenuOpen(false);
                           onLogout();
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm text-[#9CA3B0] transition-colors hover:bg-white/[0.05] hover:text-white"
+                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm text-[#8FB8C4] transition-colors hover:bg-white/[0.05] hover:text-white"
                       >
                         <LogOut className="h-4 w-4" />
                         Log out
@@ -240,11 +240,11 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label="Toggle navigation menu"
-          className="btn-tactile relative flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-[#0D0E12] text-[#F3F4F6] md:hidden"
+          className="btn-tactile relative flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-[#001619] text-[#C7F8FE] md:hidden"
         >
           {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           {unreadChatCount > 0 && activeTab !== 'chat' && (
-            <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E11D2E] px-1 font-mono-tech text-[9px] font-bold leading-none text-white shadow-[0_0_10px_rgba(225,29,46,0.7)]">
+            <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#50E8F4] px-1 font-mono-tech text-[9px] font-bold leading-none text-[#001619] shadow-[0_0_10px_rgba(80,232,244,0.7)]">
               {unreadChatCount > 99 ? '99+' : unreadChatCount}
             </span>
           )}
@@ -259,7 +259,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-            className="border-t border-white/10 bg-[#050507]/95 px-6 py-4 md:hidden"
+            className="border-t border-white/10 bg-[#001619]/95 px-6 py-4 md:hidden"
           >
             <div className="flex flex-col gap-1.5">
               {NAV_TABS.map((tab) => {
@@ -273,7 +273,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                     onClick={() => handleSelect(tab.id)}
                     className={cn(
                       'relative flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium transition-colors duration-150',
-                      isActive ? 'text-[#F3F4F6]' : 'text-[#9CA3B0] hover:bg-white/[0.04] hover:text-[#F3F4F6]'
+                      isActive ? 'text-[#C7F8FE]' : 'text-[#8FB8C4] hover:bg-white/[0.04] hover:text-[#C7F8FE]'
                     )}
                   >
                     {isActive && (
@@ -284,13 +284,13 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                             ? { duration: 0.1 }
                             : { type: 'spring', stiffness: 460, damping: 32, mass: 0.65 }
                         }
-                        className="absolute inset-0 rounded-xl border border-[#E11D2E]/40 bg-[#E11D2E]/15"
+                        className="absolute inset-0 rounded-xl border border-[#50E8F4]/40 bg-[#50E8F4]/15"
                       />
                     )}
                     <span className="relative z-10">
-                      <Icon className={cn('h-4 w-4', isActive || (tab.id === 'chat' && unreadChatCount > 0) ? 'text-[#FF4D58]' : 'text-[#9CA3B0]')} />
+                      <Icon className={cn('h-4 w-4', isActive || (tab.id === 'chat' && unreadChatCount > 0) ? 'text-[#50E8F4]' : 'text-[#8FB8C4]')} />
                       {tab.id === 'chat' && unreadChatCount > 0 && !isActive && (
-                        <span className="absolute -right-2.5 -top-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E11D2E] px-1 font-mono-tech text-[9px] font-bold leading-none text-white shadow-[0_0_10px_rgba(225,29,46,0.7)]">
+                        <span className="absolute -right-2.5 -top-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#50E8F4] px-1 font-mono-tech text-[9px] font-bold leading-none text-[#001619] shadow-[0_0_10px_rgba(80,232,244,0.7)]">
                           {unreadChatCount > 99 ? '99+' : unreadChatCount}
                         </span>
                       )}
@@ -307,7 +307,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                     className="flex items-center gap-3 text-left"
                   >
                     <UserAvatar profile={profile} size={36} />
-                    <span className="text-sm font-medium text-[#E5E7EB]">{profile.name}</span>
+                    <span className="text-sm font-medium text-[#C7F8FE]">{profile.name}</span>
                     {profile.role === 'admin' && <AdminBadge />}
                   </button>
                   {onLogout && (
@@ -317,7 +317,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                         setMobileOpen(false);
                         onLogout();
                       }}
-                      className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#0D0E12] px-3 py-1.5 text-xs font-medium text-[#9CA3B0] hover:text-white"
+                      className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#001619] px-3 py-1.5 text-xs font-medium text-[#8FB8C4] hover:text-white"
                     >
                       <LogOut className="h-3.5 w-3.5" />
                       <span>Log out</span>

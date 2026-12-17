@@ -12,7 +12,7 @@ export function ScoutLogo({ className }: { className?: string }) {
     <img
       src="/scout-logo.png"
       alt="Scout"
-      className={`object-cover ${className ?? ''}`}
+      className={`object-cover [filter:hue-rotate(180deg)_saturate(1.15)] ${className ?? ''}`}
       aria-hidden="true"
       draggable={false}
     />

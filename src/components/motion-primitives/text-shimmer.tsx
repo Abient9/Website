@@ -25,14 +25,14 @@ function TextShimmerComponent({
 
   if (prefersReduced) {
     const Tag = as;
-    return <Tag className={cn('text-[#F3F4F6]', className)}>{children}</Tag>;
+    return <Tag className={cn('text-[#C7F8FE]', className)}>{children}</Tag>;
   }
 
   return (
     <MotionComponent
       className={cn(
         'relative inline-block bg-[length:250%_100%,auto] bg-clip-text text-transparent',
-        '[--base-color:#9CA3B0] [--base-gradient-color:#FFFFFF]',
+        '[--base-color:#8FB8C4] [--base-gradient-color:#FFFFFF]',
         '[background-repeat:no-repeat,padding-box] [--bg:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--base-gradient-color),#0000_calc(50%+var(--spread)))]',
         className
       )}

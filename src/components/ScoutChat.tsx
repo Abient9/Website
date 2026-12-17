@@ -50,7 +50,7 @@ function renderInline(text: string): React.ReactNode[] {
       return (
         <code
           key={i}
-          className="rounded bg-black/50 px-1.5 py-0.5 font-mono-tech text-[11px] text-[#FF8A93]"
+          className="rounded bg-black/50 px-1.5 py-0.5 font-mono-tech text-[11px] text-[#C7F8FE]"
         >
           {part.slice(1, -1)}
         </code>
@@ -68,13 +68,13 @@ function CodeBlock({ code }: { code: string }) {
     window.setTimeout(() => setCopied(false), 1500);
   };
   return (
-    <div className="my-2 overflow-hidden rounded-xl border border-white/10 bg-[#050507]">
+    <div className="my-2 overflow-hidden rounded-xl border border-white/10 bg-[#001619]">
       <div className="flex items-center justify-end border-b border-white/[0.06] px-2.5 py-1">
         <button
           type="button"
           onClick={handleCopy}
           aria-label="Copy code"
-          className="flex items-center gap-1 font-mono-tech text-[10px] text-[#9CA3B0] hover:text-white"
+          className="flex items-center gap-1 font-mono-tech text-[10px] text-[#8FB8C4] hover:text-white"
         >
           {copied ? (
             <>
@@ -91,7 +91,7 @@ function CodeBlock({ code }: { code: string }) {
       </div>
       <pre
         dir="ltr"
-        className="overflow-x-auto p-3 font-mono-tech text-[11px] leading-relaxed text-[#E5E7EB]"
+        className="overflow-x-auto p-3 font-mono-tech text-[11px] leading-relaxed text-[#C7F8FE]"
       >
         <code>{code}</code>
       </pre>
@@ -124,7 +124,7 @@ function SafeMarkdown({ text }: { text: string }) {
               if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
                 return (
                   <div key={lineIdx} className="flex gap-2">
-                    <span className="text-[#FF4D58]">•</span>
+                    <span className="text-[#50E8F4]">•</span>
                     <span>{renderInline(trimmed.slice(2))}</span>
                   </div>
                 );
@@ -466,7 +466,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
           whileHover={
             prefersReduced
               ? undefined
-              : { scale: 1.07, boxShadow: '0 0 0 6px rgba(225,29,46,0.18), 0 0 42px rgba(225,29,46,0.65)' }
+              : { scale: 1.07, boxShadow: '0 0 0 6px rgba(80,232,244,0.18), 0 0 42px rgba(80,232,244,0.65)' }
           }
           whileTap={prefersReduced ? undefined : { scale: 0.94 }}
           transition={
@@ -474,9 +474,9 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
               ? { duration: 0.12 }
               : { type: 'spring', stiffness: 380, damping: 22 }
           }
-          className="fixed bottom-5 right-5 z-[70] flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border border-[#E11D2E]/50 bg-[#0D0E12] text-white shadow-[0_0_24px_rgba(225,29,46,0.35)] focus:outline-none focus:ring-2 focus:ring-[#E11D2E]"
+          className="fixed bottom-5 right-5 z-[70] flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border border-[#50E8F4]/50 bg-[#001619] text-white shadow-[0_0_24px_rgba(80,232,244,0.35)] focus:outline-none focus:ring-2 focus:ring-[#50E8F4]"
         >
-          <ScoutLogo className="relative h-full w-full text-[#FF4D58]" />
+          <ScoutLogo className="relative h-full w-full text-[#50E8F4]" />
         </motion.button>
       )}
 
@@ -503,7 +503,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
             width: `min(${panelSize.w}px, calc(100vw - 16px))`,
             height: `min(${panelSize.h}px, calc(100dvh - 16px))`,
           }}
-          className="fixed bottom-2 right-2 z-[75] flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0D0E12]/95 shadow-2xl sm:bottom-5 sm:right-5"
+          className="fixed bottom-2 right-2 z-[75] flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#001619]/95 shadow-2xl sm:bottom-5 sm:right-5"
         >
           {/* Animated red shimmer across the top edge */}
           {!prefersReduced && (
@@ -512,7 +512,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
               initial={{ x: '-100%' }}
               animate={{ x: '100%' }}
               transition={{ duration: 1.1, ease: 'easeInOut', delay: 0.15 }}
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FF4D58] to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#50E8F4] to-transparent"
             />
           )}
           {/* Resize handle — top-left corner, like a Windows window */}
@@ -523,7 +523,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
             onPointerDown={startPanelGesture('resize')}
             onPointerMove={movePanelGesture}
             onPointerUp={endPanelGesture}
-            className="absolute left-0 top-0 z-20 h-6 w-6 cursor-nwse-resize touch-none rounded-br-2xl border-b border-r border-white/10 bg-white/[0.03] transition-colors hover:border-[#E11D2E]/50 hover:bg-[#E11D2E]/15"
+            className="absolute left-0 top-0 z-20 h-6 w-6 cursor-nwse-resize touch-none rounded-br-2xl border-b border-r border-white/10 bg-white/[0.03] transition-colors hover:border-[#50E8F4]/50 hover:bg-[#50E8F4]/15"
           />
           {/* Header — drag to move the panel anywhere */}
           <div
@@ -541,9 +541,9 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
                     ? undefined
                     : { type: 'spring', stiffness: 400, damping: 18, delay: 0.08 }
                 }
-                className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg border border-[#E11D2E]/35 bg-[#E11D2E]/15 shadow-[0_0_16px_rgba(225,29,46,0.35)]"
+                className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg border border-[#50E8F4]/35 bg-[#50E8F4]/15 shadow-[0_0_16px_rgba(80,232,244,0.35)]"
               >
-                <ScoutLogo className="h-full w-full text-[#FF4D58]" />
+                <ScoutLogo className="h-full w-full text-[#50E8F4]" />
               </motion.div>
               <div>
                 <div className="flex items-center gap-2">
@@ -561,7 +561,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
                     title="Online"
                   />
                 </div>
-                <p className="font-mono-tech text-[10px] text-[#8E939E]">
+                <p className="font-mono-tech text-[10px] text-[#7FA8B5]">
                   Cyber Vault Helper
                 </p>
               </div>
@@ -573,7 +573,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
                 onClick={handleClear}
                 aria-label="Clear chat"
                 title="Clear chat"
-                className="rounded-lg p-1.5 text-[#9CA3B0] hover:bg-white/5 hover:text-white"
+                className="rounded-lg p-1.5 text-[#8FB8C4] hover:bg-white/5 hover:text-white"
               >
                 <Trash2 className="h-4 w-4" />
               </button>
@@ -599,18 +599,18 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
                       aria-hidden="true"
                       animate={{ scale: [1, 1.18, 1], opacity: [0.5, 0.15, 0.5] }}
                       transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-                      className="absolute inset-0 rounded-full border border-[#E11D2E]/60"
+                      className="absolute inset-0 rounded-full border border-[#50E8F4]/60"
                     />
                   )}
-                  <span className="block h-full w-full overflow-hidden rounded-full border border-[#E11D2E]/50 shadow-[0_0_28px_rgba(225,29,46,0.4)]">
-                    <ScoutLogo className="h-full w-full text-[#FF4D58]" />
+                  <span className="block h-full w-full overflow-hidden rounded-full border border-[#50E8F4]/50 shadow-[0_0_28px_rgba(80,232,244,0.4)]">
+                    <ScoutLogo className="h-full w-full text-[#50E8F4]" />
                   </span>
                 </motion.div>
                 <motion.p
                   initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: 0.18, ease: 'easeOut' }}
-                  className="text-xs text-[#9CA3B0]"
+                  className="text-xs text-[#8FB8C4]"
                 >
                   Ask Scout about Cyber Vault, security concepts, or study help in English, Urdu, or Roman Urdu.
                 </motion.p>
@@ -629,7 +629,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
                       }
                       whileHover={prefersReduced ? undefined : { y: -2, scale: 1.04 }}
                       whileTap={prefersReduced ? undefined : { scale: 0.95 }}
-                      className="rounded-full border border-white/12 bg-[#14161D] px-3 py-1.5 text-xs text-[#E5E7EB] transition-colors hover:border-[#E11D2E]/50 hover:text-white"
+                      className="rounded-full border border-white/12 bg-[#00202A] px-3 py-1.5 text-xs text-[#C7F8FE] transition-colors hover:border-[#50E8F4]/50 hover:text-white"
                     >
                       {chip}
                     </motion.button>
@@ -660,10 +660,10 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
                 <div
                   className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 ${
                     m.role === 'user'
-                      ? 'bg-[#E11D2E] text-white'
+                      ? 'bg-[#50E8F4] text-[#001619]'
                       : m.error
-                        ? 'border border-[#E11D2E]/35 bg-[#E11D2E]/10 text-[#FF8A93]'
-                        : 'border border-white/10 bg-[#14161D] text-[#E5E7EB]'
+                        ? 'border border-[#50E8F4]/35 bg-[#50E8F4]/10 text-[#C7F8FE]'
+                        : 'border border-white/10 bg-[#00202A] text-[#C7F8FE]'
                   }`}
                 >
                   {m.role === 'user' ? (
@@ -685,7 +685,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
                     <button
                       type="button"
                       onClick={() => sendMessage(m.failedPrompt!)}
-                      className="mt-2 inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#0D0E12] px-2.5 py-1 font-mono-tech text-[10px] text-white hover:border-[#E11D2E]/50"
+                      className="mt-2 inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#001619] px-2.5 py-1 font-mono-tech text-[10px] text-white hover:border-[#50E8F4]/50"
                     >
                       <RotateCcw className="h-3 w-3" />
                       Retry
@@ -697,7 +697,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
 
             {typingText !== null && (
               <div className="flex justify-start">
-                <div className="max-w-[85%] rounded-2xl border border-white/10 bg-[#14161D] px-3.5 py-2.5 text-[#E5E7EB]">
+                <div className="max-w-[85%] rounded-2xl border border-white/10 bg-[#00202A] px-3.5 py-2.5 text-[#C7F8FE]">
                   <SafeMarkdown text={typingText} />
                 </div>
               </div>
@@ -712,9 +712,9 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
                 role="status"
                 aria-label="Scout is typing"
               >
-                <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-[#14161D] px-3.5 py-3">
+                <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-[#00202A] px-3.5 py-3">
                   <span className="block h-5 w-5 shrink-0 overflow-hidden rounded-full">
-                    <ScoutLogo className="h-full w-full text-[#FF4D58]" />
+                    <ScoutLogo className="h-full w-full text-[#50E8F4]" />
                   </span>
                   <span className="flex items-center gap-1.5">
                   {[0, 1, 2].map((i) => (
@@ -731,7 +731,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
                         ease: 'easeInOut',
                         delay: i * 0.15,
                       }}
-                      className="h-1.5 w-1.5 rounded-full bg-[#FF4D58]"
+                      className="h-1.5 w-1.5 rounded-full bg-[#50E8F4]"
                     />
                   ))}
                   </span>
@@ -747,14 +747,14 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
               <button
                 type="button"
                 onClick={() => sendMessage(confirmPhrase)}
-                className="flex-1 rounded-xl bg-[#E11D2E] px-3 py-2 text-xs font-semibold text-white hover:bg-[#FF4D58]"
+                className="flex-1 rounded-xl bg-[#50E8F4] px-3 py-2 text-xs font-semibold text-[#001619] hover:bg-[#50E8F4]"
               >
                 Confirm
               </button>
               <button
                 type="button"
                 onClick={() => lastModelMsg && setDismissedConfirmId(lastModelMsg.id)}
-                className="flex-1 rounded-xl border border-white/15 bg-[#14161D] px-3 py-2 text-xs font-semibold text-[#E5E7EB] hover:border-white/30"
+                className="flex-1 rounded-xl border border-white/15 bg-[#00202A] px-3 py-2 text-xs font-semibold text-[#C7F8FE] hover:border-white/30"
               >
                 Cancel
               </button>
@@ -763,13 +763,13 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
 
           {/* Delete-conversation confirmation, inside the chatbox */}
           {confirmClearOpen && (
-            <div className="mx-3 mb-2 rounded-xl border border-[#E11D2E]/35 bg-[#E11D2E]/10 px-3 py-2.5">
-              <p className="text-xs text-[#E5E7EB]">Delete this conversation? This cannot be undone.</p>
+            <div className="mx-3 mb-2 rounded-xl border border-[#50E8F4]/35 bg-[#50E8F4]/10 px-3 py-2.5">
+              <p className="text-xs text-[#C7F8FE]">Delete this conversation? This cannot be undone.</p>
               <div className="mt-2 flex items-center gap-2">
                 <button
                   type="button"
                   onClick={confirmClearChat}
-                  className="flex-1 rounded-lg bg-[#E11D2E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#FF4D58]"
+                  className="flex-1 rounded-lg bg-[#50E8F4] px-3 py-1.5 text-xs font-semibold text-[#001619] hover:bg-[#50E8F4]"
                 >
                   Delete
                 </button>
@@ -777,7 +777,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
                   type="button"
                   autoFocus
                   onClick={() => setConfirmClearOpen(false)}
-                  className="flex-1 rounded-lg border border-white/15 bg-[#14161D] px-3 py-1.5 text-xs font-semibold text-[#E5E7EB] hover:border-white/30"
+                  className="flex-1 rounded-lg border border-white/15 bg-[#00202A] px-3 py-1.5 text-xs font-semibold text-[#C7F8FE] hover:border-white/30"
                 >
                   Cancel
                 </button>
@@ -787,7 +787,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
 
           {/* Voice notice */}
           {voiceNotice && (
-            <div className="mx-3 mb-2 rounded-lg border border-[#E11D2E]/30 bg-[#E11D2E]/10 px-3 py-1.5 text-[11px] text-[#FF8A93]">
+            <div className="mx-3 mb-2 rounded-lg border border-[#50E8F4]/30 bg-[#50E8F4]/10 px-3 py-1.5 text-[11px] text-[#C7F8FE]">
               {voiceNotice}
             </div>
           )}
@@ -807,7 +807,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
                 style={{
                   fontFamily: "'Manrope', 'Noto Naskh Arabic', sans-serif",
                 }}
-                className="max-h-28 min-h-[38px] flex-1 resize-none rounded-xl border border-white/12 bg-[#050507] px-3 py-2 text-[13px] text-white placeholder-[#5C616B] transition-shadow duration-200 focus:border-[#E11D2E]/60 focus:shadow-[0_0_0_3px_rgba(225,29,46,0.18)] focus:outline-none"
+                className="max-h-28 min-h-[38px] flex-1 resize-none rounded-xl border border-white/12 bg-[#001619] px-3 py-2 text-[13px] text-white placeholder-[#4E7684] transition-shadow duration-200 focus:border-[#50E8F4]/60 focus:shadow-[0_0_0_3px_rgba(80,232,244,0.18)] focus:outline-none"
               />
 
               {speechSupported ? (
@@ -818,7 +818,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
                       setVoiceLang((l) => (l === 'en-US' ? 'ur-PK' : 'en-US'))
                     }
                     aria-label="Toggle voice language"
-                    className="rounded-lg border border-white/12 bg-[#14161D] px-2 py-2 font-mono-tech text-[10px] text-[#E5E7EB] hover:border-[#E11D2E]/50"
+                    className="rounded-lg border border-white/12 bg-[#00202A] px-2 py-2 font-mono-tech text-[10px] text-[#C7F8FE] hover:border-[#50E8F4]/50"
                   >
                     {voiceLang === 'en-US' ? 'EN' : 'اردو'}
                   </button>
@@ -829,8 +829,8 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
                     title={listening ? 'Listening...' : 'Voice input'}
                     className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-colors ${
                       listening
-                        ? 'animate-pulse border-[#E11D2E] bg-[#E11D2E]/20 text-[#FF4D58]'
-                        : 'border-white/12 bg-[#14161D] text-[#9CA3B0] hover:text-white'
+                        ? 'animate-pulse border-[#50E8F4] bg-[#50E8F4]/20 text-[#50E8F4]'
+                        : 'border-white/12 bg-[#00202A] text-[#8FB8C4] hover:text-white'
                     }`}
                   >
                     {listening ? (
@@ -843,7 +843,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
               ) : (
                 <span
                   title="Voice input isn't supported in this browser. Try Chrome or Edge."
-                  className="rounded-lg border border-white/10 px-2 py-2 text-[10px] text-[#5C616B]"
+                  className="rounded-lg border border-white/10 px-2 py-2 text-[10px] text-[#4E7684]"
                 >
                   No Mic
                 </span>
@@ -857,7 +857,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
                 whileHover={prefersReduced ? undefined : { scale: 1.08, rotate: -4 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.9, rotate: 3 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 20 }}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E11D2E] text-white shadow-[0_0_16px_rgba(225,29,46,0.35)] transition-colors hover:bg-[#FF4D58] disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#50E8F4] text-[#001619] shadow-[0_0_16px_rgba(80,232,244,0.35)] transition-colors hover:bg-[#50E8F4] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Send className="h-4 w-4" />
               </motion.button>
@@ -872,24 +872,24 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
                 whileHover={prefersReduced ? undefined : { scale: 1.06 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.94 }}
                 transition={{ duration: 0.16, ease: 'easeOut' }}
-                className="relative h-9 w-9 shrink-0 rounded-xl border border-[#E11D2E]/50 bg-[#0D0E12] shadow-[0_0_14px_rgba(225,29,46,0.3)] focus:outline-none focus:ring-2 focus:ring-[#E11D2E]"
+                className="relative h-9 w-9 shrink-0 rounded-xl border border-[#50E8F4]/50 bg-[#001619] shadow-[0_0_14px_rgba(80,232,244,0.3)] focus:outline-none focus:ring-2 focus:ring-[#50E8F4]"
               >
                 <span className="block h-full w-full overflow-hidden rounded-xl">
-                  <ScoutLogo className="h-full w-full text-[#FF4D58]" />
+                  <ScoutLogo className="h-full w-full text-[#50E8F4]" />
                 </span>
-                <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full border border-[#0D0E12] bg-[#E11D2E] text-white">
+                <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full border border-[#001619] bg-[#50E8F4] text-[#001619]">
                   <ChevronDown className="h-3 w-3" aria-hidden="true" />
                 </span>
               </motion.button>
             </div>
 
             {listening && (
-              <p className="mt-1.5 font-mono-tech text-[10px] text-[#FF4D58]">
+              <p className="mt-1.5 font-mono-tech text-[10px] text-[#50E8F4]">
                 Listening...
               </p>
             )}
 
-            <p className="mt-2 text-center text-[10px] text-[#6B7280]">
+            <p className="mt-2 text-center text-[10px] text-[#5E8896]">
               Scout uses Google Gemini. Don&apos;t share passwords or private information.
             </p>
           </div>

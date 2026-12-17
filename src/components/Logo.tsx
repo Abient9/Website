@@ -82,11 +82,11 @@ export function Logo({
 }) {
   return (
     <span className={cn('inline-flex items-center gap-3', className)}>
-      <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E11D2E]/50 bg-[#0D0E12]">
-        <LogoMark animated={animated} className={cn('h-4 w-4 text-[#FF4D58]', markClassName)} />
+      <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#50E8F4]/50 bg-[#001619]">
+        <LogoMark animated={animated} className={cn('h-4 w-4 text-[#50E8F4]', markClassName)} />
       </span>
-      <span className="font-display text-[17px] font-medium tracking-[-0.02em] text-[#F3F4F6]">
-        Cyber <span className="text-[#9CA3B0]">Vault</span>
+      <span className="font-display text-[17px] font-medium tracking-[-0.02em] text-[#C7F8FE]">
+        Cyber <span className="text-[#8FB8C4]">Vault</span>
       </span>
     </span>
   );

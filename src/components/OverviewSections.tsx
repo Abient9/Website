@@ -202,6 +202,9 @@ interface TreeNode {
   detail?: string;
   children?: TreeNode[];
   onClick?: () => void;
+  /** When set on a root child, that branch gets its own side-by-side
+   *  column instead of stacking in the single vertical column. */
+  column?: number;
 }
 
 interface PlacedNode {
@@ -218,10 +221,48 @@ const TREE_ROW = 48;
 const NODE_WIDTHS = [460, 560, 560, 520];
 const DEPTH_X = [150, 230, 310, 390];
 
-/** Vertical golden tree roots: root on top, trunk running down,
- *  organic root branches stepping sideways into each node. */
+/** Tree roots: root on top, trunk running down, organic root branches
+ *  stepping sideways into each node. When root children carry a
+ *  `column`, each such branch is laid out in its own side-by-side
+ *  column (used by Books, one column per research section) so books
+ *  from different sections never share a column. */
 function layoutTree(root: TreeNode): { placed: PlacedNode[]; width: number; height: number } {
   const placed: PlacedNode[] = [];
+  let index = 0;
+  const columns = (root.children ?? []).filter((c) => c.column !== undefined);
+  if (columns.length > 0) {
+    const COLUMN_WIDTH = 780;
+    const rootPlaced: PlacedNode = {
+      node: root, depth: 0, x: DEPTH_X[0], y: 40, index: index++, parent: undefined,
+    };
+    placed.push(rootPlaced);
+    let maxRows = 0;
+    for (const section of columns) {
+      const baseX = 150 + (section.column as number) * COLUMN_WIDTH;
+      let row = 2; // first column row sits below the root
+      const placeInColumn = (node: TreeNode, depth: number, parent: PlacedNode) => {
+        const me: PlacedNode = {
+          node,
+          depth,
+          x: baseX + (depth - 1) * 70,
+          y: 40 + row * TREE_ROW,
+          index: index++,
+          parent,
+        };
+        row += 1;
+        placed.push(me);
+        (node.children ?? []).forEach((kid) => placeInColumn(kid, depth + 1, me));
+      };
+      placeInColumn(section, 1, rootPlaced);
+      maxRows = Math.max(maxRows, row);
+    }
+    const columnCount = Math.max(...columns.map((c) => c.column as number)) + 1;
+    return {
+      placed,
+      width: 110 + columnCount * COLUMN_WIDTH,
+      height: 64 + maxRows * TREE_ROW,
+    };
+  }
   let row = 0;
   const place = (node: TreeNode, depth: number, parent?: PlacedNode) => {
     const me: PlacedNode = {
@@ -335,7 +376,7 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
   };
 
   const zoomButton =
-    'btn-tactile flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#0D0E12]/90 text-[#F3F4F6] backdrop-blur transition-colors hover:border-[#D9A45F]/70 hover:text-[#E8C07A]';
+    'btn-tactile flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#001619]/90 text-[#C7F8FE] backdrop-blur transition-colors hover:border-[#50E8F4]/70 hover:text-[#C7F8FE]';
 
   return (
     <div
@@ -349,7 +390,7 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
         userSelect: 'none',
         WebkitUserSelect: 'none',
         backgroundImage:
-          'radial-gradient(rgba(214,164,106,0.13) 1px, transparent 1.4px), radial-gradient(ellipse 55% 40% at 32% 0%, rgba(180,110,52,0.16), transparent 70%), radial-gradient(ellipse 45% 55% at 78% 100%, rgba(74,124,62,0.10), transparent 70%)',
+          'radial-gradient(rgba(80,232,244,0.13) 1px, transparent 1.4px), radial-gradient(ellipse 55% 40% at 32% 0%, rgba(47,168,188,0.16), transparent 70%), radial-gradient(ellipse 45% 55% at 78% 100%, rgba(20,107,122,0.10), transparent 70%)',
         backgroundSize: '26px 26px, 100% 100%, 100% 100%',
       }}
       onPointerDown={onPointerDown}
@@ -407,9 +448,9 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
         >
           <defs>
             <linearGradient id="tree-branch-gradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#A9743F" />
-              <stop offset="55%" stopColor="#7C4A26" />
-              <stop offset="100%" stopColor="#C98D4E" />
+              <stop offset="0%" stopColor="#2FA8BC" />
+              <stop offset="55%" stopColor="#146B7A" />
+              <stop offset="100%" stopColor="#50E8F4" />
             </linearGradient>
           </defs>
           {placed
@@ -422,7 +463,7 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                   <motion.path
                     d={d}
                     fill="none"
-                    stroke="rgba(201,141,78,0.20)"
+                    stroke="rgba(80,232,244,0.20)"
                     strokeWidth={p.depth <= 1 ? 11 : 8}
                     strokeLinecap="round"
                     style={{ filter: 'blur(4px)' }}
@@ -436,7 +477,7 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                     stroke="url(#tree-branch-gradient)"
                     strokeWidth={p.depth <= 1 ? 5.5 : p.depth === 2 ? 3.6 : 2.6}
                     strokeLinecap="round"
-                    style={{ filter: 'drop-shadow(0 0 6px rgba(201,141,78,0.55))' }}
+                    style={{ filter: 'drop-shadow(0 0 6px rgba(80,232,244,0.55))' }}
                     initial={prefersReduced ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
                     animate={{ pathLength: 1, opacity: 1 }}
                     transition={{ duration: prefersReduced ? 0.15 : 0.6, delay, ease: 'easeInOut' }}
@@ -444,9 +485,9 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                   {!prefersReduced && (
                     <circle
                       r="3.2"
-                      fill="#F2C894"
+                      fill="#C7F8FE"
                       opacity="0"
-                      style={{ filter: 'drop-shadow(0 0 8px rgba(242,200,148,0.95))' }}
+                      style={{ filter: 'drop-shadow(0 0 8px rgba(199,248,254,0.95))' }}
                     >
                       <animateMotion dur="0.6s" begin={`${delay}s`} fill="freeze" path={d} />
                       <animate
@@ -463,8 +504,8 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                     cx={p.x - 8}
                     cy={p.y}
                     r="3.2"
-                    fill="#D9A45F"
-                    style={{ filter: 'drop-shadow(0 0 6px rgba(217,164,95,0.9))' }}
+                    fill="#50E8F4"
+                    style={{ filter: 'drop-shadow(0 0 6px rgba(80,232,244,0.9))' }}
                     initial={{ opacity: 0, scale: 0 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: delay + (prefersReduced ? 0 : 0.45), duration: 0.22 }}
@@ -490,8 +531,8 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
               className={cn(
                 'absolute flex items-center gap-2 border px-4 py-2.5 text-left transition-colors',
                 p.depth === 0
-                  ? 'border-[#C98D4E]/70 bg-gradient-to-r from-[#3A2415] to-[#241610] shadow-[0_0_28px_rgba(180,110,52,0.30)] hover:from-[#472C19] hover:to-[#2C1B11]'
-                  : 'border-[#8A5A33]/35 bg-[#171310]/94 shadow-[0_6px_20px_rgba(0,0,0,0.45)] hover:border-[#C98D4E]/65 hover:bg-[#1E1812] hover:shadow-[0_0_18px_rgba(180,110,52,0.25)]'
+                  ? 'border-[#50E8F4]/70 bg-gradient-to-r from-[#00303C] to-[#001E26] shadow-[0_0_28px_rgba(47,168,188,0.30)] hover:from-[#003A48] hover:to-[#002630]'
+                  : 'border-[#1B7E8F]/35 bg-[#001C24]/94 shadow-[0_6px_20px_rgba(0,0,0,0.45)] hover:border-[#50E8F4]/65 hover:bg-[#00242E] hover:shadow-[0_0_18px_rgba(47,168,188,0.25)]'
               )}
               style={{
                 left: p.x,
@@ -506,22 +547,22 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                 className={cn(
                   'h-1.5 w-1.5 shrink-0 rotate-45',
                   p.depth === 0
-                    ? 'bg-[#D9A45F] shadow-[0_0_9px_rgba(217,164,95,0.95)]'
-                    : 'bg-[#7FA95C] shadow-[0_0_7px_rgba(127,169,92,0.8)]'
+                    ? 'bg-[#50E8F4] shadow-[0_0_9px_rgba(80,232,244,0.95)]'
+                    : 'bg-[#50E8F4] shadow-[0_0_7px_rgba(80,232,244,0.8)]'
                 )}
               />
               <span
                 className={cn(
                   'min-w-0 flex-1 truncate',
                   p.depth === 0
-                    ? 'font-display text-[15px] font-semibold text-[#F3F4F6]'
-                    : 'text-[13px] font-medium text-[#EDE6DA]'
+                    ? 'font-display text-[15px] font-semibold text-[#C7F8FE]'
+                    : 'text-[13px] font-medium text-[#C7F8FE]'
                 )}
               >
                 {p.node.label}
               </span>
               {p.node.detail && (
-                <span className="shrink-0 font-mono-tech text-[10px] tracking-[0.06em] text-[#E8C07A]">
+                <span className="shrink-0 font-mono-tech text-[10px] tracking-[0.06em] text-[#C7F8FE]">
                   {p.node.detail}
                 </span>
               )}
@@ -698,8 +739,47 @@ export function OverviewSections({
 
   const booksWithNotes = books.filter((b) => b.notes.length > 0);
 
+  // Books tree: one side-by-side column per research section, so a
+  // Cyber Sec Research book never shares a column with a Courses book.
+  const bookSections: { section: BookEntry['section']; label: string }[] = [
+    { section: 'cybersec', label: 'Cyber Sec Research' },
+    { section: 'ethical-hacking', label: 'Ethical Hacking' },
+    { section: 'courses', label: 'Courses' },
+  ];
+  const booksTree: TreeNode = {
+    id: 'root-Books',
+    label: 'Books',
+    detail: String(books.length),
+    onClick: () => onOpenTab('my-research'),
+    children: books.length
+      ? bookSections
+          .map(({ section, label }) => ({
+            section,
+            label,
+            items: books.filter((b) => b.section === section),
+          }))
+          .filter(({ items }) => items.length > 0)
+          .map(({ section, label, items }, column) => ({
+            id: `section-${section}`,
+            label,
+            detail: String(items.length),
+            column,
+            onClick: () => onOpenTab('my-research'),
+            children: capChildren(items.map(bookNode), 8, 'more', () =>
+              onOpenTab('my-research')
+            ),
+          }))
+      : [
+          {
+            id: 'empty-Books',
+            label: 'No books yet',
+            onClick: () => onOpenTab('my-research'),
+          },
+        ],
+  };
+
   const trees: Record<string, TreeNode> = {
-    Books: collectionTree('Books', books, 'No books yet'),
+    Books: booksTree,
     Commands: commandsTree,
     Users: {
       id: 'root-Users',
@@ -761,16 +841,16 @@ export function OverviewSections({
   ];
 
   return (
-    <div id="vault-overview-content" className="bg-[#050507] pb-16 pt-16 sm:pt-20">
+    <div id="vault-overview-content" className="bg-[#001619] pb-16 pt-16 sm:pt-20">
       <div className="mx-auto max-w-6xl space-y-16 px-6 sm:px-10">
         {/* 1. Your Vault at a glance */}
         <motion.section {...sectionAnim} aria-labelledby="glance-heading">
-          <span className="font-mono-tech text-[11px] tracking-[0.12em] text-[#FF4D58]">
+          <span className="font-mono-tech text-[11px] tracking-[0.12em] text-[#50E8F4]">
             OVERVIEW
           </span>
           <h2
             id="glance-heading"
-            className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-[#F3F4F6] sm:text-3xl"
+            className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-[#C7F8FE] sm:text-3xl"
           >
             Your Vault at a glance
           </h2>
@@ -801,19 +881,19 @@ export function OverviewSections({
                       }
                     }}
                     className={cn(
-                      'cursor-pointer rounded-2xl border bg-[#0D0E12] p-5 transition-colors duration-200 sm:p-6',
+                      'cursor-pointer rounded-2xl border bg-[#001619] p-5 transition-colors duration-200 sm:p-6',
                       isActive
-                        ? 'border-[#D9A45F]/50 shadow-[0_0_24px_rgba(217,164,95,0.16)]'
+                        ? 'border-[#50E8F4]/50 shadow-[0_0_24px_rgba(80,232,244,0.16)]'
                         : 'border-white/10 hover:border-white/20'
                     )}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono-tech text-[11px] tracking-[0.06em] text-[#9CA3B0]">
+                      <span className="font-mono-tech text-[11px] tracking-[0.06em] text-[#8FB8C4]">
                         {stat.label.toUpperCase()}
                       </span>
-                      <Icon className="h-4 w-4 text-[#D9A45F]" />
+                      <Icon className="h-4 w-4 text-[#50E8F4]" />
                     </div>
-                    <div className="mt-3 font-display text-3xl font-semibold tabular-nums text-[#F3F4F6] sm:text-4xl">
+                    <div className="mt-3 font-display text-3xl font-semibold tabular-nums text-[#C7F8FE] sm:text-4xl">
                       <CountUpNumber target={stat.value} />
                     </div>
                   </motion.div>
@@ -831,7 +911,7 @@ export function OverviewSections({
                   transition={{ duration: prefersReduced ? 0.15 : 0.35, ease: [0.23, 1, 0.32, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="mt-4 rounded-2xl border border-[#8A5A33]/35 bg-[#0D0B09]/85 px-2 py-3">
+                  <div className="mt-4 rounded-2xl border border-[#1B7E8F]/35 bg-[#0D0B09]/85 px-2 py-3">
                     <StatTree root={trees[activeTree]} prefersReduced={Boolean(prefersReduced)} />
                   </div>
                 </motion.div>
@@ -842,25 +922,25 @@ export function OverviewSections({
 
         {/* 2. Jump back in */}
         <motion.section {...sectionAnim} aria-labelledby="jump-back-heading">
-          <span className="font-mono-tech text-[11px] tracking-[0.12em] text-[#FF4D58]">
+          <span className="font-mono-tech text-[11px] tracking-[0.12em] text-[#50E8F4]">
             RECENT ACTIVITY
           </span>
           <h2
             id="jump-back-heading"
-            className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-[#F3F4F6] sm:text-3xl"
+            className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-[#C7F8FE] sm:text-3xl"
           >
             Jump back in
           </h2>
 
           {recentItems.length === 0 ? (
-            <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-white/12 bg-[#0D0E12]/70 p-6 sm:flex-row sm:items-center">
-              <p className="text-sm text-[#9CA3B0]">
+            <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-white/12 bg-[#001619]/70 p-6 sm:flex-row sm:items-center">
+              <p className="text-sm text-[#8FB8C4]">
                 Your vault is empty. Start by adding a book to My Research.
               </p>
               <button
                 type="button"
                 onClick={() => onOpenTab('my-research')}
-                className="btn-tactile inline-flex items-center gap-2 rounded-full bg-[#F3F4F6] px-5 py-2.5 font-mono-tech text-xs font-semibold text-[#050507] hover:bg-white"
+                className="btn-tactile inline-flex items-center gap-2 rounded-full bg-[#C7F8FE] px-5 py-2.5 font-mono-tech text-xs font-semibold text-[#001619] hover:bg-white"
               >
                 Add your first book
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -887,26 +967,26 @@ export function OverviewSections({
                       onOpenTab('commands');
                     }
                   }}
-                  className="card-lift group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0D0E12] p-5 text-left"
+                  className="card-lift group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#001619] p-5 text-left"
                 >
                   <div>
                     <span
                       className={cn(
                         'inline-block rounded-full border px-2.5 py-0.5 font-mono-tech text-[10px] tracking-[0.08em]',
                         item.badge === 'BOOK' || item.badge === 'NOTE'
-                          ? 'border-[#D9A45F]/40 bg-[#D9A45F]/12 text-[#E8C07A]'
-                          : 'border-white/15 bg-white/[0.05] text-[#9CA3B0]'
+                          ? 'border-[#50E8F4]/40 bg-[#50E8F4]/12 text-[#C7F8FE]'
+                          : 'border-white/15 bg-white/[0.05] text-[#8FB8C4]'
                       )}
                     >
                       {item.badge}
                     </span>
-                    <h3 className="mt-3 line-clamp-2 font-display text-base font-semibold text-[#F3F4F6] group-hover:text-white">
+                    <h3 className="mt-3 line-clamp-2 font-display text-base font-semibold text-[#C7F8FE] group-hover:text-white">
                       {item.title}
                     </h3>
                   </div>
-                  <div className="mt-4 flex items-center justify-between font-mono-tech text-[11px] text-[#9CA3B0]">
+                  <div className="mt-4 flex items-center justify-between font-mono-tech text-[11px] text-[#8FB8C4]">
                     <span>updated {item.updatedAt}</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#FF4D58]" />
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#50E8F4]" />
                   </div>
                 </motion.button>
               ))}
@@ -916,12 +996,12 @@ export function OverviewSections({
 
         {/* 3. What's inside */}
         <motion.section {...sectionAnim} aria-labelledby="inside-heading">
-          <span className="font-mono-tech text-[11px] tracking-[0.12em] text-[#FF4D58]">
+          <span className="font-mono-tech text-[11px] tracking-[0.12em] text-[#50E8F4]">
             SECTIONS
           </span>
           <h2
             id="inside-heading"
-            className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-[#F3F4F6] sm:text-3xl"
+            className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-[#C7F8FE] sm:text-3xl"
           >
             What&apos;s inside
           </h2>
@@ -938,20 +1018,20 @@ export function OverviewSections({
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.04, ease: [0.16, 1, 0.3, 1] }}
                   onClick={() => onOpenTab(card.id)}
-                  className="card-lift group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0D0E12] p-6 text-left"
+                  className="card-lift group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#001619] p-6 text-left"
                 >
                   <div>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D9A45F]/35 bg-[#D9A45F]/10 text-[#D9A45F]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#50E8F4]/35 bg-[#50E8F4]/10 text-[#50E8F4]">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <h3 className="mt-4 font-display text-lg font-semibold text-[#F3F4F6]">
+                    <h3 className="mt-4 font-display text-lg font-semibold text-[#C7F8FE]">
                       {card.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#9CA3B0]">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#8FB8C4]">
                       {card.description}
                     </p>
                   </div>
-                  <div className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#D9A45F]">
+                  <div className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#50E8F4]">
                     <span>OPEN {card.title.toUpperCase()}</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-1" />
                   </div>
@@ -963,17 +1043,17 @@ export function OverviewSections({
 
         {/* 4. Research recommendations (rotate daily) */}
         <motion.section {...sectionAnim} aria-labelledby="recommendations-heading">
-          <span className="flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.12em] text-[#FF4D58]">
+          <span className="flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.12em] text-[#50E8F4]">
             <Compass className="h-3.5 w-3.5" aria-hidden="true" />
             RECOMMENDED FOR RESEARCH
           </span>
           <h2
             id="recommendations-heading"
-            className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-[#F3F4F6] sm:text-3xl"
+            className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-[#C7F8FE] sm:text-3xl"
           >
             Where to research next
           </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#9CA3B0]">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#8FB8C4]">
             Trusted places to practise cyber security and ethical hacking on legal
             targets. Three picks rotate in every day.
           </p>
@@ -989,25 +1069,25 @@ export function OverviewSections({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.04, ease: [0.16, 1, 0.3, 1] }}
-                className="card-lift group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0D0E12] p-6"
+                className="card-lift group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#001619] p-6"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-block rounded-full border border-[#E11D2E]/40 bg-[#E11D2E]/15 px-2.5 py-0.5 font-mono-tech text-[10px] tracking-[0.08em] text-[#FF4D58]">
+                    <span className="inline-block rounded-full border border-[#50E8F4]/40 bg-[#50E8F4]/15 px-2.5 py-0.5 font-mono-tech text-[10px] tracking-[0.08em] text-[#50E8F4]">
                       {rec.category}
                     </span>
-                    <span className="font-mono-tech text-[10px] text-[#9CA3B0]">
+                    <span className="font-mono-tech text-[10px] text-[#8FB8C4]">
                       {rec.level}
                     </span>
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-semibold text-[#F3F4F6] group-hover:text-white">
+                  <h3 className="mt-4 font-display text-lg font-semibold text-[#C7F8FE] group-hover:text-white">
                     {rec.name}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#9CA3B0]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#8FB8C4]">
                     {rec.description}
                   </p>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#D9A45F]">
+                <span className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#50E8F4]">
                   VISIT SITE
                   <ExternalLink className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
@@ -1018,12 +1098,12 @@ export function OverviewSections({
 
         {/* 5. Security tip of the day */}
         <motion.section {...sectionAnim} aria-labelledby="tip-heading">
-          <div className="rounded-2xl border border-[#E11D2E]/30 bg-[#0D0E12] p-6 sm:p-8">
-            <div className="flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.12em] text-[#FF4D58]">
+          <div className="rounded-2xl border border-[#50E8F4]/30 bg-[#001619] p-6 sm:p-8">
+            <div className="flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.12em] text-[#50E8F4]">
               <ShieldCheck className="h-4 w-4" />
               <h2 id="tip-heading">SECURITY TIP OF THE DAY</h2>
             </div>
-            <p className="mt-3 font-display text-lg font-medium leading-relaxed text-[#F3F4F6] sm:text-xl">
+            <p className="mt-3 font-display text-lg font-medium leading-relaxed text-[#C7F8FE] sm:text-xl">
               {tipOfDay}
             </p>
           </div>
@@ -1031,7 +1111,7 @@ export function OverviewSections({
 
         {/* 6. Footer */}
         <footer className="border-t border-white/[0.08] pt-8">
-          <p className="font-mono-tech text-xs tracking-[0.08em] text-[#9CA3B0]">
+          <p className="font-mono-tech text-xs tracking-[0.08em] text-[#8FB8C4]">
             Cyber Vault // Personal Security Research &amp; Notes
           </p>
         </footer>

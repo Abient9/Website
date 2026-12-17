@@ -86,11 +86,11 @@ export function ConfirmDeleteModal({
                 : { opacity: 0, scale: 0.96, y: 10 }
             }
             transition={{ duration: prefersReduced ? 0.1 : 0.22, ease: 'easeOut' }}
-            className="w-full max-w-sm rounded-2xl border border-white/12 bg-[#0D0E12] p-5 shadow-2xl"
+            className="w-full max-w-sm rounded-2xl border border-white/12 bg-[#001619] p-5 shadow-2xl"
           >
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E11D2E]/35 bg-[#E11D2E]/12">
-                <Trash2 className="h-5 w-5 text-[#FF4D58]" aria-hidden="true" />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#50E8F4]/35 bg-[#50E8F4]/12">
+                <Trash2 className="h-5 w-5 text-[#50E8F4]" aria-hidden="true" />
               </div>
               <div className="min-w-0">
                 <h2
@@ -101,7 +101,7 @@ export function ConfirmDeleteModal({
                 </h2>
                 <p
                   id="confirm-delete-message"
-                  className="mt-1 text-sm leading-relaxed text-[#9CA3B0]"
+                  className="mt-1 text-sm leading-relaxed text-[#8FB8C4]"
                 >
                   {message}
                 </p>
@@ -109,7 +109,7 @@ export function ConfirmDeleteModal({
             </div>
 
             {error && (
-              <p role="alert" className="mt-3 rounded-lg border border-[#E11D2E]/30 bg-[#E11D2E]/10 px-3 py-2 text-xs text-[#FF8A93]">
+              <p role="alert" className="mt-3 rounded-lg border border-[#50E8F4]/30 bg-[#50E8F4]/10 px-3 py-2 text-xs text-[#C7F8FE]">
                 {error}
               </p>
             )}
@@ -120,7 +120,7 @@ export function ConfirmDeleteModal({
                 type="button"
                 onClick={onCancel}
                 disabled={busy}
-                className="rounded-full border border-white/15 bg-[#14161D] px-4 py-2 text-sm font-medium text-[#F3F4F6] transition-colors hover:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/40 disabled:opacity-50"
+                className="rounded-full border border-white/15 bg-[#00202A] px-4 py-2 text-sm font-medium text-[#C7F8FE] transition-colors hover:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/40 disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -128,7 +128,7 @@ export function ConfirmDeleteModal({
                 type="button"
                 onClick={onConfirm}
                 disabled={busy}
-                className="rounded-full bg-[#E11D2E] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#FF4D58] focus:outline-none focus:ring-2 focus:ring-[#E11D2E]/60 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-full bg-[#50E8F4] px-4 py-2 text-sm font-semibold text-[#001619] transition-colors hover:bg-[#50E8F4] focus:outline-none focus:ring-2 focus:ring-[#50E8F4]/60 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {busy ? 'Deleting…' : confirmLabel}
               </button>

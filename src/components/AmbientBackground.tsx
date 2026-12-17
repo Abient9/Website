@@ -39,11 +39,11 @@ export function AmbientBackground() {
           gradient gives the same soft glow with zero blur cost. */}
       <div
         className="absolute -top-40 left-1/4 h-[520px] w-[520px] rounded-full"
-        style={{ background: 'radial-gradient(circle, rgba(225,29,46,0.10) 0%, transparent 65%)' }}
+        style={{ background: 'radial-gradient(circle, rgba(80,232,244,0.10) 0%, transparent 65%)' }}
       />
       <div
         className="absolute bottom-0 right-1/5 h-[460px] w-[460px] rounded-full"
-        style={{ background: 'radial-gradient(circle, rgba(225,29,46,0.08) 0%, transparent 65%)' }}
+        style={{ background: 'radial-gradient(circle, rgba(80,232,244,0.08) 0%, transparent 65%)' }}
       />
     </div>
   );

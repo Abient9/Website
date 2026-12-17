@@ -144,23 +144,23 @@ export function EntryDrawer({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.98 }}
             transition={prefersReduced ? { duration: 0.12 } : { type: 'spring', stiffness: 300, damping: 30 }}
-            className="relative z-10 flex max-h-[94dvh] w-full max-w-4xl flex-col overflow-y-auto rounded-3xl border border-white/12 bg-[#0D0E12] p-6 shadow-2xl sm:p-8"
+            className="relative z-10 flex max-h-[94dvh] w-full max-w-4xl flex-col overflow-y-auto rounded-3xl border border-white/12 bg-[#001619] p-6 shadow-2xl sm:p-8"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#D9A45F]/40 bg-[#D9A45F]/12 text-[#D9A45F]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#50E8F4]/40 bg-[#50E8F4]/12 text-[#50E8F4]">
                   <BookOpen className="h-4 w-4" />
                 </span>
                 <div>
-                  <span className="block font-mono-tech text-[11px] tracking-[0.1em] text-[#E8C07A]">
+                  <span className="block font-mono-tech text-[11px] tracking-[0.1em] text-[#C7F8FE]">
                     {book.section === 'courses'
                       ? 'COURSES // BOOK'
                       : book.section === 'cybersec'
                         ? 'CYBER SEC RESEARCH // BOOK'
                         : 'ETHICAL HACKING // BOOK'}
                   </span>
-                  <span className="font-mono-tech text-[11px] text-[#9CA3B0]">
+                  <span className="font-mono-tech text-[11px] text-[#8FB8C4]">
                     UPDATED {book.updatedAt}
                   </span>
                 </div>
@@ -170,7 +170,7 @@ export function EntryDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label={`Close ${kindLabel}`}
-                className="btn-tactile flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-[#14161D] text-[#F3F4F6]"
+                className="btn-tactile flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-[#00202A] text-[#C7F8FE]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -182,7 +182,7 @@ export function EntryDrawer({
                 <div>
                   <h3
                     id="drawer-book-title"
-                    className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#F3F4F6]"
+                    className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#C7F8FE]"
                   >
                     {book.title}
                   </h3>
@@ -192,7 +192,7 @@ export function EntryDrawer({
                 <div className="shrink-0">
                   <label
                     htmlFor="drawer-book-status"
-                    className="mb-1 block font-mono-tech text-[10px] text-[#9CA3B0]"
+                    className="mb-1 block font-mono-tech text-[10px] text-[#8FB8C4]"
                   >
                     STATUS
                   </label>
@@ -201,7 +201,7 @@ export function EntryDrawer({
                     value={book.status === 'In Progress' ? 'Reading' : book.status}
                     disabled={isReadOnly}
                     onChange={(e) => onStatusChange(book.id, e.target.value as BookStatus)}
-                    className="rounded-xl border border-white/15 bg-[#050507] px-3 py-2 font-mono-tech text-xs text-[#F3F4F6] focus:border-[#E11D2E]/60 focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="rounded-xl border border-white/15 bg-[#001619] px-3 py-2 font-mono-tech text-xs text-[#C7F8FE] focus:border-[#50E8F4]/60 focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     <option value="Reading">Reading</option>
                     <option value="Queued">Queued</option>
@@ -212,14 +212,14 @@ export function EntryDrawer({
 
               {/* Notes Header */}
               <div className="flex items-center justify-between border-t border-white/10 pt-5">
-                <h4 className="font-display text-lg font-semibold text-[#F3F4F6]">
+                <h4 className="font-display text-lg font-semibold text-[#C7F8FE]">
                   Notes ({book.notes.length})
                 </h4>
                 {!isReadOnly && !addingNote && (
                   <button
                     type="button"
                     onClick={() => setAddingNote(true)}
-                    className="btn-tactile flex items-center gap-1.5 rounded-full border border-[#E11D2E]/40 bg-[#E11D2E]/15 px-3.5 py-1.5 font-mono-tech text-[11px] text-[#FF4D58] hover:bg-[#E11D2E]/25"
+                    className="btn-tactile flex items-center gap-1.5 rounded-full border border-[#50E8F4]/40 bg-[#50E8F4]/15 px-3.5 py-1.5 font-mono-tech text-[11px] text-[#50E8F4] hover:bg-[#50E8F4]/25"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     ADD NOTE
@@ -236,12 +236,12 @@ export function EntryDrawer({
                     exit={prefersReduced ? { opacity: 0 } : { opacity: 0, height: 0, y: -8, scale: 0.99 }}
                     transition={{ duration: 0.32, ease: [0.32, 0.72, 0, 1] }}
                     onSubmit={handleSaveNewNote}
-                    className="space-y-3 overflow-hidden rounded-2xl border border-[#E11D2E]/35 bg-[#14161D] p-4"
+                    className="space-y-3 overflow-hidden rounded-2xl border border-[#50E8F4]/35 bg-[#00202A] p-4"
                   >
                     <div>
                       <label
                         htmlFor="inline-note-title"
-                        className="mb-1 block font-mono-tech text-[10px] text-[#F3F4F6]"
+                        className="mb-1 block font-mono-tech text-[10px] text-[#C7F8FE]"
                       >
                         TITLE *
                       </label>
@@ -253,12 +253,12 @@ export function EntryDrawer({
                         value={newTitle}
                         onChange={(e) => setNewTitle(e.target.value)}
                         placeholder="Note title..."
-                        className="w-full rounded-xl border border-white/15 bg-[#050507] px-3 py-2 text-sm text-[#F3F4F6] placeholder:text-[#9CA3B0]/60 focus:border-[#E11D2E]/60 focus:outline-none"
+                        className="w-full rounded-xl border border-white/15 bg-[#001619] px-3 py-2 text-sm text-[#C7F8FE] placeholder:text-[#8FB8C4]/60 focus:border-[#50E8F4]/60 focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <span className="mb-1 block font-mono-tech text-[10px] text-[#9CA3B0]">
+                      <span className="mb-1 block font-mono-tech text-[10px] text-[#8FB8C4]">
                         CONTENT
                       </span>
                       <RichTextEditor
@@ -274,13 +274,13 @@ export function EntryDrawer({
                       <button
                         type="button"
                         onClick={resetAddForm}
-                        className="btn-tactile rounded-full border border-white/15 px-4 py-1.5 font-mono-tech text-[11px] text-[#9CA3B0] hover:text-[#F3F4F6]"
+                        className="btn-tactile rounded-full border border-white/15 px-4 py-1.5 font-mono-tech text-[11px] text-[#8FB8C4] hover:text-[#C7F8FE]"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
-                        className="btn-tactile rounded-full bg-[#F3F4F6] px-4 py-1.5 font-mono-tech text-[11px] font-semibold text-[#050507] hover:bg-white"
+                        className="btn-tactile rounded-full bg-[#C7F8FE] px-4 py-1.5 font-mono-tech text-[11px] font-semibold text-[#001619] hover:bg-white"
                       >
                         Save note
                       </button>
@@ -291,17 +291,17 @@ export function EntryDrawer({
 
               {/* Notes List or Empty State */}
               {book.notes.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-white/12 bg-[#050507]/60 px-6 py-10 text-center">
-                  <p className="text-sm text-[#9CA3B0]">
+                <div className="rounded-2xl border border-dashed border-white/12 bg-[#001619]/60 px-6 py-10 text-center">
+                  <p className="text-sm text-[#8FB8C4]">
                     No notes in this {kindLabel} yet.
                   </p>
                   {!isReadOnly && !addingNote && (
                     <button
                       type="button"
                       onClick={() => setAddingNote(true)}
-                      className="btn-tactile mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#14161D] px-4 py-2 font-mono-tech text-[11px] text-[#F3F4F6] hover:border-[#E11D2E]/50"
+                      className="btn-tactile mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#00202A] px-4 py-2 font-mono-tech text-[11px] text-[#C7F8FE] hover:border-[#50E8F4]/50"
                     >
-                      <Plus className="h-3.5 w-3.5 text-[#FF4D58]" />
+                      <Plus className="h-3.5 w-3.5 text-[#50E8F4]" />
                       Add note
                     </button>
                   )}
@@ -319,7 +319,7 @@ export function EntryDrawer({
                         animate={{ opacity: 1, y: 0 }}
                         layout={!prefersReduced}
                         transition={{ duration: 0.3, delay: Math.min(i, 8) * 0.045, ease: [0.23, 1, 0.32, 1], layout: { duration: 0.32, ease: [0.32, 0.72, 0, 1] } }}
-                        className={`overflow-hidden rounded-2xl border bg-[#14161D]/90 transition-colors duration-300 ${isExpanded ? 'border-[#E11D2E]/40 shadow-[0_0_24px_rgba(225,29,46,0.12)]' : 'border-white/10 hover:border-white/20'}`}
+                        className={`overflow-hidden rounded-2xl border bg-[#00202A]/90 transition-colors duration-300 ${isExpanded ? 'border-[#50E8F4]/40 shadow-[0_0_24px_rgba(80,232,244,0.12)]' : 'border-white/10 hover:border-white/20'}`}
                       >
                         <button
                           type="button"
@@ -330,17 +330,17 @@ export function EntryDrawer({
                           className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left"
                         >
                           <div className="min-w-0">
-                            <div className="truncate font-display text-sm font-semibold text-[#F3F4F6]">
+                            <div className="truncate font-display text-sm font-semibold text-[#C7F8FE]">
                               {note.title}
                             </div>
-                            <div className="mt-0.5 font-mono-tech text-[10px] text-[#9CA3B0]">
+                            <div className="mt-0.5 font-mono-tech text-[10px] text-[#8FB8C4]">
                               updated {note.updatedAt}
                             </div>
                           </div>
                           <motion.span
                             animate={{ rotate: isExpanded ? 180 : 0 }}
                             transition={prefersReduced ? { duration: 0.12 } : { type: 'spring', stiffness: 380, damping: 24 }}
-                            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border ${isExpanded ? 'border-[#E11D2E]/50 bg-[#E11D2E]/15 text-[#FF4D58]' : 'border-white/12 text-[#9CA3B0]'}`}
+                            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border ${isExpanded ? 'border-[#50E8F4]/50 bg-[#50E8F4]/15 text-[#50E8F4]' : 'border-white/12 text-[#8FB8C4]'}`}
                           >
                             <ChevronDown className="h-4 w-4" />
                           </motion.span>
@@ -367,7 +367,7 @@ export function EntryDrawer({
                                   required
                                   value={editTitle}
                                   onChange={(e) => setEditTitle(e.target.value)}
-                                  className="w-full rounded-xl border border-white/15 bg-[#050507] px-3 py-2 text-sm text-[#F3F4F6] focus:border-[#E11D2E]/60 focus:outline-none"
+                                  className="w-full rounded-xl border border-white/15 bg-[#001619] px-3 py-2 text-sm text-[#C7F8FE] focus:border-[#50E8F4]/60 focus:outline-none"
                                 />
                                 <RichTextEditor
                                   value={editContent}
@@ -380,13 +380,13 @@ export function EntryDrawer({
                                   <button
                                     type="button"
                                     onClick={() => setEditingNoteId(null)}
-                                    className="btn-tactile rounded-full border border-white/15 px-3.5 py-1.5 font-mono-tech text-[10px] text-[#9CA3B0]"
+                                    className="btn-tactile rounded-full border border-white/15 px-3.5 py-1.5 font-mono-tech text-[10px] text-[#8FB8C4]"
                                   >
                                     Cancel
                                   </button>
                                   <button
                                     type="submit"
-                                    className="btn-tactile rounded-full bg-[#F3F4F6] px-3.5 py-1.5 font-mono-tech text-[10px] font-semibold text-[#050507]"
+                                    className="btn-tactile rounded-full bg-[#C7F8FE] px-3.5 py-1.5 font-mono-tech text-[10px] font-semibold text-[#001619]"
                                   >
                                     Save note
                                   </button>
@@ -401,7 +401,7 @@ export function EntryDrawer({
                                   <button
                                     type="button"
                                     onClick={() => startEditNote(note)}
-                                    className="btn-tactile flex items-center gap-1 rounded-full border border-white/12 bg-[#0D0E12] px-3 py-1 font-mono-tech text-[10px] text-[#9CA3B0] hover:text-[#F3F4F6]"
+                                    className="btn-tactile flex items-center gap-1 rounded-full border border-white/12 bg-[#001619] px-3 py-1 font-mono-tech text-[10px] text-[#8FB8C4] hover:text-[#C7F8FE]"
                                   >
                                     <Edit3 className="h-3 w-3" />
                                     Edit
@@ -410,7 +410,7 @@ export function EntryDrawer({
                                     type="button"
                                     onClick={() => onDeleteNote(book.id, note.id)}
                                     aria-label={`Delete note ${note.title}`}
-                                    className="btn-tactile flex items-center gap-1 rounded-full border border-white/12 bg-[#0D0E12] px-3 py-1 font-mono-tech text-[10px] text-[#9CA3B0] hover:border-[#E11D2E]/50 hover:text-[#FF4D58]"
+                                    className="btn-tactile flex items-center gap-1 rounded-full border border-white/12 bg-[#001619] px-3 py-1 font-mono-tech text-[10px] text-[#8FB8C4] hover:border-[#50E8F4]/50 hover:text-[#50E8F4]"
                                   >
                                     <Trash2 className="h-3 w-3" />
                                     Delete

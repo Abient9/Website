@@ -72,7 +72,7 @@ export function Spotlight({
       aria-hidden="true"
       className={cn(
         'pointer-events-none absolute rounded-full bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops),transparent_75%)] blur-xl transition-opacity duration-200',
-        'from-[#FF4D58]/35 via-[#E11D2E]/15 to-transparent',
+        'from-[#50E8F4]/35 via-[#50E8F4]/15 to-transparent',
         isHovered ? 'opacity-100' : 'opacity-0',
         className
       )}

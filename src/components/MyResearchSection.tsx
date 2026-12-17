@@ -21,10 +21,10 @@ interface MyResearchSectionProps {
 }
 
 const BOOK_STATUS_COLORS: Record<string, string> = {
-  Reading: 'border-[#E11D2E]/50 bg-[#E11D2E]/15 text-[#FF4D58]',
-  'In Progress': 'border-[#E11D2E]/50 bg-[#E11D2E]/15 text-[#FF4D58]',
+  Reading: 'border-[#50E8F4]/50 bg-[#50E8F4]/15 text-[#50E8F4]',
+  'In Progress': 'border-[#50E8F4]/50 bg-[#50E8F4]/15 text-[#50E8F4]',
   Completed: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300',
-  Queued: 'border-white/15 bg-white/[0.05] text-[#9CA3B0]',
+  Queued: 'border-white/15 bg-white/[0.05] text-[#8FB8C4]',
 };
 
 function BookCard({
@@ -59,10 +59,10 @@ function BookCard({
       tabIndex={0}
       role="button"
       ariaLabel={`Open book ${book.title}`}
-      className="card-lift group cursor-pointer rounded-2xl border border-white/10 bg-[#14161D]/90 p-5 text-left focus-visible:outline-none"
+      className="card-lift group cursor-pointer rounded-2xl border border-white/10 bg-[#00202A]/90 p-5 text-left focus-visible:outline-none"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D9A45F]/30 bg-[#0D0E12] px-2.5 py-0.5 font-mono-tech text-[10px] tracking-[0.08em] text-[#E8C07A]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#50E8F4]/30 bg-[#001619] px-2.5 py-0.5 font-mono-tech text-[10px] tracking-[0.08em] text-[#C7F8FE]">
           <BookOpen className="h-3 w-3" />
           BOOK
         </span>
@@ -84,7 +84,7 @@ function BookCard({
                 e.stopPropagation();
                 onDelete(book.id);
               }}
-              className="rounded-full border border-white/10 p-1 text-[#9CA3B0] transition-colors hover:border-[#E11D2E]/50 hover:text-[#FF4D58]"
+              className="rounded-full border border-white/10 p-1 text-[#8FB8C4] transition-colors hover:border-[#50E8F4]/50 hover:text-[#50E8F4]"
             >
               <Trash2 className="h-3.5 w-3.5" />
             </button>
@@ -92,14 +92,14 @@ function BookCard({
         </div>
       </div>
 
-      <h4 className="mt-3 font-display text-lg font-semibold leading-snug tracking-[-0.015em] text-[#F3F4F6] group-hover:text-white">
+      <h4 className="mt-3 font-display text-lg font-semibold leading-snug tracking-[-0.015em] text-[#C7F8FE] group-hover:text-white">
         {book.title}
       </h4>
 
 
-      <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3 font-mono-tech text-[11px] text-[#9CA3B0]">
+      <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3 font-mono-tech text-[11px] text-[#8FB8C4]">
         <span>{noteLabel}</span>
-        <span className="inline-flex items-center gap-1 transition-colors group-hover:text-[#F3F4F6]">
+        <span className="inline-flex items-center gap-1 transition-colors group-hover:text-[#C7F8FE]">
           OPEN <ArrowUpRight className="h-3.5 w-3.5" />
         </span>
       </div>
@@ -148,8 +148,8 @@ export function MyResearchSection({
         }
         aria-labelledby={`${section}-heading`}
         className={cn(
-          'rounded-3xl border bg-[#0D0E12]/90 p-7 sm:p-8',
-          isEthical || isCourses ? 'border-[#E11D2E]/30' : 'border-white/10'
+          'rounded-3xl border bg-[#001619]/90 p-7 sm:p-8',
+          isEthical || isCourses ? 'border-[#50E8F4]/30' : 'border-white/10'
         )}
       >
         <div className="flex flex-col gap-4 border-b border-white/[0.08] pb-6 sm:flex-row sm:items-center sm:justify-between">
@@ -158,8 +158,8 @@ export function MyResearchSection({
               className={cn(
                 'flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border',
                 isEthical || isCourses
-                  ? 'border-[#D9A45F]/40 bg-[#D9A45F]/12 text-[#D9A45F]'
-                  : 'border-[#D9A45F]/30 bg-[#14161D] text-[#D9A45F]'
+                  ? 'border-[#50E8F4]/40 bg-[#50E8F4]/12 text-[#50E8F4]'
+                  : 'border-[#50E8F4]/30 bg-[#00202A] text-[#50E8F4]'
               )}
             >
               {isCourses ? (
@@ -173,11 +173,11 @@ export function MyResearchSection({
             <div className="flex items-center gap-3">
               <h3
                 id={`${section}-heading`}
-                className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#F3F4F6]"
+                className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#C7F8FE]"
               >
                 {title}
               </h3>
-              <span className="rounded-full border border-white/12 bg-[#14161D] px-2.5 py-0.5 font-mono-tech text-[11px] text-[#9CA3B0]">
+              <span className="rounded-full border border-white/12 bg-[#00202A] px-2.5 py-0.5 font-mono-tech text-[11px] text-[#8FB8C4]">
                 {items.length}
               </span>
             </div>
@@ -190,19 +190,19 @@ export function MyResearchSection({
               className={cn(
                 'btn-tactile flex items-center gap-1.5 self-start rounded-full border px-4 py-2 font-mono-tech text-[11px] sm:self-auto',
                 isEthical || isCourses
-                  ? 'border-[#E11D2E]/35 bg-[#E11D2E]/15 text-[#FF4D58] hover:bg-[#E11D2E]/25'
-                  : 'border-white/15 bg-[#14161D] text-[#F3F4F6] hover:border-[#E11D2E]/50'
+                  ? 'border-[#50E8F4]/35 bg-[#50E8F4]/15 text-[#50E8F4] hover:bg-[#50E8F4]/25'
+                  : 'border-white/15 bg-[#00202A] text-[#C7F8FE] hover:border-[#50E8F4]/50'
               )}
             >
-              <BookPlus className="h-3.5 w-3.5 text-[#FF4D58]" />
+              <BookPlus className="h-3.5 w-3.5 text-[#50E8F4]" />
               ADD BOOK
             </button>
           )}
         </div>
 
         {items.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-dashed border-white/10 bg-[#050507]/60 px-6 py-12 text-center">
-            <p className="text-sm text-[#9CA3B0]">
+          <div className="mt-6 rounded-2xl border border-dashed border-white/10 bg-[#001619]/60 px-6 py-12 text-center">
+            <p className="text-sm text-[#8FB8C4]">
               {`No books in ${title} yet.`}
             </p>
           </div>
@@ -234,7 +234,7 @@ export function MyResearchSection({
       className="mx-auto max-w-6xl px-6 pb-24 pt-28 sm:px-10"
     >
       <motion.div variants={itemVariants} className="mb-10">
-        <h2 className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-semibold tracking-[-0.03em] text-[#F3F4F6]">
+        <h2 className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-semibold tracking-[-0.03em] text-[#C7F8FE]">
           My Research
         </h2>
       </motion.div>

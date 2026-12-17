@@ -60,7 +60,7 @@ export function SpotlightCard({
       aria-label={ariaLabel}
       onKeyDown={onKeyDown}
       className={cn(
-        'relative overflow-hidden transition-[border-color,box-shadow] duration-200 hover:border-[#E11D2E]/45 hover:shadow-[0_8px_28px_rgba(225,29,46,0.12)]',
+        'relative overflow-hidden transition-[border-color,box-shadow] duration-200 hover:border-[#50E8F4]/45 hover:shadow-[0_8px_28px_rgba(80,232,244,0.12)]',
         className
       )}
     >

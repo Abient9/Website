@@ -39,7 +39,7 @@ export function CopyButton({
       aria-label={label}
       whileTap={prefersReduced ? undefined : { scale: 0.97 }}
       className={cn(
-        'btn-tactile flex shrink-0 items-center gap-1.5 rounded-lg border border-white/12 bg-[#0D0E12] px-2.5 py-1.5 font-mono-tech text-[10px] text-[#F3F4F6] hover:border-[#E11D2E]/50',
+        'btn-tactile flex shrink-0 items-center gap-1.5 rounded-lg border border-white/12 bg-[#001619] px-2.5 py-1.5 font-mono-tech text-[10px] text-[#C7F8FE] hover:border-[#50E8F4]/50',
         className
       )}
     >
@@ -59,7 +59,7 @@ export function CopyButton({
             </>
           ) : (
             <>
-              <Copy className="h-3 w-3 text-[#9CA3B0]" />
+              <Copy className="h-3 w-3 text-[#8FB8C4]" />
               <span>{labelText}</span>
             </>
           )}

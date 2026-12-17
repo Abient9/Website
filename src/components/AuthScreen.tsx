@@ -33,14 +33,14 @@ import {
 /* ------------------------------------------------------------------ */
 
 const inputClass =
-  'w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#0B0C0E] border border-white/10 text-sm text-white placeholder-[#5C616B] focus:outline-none focus:border-[#FF3B3B]/70 focus:shadow-[0_0_0_3px_rgba(255,59,59,0.15)] transition-colors transition-shadow';
+  'w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#001014] border border-white/10 text-sm text-white placeholder-[#4E7684] focus:outline-none focus:border-[#50E8F4]/70 focus:shadow-[0_0_0_3px_rgba(80,232,244,0.15)] transition-colors transition-shadow';
 const labelClass =
-  'block text-xs font-mono uppercase tracking-wider text-[#8E939E] mb-1.5';
-const errorClass = 'text-xs text-[#FF6B6B] mt-1.5';
+  'block text-xs font-mono uppercase tracking-wider text-[#7FA8B5] mb-1.5';
+const errorClass = 'text-xs text-[#50E8F4] mt-1.5';
 const primaryBtnClass =
-  'w-full py-2.5 px-4 rounded-xl bg-[#FF3B3B] hover:bg-[#e63232] disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-[#FF3B3B]/20';
+  'w-full py-2.5 px-4 rounded-xl bg-[#50E8F4] hover:bg-[#50E8F4] disabled:opacity-50 disabled:cursor-not-allowed text-[#001619] text-sm font-semibold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-[#50E8F4]/20';
 const linkBtnClass =
-  'text-[#FF6B6B] hover:text-white text-xs font-semibold transition-colors underline underline-offset-2';
+  'text-[#50E8F4] hover:text-white text-xs font-semibold transition-colors underline underline-offset-2';
 
 function AuthShell({
   subtitle,
@@ -58,7 +58,7 @@ function AuthShell({
   // and down on tab switch). The card is now anchored from the top, so
   // height changes grow downward only and the top edge never moves.
   return (
-    <div className="min-h-screen text-[#F4F5F7] flex items-start justify-center p-4 pt-[max(3.5vh,20px)] sm:pt-[max(5vh,28px)] relative overflow-hidden">
+    <div className="min-h-screen text-[#C7F8FE] flex items-start justify-center p-4 pt-[max(3.5vh,20px)] sm:pt-[max(5vh,28px)] relative overflow-hidden">
       {/* Ambient backdrop: grid + red/gold glows + faint logo watermark */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div
@@ -76,21 +76,21 @@ function AuthShell({
           className="absolute -top-48 left-1/2 h-[620px] w-[620px] -translate-x-1/2 rounded-full"
           style={{
             background:
-              'radial-gradient(circle, rgba(225,29,46,0.16) 0%, rgba(225,29,46,0.05) 42%, transparent 68%)',
+              'radial-gradient(circle, rgba(80,232,244,0.16) 0%, rgba(80,232,244,0.05) 42%, transparent 68%)',
           }}
         />
         <div
           className="absolute -bottom-56 -left-32 h-[520px] w-[520px] rounded-full"
           style={{
             background:
-              'radial-gradient(circle, rgba(217,164,95,0.12) 0%, transparent 65%)',
+              'radial-gradient(circle, rgba(80,232,244,0.12) 0%, transparent 65%)',
           }}
         />
         <div
           className="absolute -bottom-40 -right-24 h-[460px] w-[460px] rounded-full"
           style={{
             background:
-              'radial-gradient(circle, rgba(225,29,46,0.10) 0%, transparent 65%)',
+              'radial-gradient(circle, rgba(80,232,244,0.10) 0%, transparent 65%)',
           }}
         />
         <LogoMark className="absolute left-1/2 top-[46%] h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 text-white/[0.04]" />
@@ -113,13 +113,13 @@ function AuthShell({
           transition={{ duration: 0.35, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col items-center text-center mb-4"
         >
-          <div className="w-11 h-11 rounded-xl bg-[#FF3B3B]/10 border border-[#FF3B3B]/30 flex items-center justify-center mb-3">
-            <LogoMark className="w-6 h-6 text-[#FF3B3B]" />
+          <div className="w-11 h-11 rounded-xl bg-[#50E8F4]/10 border border-[#50E8F4]/30 flex items-center justify-center mb-3">
+            <LogoMark className="w-6 h-6 text-[#50E8F4]" />
           </div>
           <h1 className="font-heading text-2xl font-bold tracking-tight text-white">
-            CYBER <span className="text-[#FF3B3B]">VAULT</span>
+            CYBER <span className="text-[#50E8F4]">VAULT</span>
           </h1>
-          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8E939E] mt-1.5">
+          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#7FA8B5] mt-1.5">
             {subtitle}
           </p>
         </motion.div>
@@ -184,7 +184,7 @@ function FormError({ message }: { message: string | null }) {
           animate={{ opacity: 1, y: 0 }}
           exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
           transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="text-xs text-[#FF6B6B] bg-[#FF3B3B]/10 border border-[#FF3B3B]/30 rounded-lg px-3 py-2"
+          className="text-xs text-[#50E8F4] bg-[#50E8F4]/10 border border-[#50E8F4]/30 rounded-lg px-3 py-2"
         >
           {message}
         </motion.div>
@@ -220,7 +220,7 @@ function PasswordField({
     <div className={className}>
       <label className={labelClass}>{label}</label>
       <div className="relative group">
-        <Lock className="w-4 h-4 text-[#8E939E] group-focus-within:text-[#FF4D58] transition-colors absolute left-3.5 top-1/2 -translate-y-1/2" />
+        <Lock className="w-4 h-4 text-[#7FA8B5] group-focus-within:text-[#50E8F4] transition-colors absolute left-3.5 top-1/2 -translate-y-1/2" />
         <input
           ref={inputRef}
           type={show ? 'text' : 'password'}
@@ -229,14 +229,14 @@ function PasswordField({
           placeholder={placeholder}
           autoComplete={autoComplete}
           disabled={disabled}
-          className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-[#0B0C0E] border border-white/10 text-sm text-white placeholder-[#5C616B] focus:outline-none focus:border-[#FF3B3B]/70 focus:shadow-[0_0_0_3px_rgba(255,59,59,0.15)] transition-colors transition-shadow"
+          className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-[#001014] border border-white/10 text-sm text-white placeholder-[#4E7684] focus:outline-none focus:border-[#50E8F4]/70 focus:shadow-[0_0_0_3px_rgba(80,232,244,0.15)] transition-colors transition-shadow"
         />
         <button
           type="button"
           onClick={() => setShow((v) => !v)}
           aria-label={show ? 'Hide password' : 'Show password'}
           disabled={disabled}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8E939E] hover:text-white transition-colors"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7FA8B5] hover:text-white transition-colors"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -317,13 +317,13 @@ export function ChooseDisplayNameScreen({
   return (
     <AuthShell subtitle="Choose your display name">
       <form onSubmit={handleSave} className="space-y-4">
-        <p className="text-sm text-[#8E939E] text-center">
+        <p className="text-sm text-[#7FA8B5] text-center">
           You&apos;re logged in — pick the name other researchers will see.
         </p>
         <div>
           <label className={labelClass}>Display name</label>
           <div className="relative">
-            <User className="w-4 h-4 text-[#8E939E] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <User className="w-4 h-4 text-[#7FA8B5] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={name}
@@ -345,12 +345,12 @@ export function ChooseDisplayNameScreen({
             </p>
           )}
           {availability === 'unknown' && (
-            <p className="text-xs text-[#8E939E] mt-1.5">
+            <p className="text-xs text-[#7FA8B5] mt-1.5">
               Couldn&apos;t check this name right now — you can still try saving it.
             </p>
           )}
           {availability === 'checking' && (
-            <p className="text-xs text-[#8E939E] mt-1.5">Checking…</p>
+            <p className="text-xs text-[#7FA8B5] mt-1.5">Checking…</p>
           )}
         </div>
 
@@ -366,7 +366,7 @@ export function ChooseDisplayNameScreen({
             type="button"
             onClick={onLogout}
             disabled={busy}
-            className="w-full text-center text-sm text-[#8E939E] underline-offset-4 transition-colors hover:text-white hover:underline disabled:opacity-50"
+            className="w-full text-center text-sm text-[#7FA8B5] underline-offset-4 transition-colors hover:text-white hover:underline disabled:opacity-50"
           >
             Log out — back to login
           </button>
@@ -582,9 +582,9 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
   const strengthPct = Math.round((strength.score / 5) * 100);
   const strengthColor =
     strength.score <= 1
-      ? '#FF3B3B'
+      ? '#50E8F4'
       : strength.score <= 3
-        ? '#F5A623'
+        ? '#50E8F4'
         : '#22C55E';
 
   /* ------------------------------ Main auth ---------------------------- */
@@ -611,7 +611,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
       <div
         role="tablist"
         aria-label="Account mode"
-        className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#0B0C0E] border border-white/5 mb-4"
+        className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#001014] border border-white/5 mb-4"
       >
         {(
           [
@@ -627,7 +627,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
             disabled={busy || success}
             onClick={() => switchMode(tab.id)}
             className={`relative py-2 text-xs font-semibold rounded-lg transition-colors ${
-              mode === tab.id ? 'text-white' : 'text-[#8E939E] hover:text-white'
+              mode === tab.id ? 'text-white' : 'text-[#7FA8B5] hover:text-white'
             }`}
           >
             {mode === tab.id && (
@@ -638,7 +638,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
                     ? { duration: 0.1 }
                     : { type: 'spring', stiffness: 460, damping: 32, mass: 0.65 }
                 }
-                className="absolute inset-0 rounded-lg bg-[#FF3B3B] shadow-sm"
+                className="absolute inset-0 rounded-lg bg-[#50E8F4] shadow-sm"
               />
             )}
             <span className="relative z-10">{tab.label}</span>
@@ -665,7 +665,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
         >
           <label className={labelClass}>Display name</label>
           <div className="relative group">
-            <User className="w-4 h-4 text-[#8E939E] group-focus-within:text-[#FF4D58] transition-colors absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <User className="w-4 h-4 text-[#7FA8B5] group-focus-within:text-[#50E8F4] transition-colors absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               ref={nameRef}
               type="text"
@@ -709,7 +709,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
                     ? errorClass
                     : availability === 'available'
                       ? 'text-xs text-emerald-400 mt-1.5 flex items-center gap-1'
-                      : 'text-xs text-[#8E939E] mt-1.5'
+                      : 'text-xs text-[#7FA8B5] mt-1.5'
                 }
               >
                 {fieldErrors.name ? (
@@ -764,7 +764,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
                 transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               />
             </div>
-            <p className="text-xs text-[#8E939E] mt-1.5">
+            <p className="text-xs text-[#7FA8B5] mt-1.5">
               Password strength:{' '}
               <span className="text-white">{strength.label}</span>
             </p>
@@ -772,7 +772,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
         </Expand>
 
         <Expand show={mode === 'signup'}>
-          <p className="text-[11px] leading-relaxed text-[#8E939E] bg-white/[0.03] border border-white/5 rounded-lg px-3 py-1.5">
+          <p className="text-[11px] leading-relaxed text-[#7FA8B5] bg-white/[0.03] border border-white/5 rounded-lg px-3 py-1.5">
             Research is visible to others unless you turn it off in Profile.
           </p>
         </Expand>
@@ -824,7 +824,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
       {/* Bottom links */}
       <div className="mt-4 text-center space-y-2">
         {mode === 'login' ? (
-          <p className="text-xs text-[#8E939E]">
+          <p className="text-xs text-[#7FA8B5]">
             Haven&apos;t registered yet?{' '}
             <button
               type="button"
@@ -836,7 +836,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
             </button>
           </p>
         ) : (
-          <p className="text-xs text-[#8E939E]">
+          <p className="text-xs text-[#7FA8B5]">
             Already registered?{' '}
             <button
               type="button"

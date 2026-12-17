@@ -44,12 +44,12 @@ import { AvatarEditor } from './AvatarEditor';
 /* ------------------------------------------------------------------ */
 
 const AVATAR_PALETTE = [
-  { bg: 'rgba(225,29,46,0.20)', text: '#FF4D58', border: 'rgba(225,29,46,0.40)' },
-  { bg: 'rgba(255,77,88,0.14)', text: '#FF8A94', border: 'rgba(255,77,88,0.32)' },
-  { bg: 'rgba(190,18,60,0.24)', text: '#FB7185', border: 'rgba(190,18,60,0.42)' },
-  { bg: 'rgba(154,32,32,0.28)', text: '#FCA5A5', border: 'rgba(154,32,32,0.42)' },
-  { bg: 'rgba(234,88,12,0.18)', text: '#FB923C', border: 'rgba(234,88,12,0.36)' },
-  { bg: 'rgba(255,255,255,0.07)', text: '#F3F4F6', border: 'rgba(255,255,255,0.14)' },
+  { bg: 'rgba(80,232,244,0.20)', text: '#50E8F4', border: 'rgba(80,232,244,0.40)' },
+  { bg: 'rgba(80,232,244,0.14)', text: '#C7F8FE', border: 'rgba(80,232,244,0.32)' },
+  { bg: 'rgba(80,232,244,0.24)', text: '#C7F8FE', border: 'rgba(80,232,244,0.42)' },
+  { bg: 'rgba(80,232,244,0.28)', text: '#C7F8FE', border: 'rgba(80,232,244,0.42)' },
+  { bg: 'rgba(80,232,244,0.18)', text: '#50E8F4', border: 'rgba(80,232,244,0.36)' },
+  { bg: 'rgba(255,255,255,0.07)', text: '#C7F8FE', border: 'rgba(255,255,255,0.14)' },
 ] as const;
 
 function avatarTone(name: string) {
@@ -115,10 +115,10 @@ const LINK_FIELDS = [
 type LinkKey = (typeof LINK_FIELDS)[number]['key'];
 
 const inputClass =
-  'w-full rounded-xl border border-white/10 bg-[#050507] px-3.5 py-2.5 text-sm text-[#F3F4F6] placeholder-[#5C616B] transition-colors focus:border-[#E11D2E]/60 focus:outline-none disabled:opacity-50';
+  'w-full rounded-xl border border-white/10 bg-[#001619] px-3.5 py-2.5 text-sm text-[#C7F8FE] placeholder-[#4E7684] transition-colors focus:border-[#50E8F4]/60 focus:outline-none disabled:opacity-50';
 const labelClass =
-  'mb-1.5 block font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[#9CA3B0]';
-const errorClass = 'mt-1.5 text-xs text-[#FF6B6B]';
+  'mb-1.5 block font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[#8FB8C4]';
+const errorClass = 'mt-1.5 text-xs text-[#50E8F4]';
 
 function formatJoinedDate(createdAt: string): string {
   const d = new Date(createdAt);
@@ -535,7 +535,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
         initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, delay: 0, ease: [0.16, 1, 0.3, 1] }}
-        className="rounded-2xl border border-white/10 bg-[#0D0E12] p-6 sm:p-7">
+        className="rounded-2xl border border-white/10 bg-[#001619] p-6 sm:p-7">
         <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
           <motion.div
             whileHover={prefersReduced ? undefined : { scale: 1.03 }}
@@ -545,11 +545,11 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
             <UserAvatar profile={profile} size={80} />
           </motion.div>
           <div className="min-w-0">
-            <h1 className="truncate font-display text-2xl font-semibold tracking-[-0.02em] text-[#F3F4F6]">
+            <h1 className="truncate font-display text-2xl font-semibold tracking-[-0.02em] text-[#C7F8FE]">
               {profile.name}
             </h1>
             {displayEmail ? (
-              <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-[#9CA3B0]">
+              <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-[#8FB8C4]">
                 <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span className="break-all">{displayEmail}</span>
                 {profile.emailVerified ? (
@@ -558,23 +558,23 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
                     Verified
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono-tech text-[10px] text-[#9CA3B0]">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono-tech text-[10px] text-[#8FB8C4]">
                     Unverified
                   </span>
                 )}
               </p>
             ) : (
-              <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-[#9CA3B0]">
+              <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-[#8FB8C4]">
                 <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>No email on this account</span>
               </p>
             )}
             {joinedDate && (
-              <p className="mt-1 font-mono-tech text-[11px] text-[#9CA3B0]">Joined {joinedDate}</p>
+              <p className="mt-1 font-mono-tech text-[11px] text-[#8FB8C4]">Joined {joinedDate}</p>
             )}
-            {profile.bio && <p className="mt-2 text-sm leading-relaxed text-[#9CA3B0]">{profile.bio}</p>}
+            {profile.bio && <p className="mt-2 text-sm leading-relaxed text-[#8FB8C4]">{profile.bio}</p>}
             {profile.location && (
-              <p className="mt-1 flex items-center gap-1.5 text-sm text-[#9CA3B0]">
+              <p className="mt-1 flex items-center gap-1.5 text-sm text-[#8FB8C4]">
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                 {profile.location}
               </p>
@@ -583,22 +583,22 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
         </div>
 
         <div className="mt-6 grid grid-cols-3 gap-2 border-t border-white/[0.06] pt-4">
-          <div className="flex items-center gap-2 font-mono-tech text-xs text-[#9CA3B0]">
-            <BookOpen className="h-4 w-4 text-[#FF4D58]" aria-hidden="true" />
+          <div className="flex items-center gap-2 font-mono-tech text-xs text-[#8FB8C4]">
+            <BookOpen className="h-4 w-4 text-[#50E8F4]" aria-hidden="true" />
             <span>
-              <span className="font-semibold text-[#F3F4F6]">{counts.books}</span> books
+              <span className="font-semibold text-[#C7F8FE]">{counts.books}</span> books
             </span>
           </div>
-          <div className="flex items-center gap-2 font-mono-tech text-xs text-[#9CA3B0]">
-            <FileText className="h-4 w-4 text-[#FF4D58]" aria-hidden="true" />
+          <div className="flex items-center gap-2 font-mono-tech text-xs text-[#8FB8C4]">
+            <FileText className="h-4 w-4 text-[#50E8F4]" aria-hidden="true" />
             <span>
-              <span className="font-semibold text-[#F3F4F6]">{counts.notes}</span> notes
+              <span className="font-semibold text-[#C7F8FE]">{counts.notes}</span> notes
             </span>
           </div>
-          <div className="flex items-center gap-2 font-mono-tech text-xs text-[#9CA3B0]">
-            <Terminal className="h-4 w-4 text-[#FF4D58]" aria-hidden="true" />
+          <div className="flex items-center gap-2 font-mono-tech text-xs text-[#8FB8C4]">
+            <Terminal className="h-4 w-4 text-[#50E8F4]" aria-hidden="true" />
             <span>
-              <span className="font-semibold text-[#F3F4F6]">{counts.commands}</span> commands
+              <span className="font-semibold text-[#C7F8FE]">{counts.commands}</span> commands
             </span>
           </div>
         </div>
@@ -609,9 +609,9 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
         initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-5 rounded-2xl border border-white/10 bg-[#0D0E12] p-6 sm:p-7">
-        <h2 className="font-display text-lg font-semibold text-[#F3F4F6]">Edit profile</h2>
-        <p className="mt-1 text-sm text-[#9CA3B0]">How you appear to other researchers.</p>
+        className="mt-5 rounded-2xl border border-white/10 bg-[#001619] p-6 sm:p-7">
+        <h2 className="font-display text-lg font-semibold text-[#C7F8FE]">Edit profile</h2>
+        <p className="mt-1 text-sm text-[#8FB8C4]">How you appear to other researchers.</p>
 
         <div className="mt-5 flex items-center gap-4">
           <UserAvatar profile={profile} size={64} />
@@ -628,7 +628,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={avatarBusy}
-              className="btn-tactile inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#14161D] px-4 py-2 font-mono-tech text-xs text-[#F3F4F6] hover:border-[#E11D2E]/50 disabled:opacity-50"
+              className="btn-tactile inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#00202A] px-4 py-2 font-mono-tech text-xs text-[#C7F8FE] hover:border-[#50E8F4]/50 disabled:opacity-50"
             >
               {avatarBusy ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -642,12 +642,12 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
                 type="button"
                 onClick={() => void handleRemoveAvatar()}
                 disabled={avatarBusy}
-                className="btn-tactile ml-2 inline-flex items-center gap-1.5 rounded-full px-3 py-2 font-mono-tech text-xs text-[#9CA3B0] hover:text-[#FF4D58] disabled:opacity-50"
+                className="btn-tactile ml-2 inline-flex items-center gap-1.5 rounded-full px-3 py-2 font-mono-tech text-xs text-[#8FB8C4] hover:text-[#50E8F4] disabled:opacity-50"
               >
                 Remove photo
               </button>
             )}
-            <p className="mt-1.5 text-[11px] text-[#9CA3B0]">JPG, PNG or WebP, up to 2 MB. You'll crop and adjust it before it uploads.</p>
+            <p className="mt-1.5 text-[11px] text-[#8FB8C4]">JPG, PNG or WebP, up to 2 MB. You'll crop and adjust it before it uploads.</p>
           </div>
         </div>
         {avatarError && (
@@ -676,7 +676,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
                 {nameError}
               </p>
             ) : nameStatus === 'checking' ? (
-              <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#9CA3B0]">
+              <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#8FB8C4]">
                 <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
                 Checking availability…
               </p>
@@ -685,7 +685,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
                 That name is taken
               </p>
             ) : nameStatus === 'unknown' ? (
-              <p className="mt-1.5 text-xs text-[#9CA3B0]">
+              <p className="mt-1.5 text-xs text-[#8FB8C4]">
                 Couldn&apos;t check this name right now — you can still try saving it.
               </p>
             ) : nameStatus === 'available' ? (
@@ -710,14 +710,14 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
               placeholder="A line about what you research…"
               className={`${inputClass} resize-none`}
             />
-            <p className="mt-1.5 text-right font-mono-tech text-[11px] text-[#9CA3B0]">
+            <p className="mt-1.5 text-right font-mono-tech text-[11px] text-[#8FB8C4]">
               {bio.length}/160
             </p>
           </div>
 
           <div>
             <label htmlFor="profile-location" className={labelClass}>
-              Location <span className="normal-case text-[#5C616B]">(optional)</span>
+              Location <span className="normal-case text-[#4E7684]">(optional)</span>
             </label>
             <input
               id="profile-location"
@@ -733,13 +733,13 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
           </div>
 
           <fieldset>
-            <legend className={labelClass}>Links <span className="normal-case text-[#5C616B]">(optional, https only)</span></legend>
+            <legend className={labelClass}>Links <span className="normal-case text-[#4E7684]">(optional, https only)</span></legend>
             <div className="space-y-3">
               {LINK_FIELDS.map(({ key, label, placeholder, icon: Icon }) => (
                 <div key={key}>
                   <div className="relative">
                     <Icon
-                      className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9CA3B0]"
+                      className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8FB8C4]"
                       aria-hidden="true"
                     />
                     <input
@@ -764,7 +764,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
         </div>
 
         {saveError && (
-          <p role="alert" className="mt-4 rounded-lg border border-[#E11D2E]/30 bg-[#E11D2E]/10 px-3 py-2 text-xs text-[#FF6B6B]">
+          <p role="alert" className="mt-4 rounded-lg border border-[#50E8F4]/30 bg-[#50E8F4]/10 px-3 py-2 text-xs text-[#50E8F4]">
             {saveError}
           </p>
         )}
@@ -774,7 +774,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
             type="button"
             onClick={handleDiscard}
             disabled={!dirty || saving}
-            className="btn-tactile rounded-full border border-white/15 bg-transparent px-4 py-2 text-sm font-medium text-[#9CA3B0] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="btn-tactile rounded-full border border-white/15 bg-transparent px-4 py-2 text-sm font-medium text-[#8FB8C4] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
           >
             Discard
           </button>
@@ -782,7 +782,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
             type="button"
             onClick={() => void handleSave()}
             disabled={!canSave}
-            className="btn-tactile rounded-full bg-[#E11D2E] px-5 py-2 text-sm font-semibold text-white hover:bg-[#FF4D58] disabled:cursor-not-allowed disabled:opacity-40"
+            className="btn-tactile rounded-full bg-[#50E8F4] px-5 py-2 text-sm font-semibold text-[#001619] hover:bg-[#50E8F4] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {saving ? 'Saving…' : 'Save changes'}
           </button>
@@ -794,12 +794,12 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
         initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-5 rounded-2xl border border-white/10 bg-[#0D0E12] p-6 sm:p-7">
-        <h2 className="font-display text-lg font-semibold text-[#F3F4F6]">Privacy</h2>
+        className="mt-5 rounded-2xl border border-white/10 bg-[#001619] p-6 sm:p-7">
+        <h2 className="font-display text-lg font-semibold text-[#C7F8FE]">Privacy</h2>
         <div className="mt-4 flex items-start justify-between gap-4">
           <div>
-            <p className="text-sm font-medium text-[#F3F4F6]">Show my research to other users</p>
-            <p className="mt-1 text-sm leading-relaxed text-[#9CA3B0]">
+            <p className="text-sm font-medium text-[#C7F8FE]">Show my research to other users</p>
+            <p className="mt-1 text-sm leading-relaxed text-[#8FB8C4]">
               When off, other users see your card marked “Private” and can’t open your research;
               your own view is unaffected.
             </p>
@@ -817,7 +817,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
             onClick={() => void handlePrivacyToggle()}
             disabled={privacyBusy}
             className={`btn-tactile relative h-7 w-12 shrink-0 rounded-full transition-colors disabled:opacity-50 ${
-              isPublic ? 'bg-[#E11D2E]' : 'bg-white/15'
+              isPublic ? 'bg-[#50E8F4]' : 'bg-white/15'
             }`}
           >
             <span
@@ -834,23 +834,23 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
         initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-5 rounded-2xl border border-white/10 bg-[#0D0E12] p-6 sm:p-7">
-        <h2 className="font-display text-lg font-semibold text-[#F3F4F6]">Account</h2>
+        className="mt-5 rounded-2xl border border-white/10 bg-[#001619] p-6 sm:p-7">
+        <h2 className="font-display text-lg font-semibold text-[#C7F8FE]">Account</h2>
 
         {/* Change-email is only for accounts with a real email; name
             accounts have no email to change. */}
         {!isLegacy && (
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-5">
           <div>
-            <p className="text-sm font-medium text-[#F3F4F6]">Email address</p>
-            <p className="mt-0.5 text-sm text-[#9CA3B0]">
+            <p className="text-sm font-medium text-[#C7F8FE]">Email address</p>
+            <p className="mt-0.5 text-sm text-[#8FB8C4]">
               Change the email address linked to this account.
             </p>
           </div>
           <button
             type="button"
             onClick={() => setEmailModalOpen(true)}
-            className="btn-tactile inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#14161D] px-4 py-2 font-mono-tech text-xs text-[#F3F4F6] hover:border-[#E11D2E]/50"
+            className="btn-tactile inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#00202A] px-4 py-2 font-mono-tech text-xs text-[#C7F8FE] hover:border-[#50E8F4]/50"
           >
             <Mail className="h-3.5 w-3.5" aria-hidden="true" />
             Change email
@@ -860,8 +860,8 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
 
         <form onSubmit={(e) => void handleChangePassword(e)} className="mt-5 border-b border-white/[0.06] pb-5">
           <div className="flex items-center gap-2">
-            <KeyRound className="h-4 w-4 text-[#FF4D58]" aria-hidden="true" />
-            <p className="text-sm font-medium text-[#F3F4F6]">Change password</p>
+            <KeyRound className="h-4 w-4 text-[#50E8F4]" aria-hidden="true" />
+            <p className="text-sm font-medium text-[#C7F8FE]">Change password</p>
           </div>
           <div className="mt-3 space-y-3">
             <div>
@@ -900,7 +900,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
                         className={`h-1.5 flex-1 rounded-full ${
                           i < strength.score
                             ? strength.score <= 1
-                              ? 'bg-[#E11D2E]'
+                              ? 'bg-[#50E8F4]'
                               : strength.score <= 3
                                 ? 'bg-amber-400'
                                 : 'bg-emerald-400'
@@ -909,9 +909,9 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
                       />
                     ))}
                   </div>
-                  <p className="mt-1 text-xs text-[#9CA3B0]">
-                    Strength: <span className="text-[#F3F4F6]">{strength.label}</span>
-                    <span className="text-[#5C616B]"> — at least 8 characters</span>
+                  <p className="mt-1 text-xs text-[#8FB8C4]">
+                    Strength: <span className="text-[#C7F8FE]">{strength.label}</span>
+                    <span className="text-[#4E7684]"> — at least 8 characters</span>
                   </p>
                 </div>
               )}
@@ -932,14 +932,14 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
             </div>
           </div>
           {passwordError && (
-            <p role="alert" className="mt-3 rounded-lg border border-[#E11D2E]/30 bg-[#E11D2E]/10 px-3 py-2 text-xs text-[#FF6B6B]">
+            <p role="alert" className="mt-3 rounded-lg border border-[#50E8F4]/30 bg-[#50E8F4]/10 px-3 py-2 text-xs text-[#50E8F4]">
               {passwordError}
             </p>
           )}
           <button
             type="submit"
             disabled={passwordBusy || !currentPassword || !newPassword || !confirmPassword}
-            className="btn-tactile mt-4 rounded-full bg-[#E11D2E] px-5 py-2 text-sm font-semibold text-white hover:bg-[#FF4D58] disabled:cursor-not-allowed disabled:opacity-40"
+            className="btn-tactile mt-4 rounded-full bg-[#50E8F4] px-5 py-2 text-sm font-semibold text-[#001619] hover:bg-[#50E8F4] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {passwordBusy ? 'Updating…' : 'Update password'}
           </button>
@@ -947,8 +947,8 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-medium text-[#F3F4F6]">Log out of all devices</p>
-            <p className="mt-0.5 text-sm text-[#9CA3B0]">
+            <p className="text-sm font-medium text-[#C7F8FE]">Log out of all devices</p>
+            <p className="mt-0.5 text-sm text-[#8FB8C4]">
               Ends your session everywhere, including this device.
             </p>
             {signOutError && (
@@ -963,8 +963,8 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
             disabled={signOutBusy}
             className={`btn-tactile inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono-tech text-xs disabled:opacity-50 ${
               signOutArmed
-                ? 'bg-[#E11D2E] text-white hover:bg-[#FF4D58]'
-                : 'border border-white/15 bg-[#14161D] text-[#F3F4F6] hover:border-[#E11D2E]/50'
+                ? 'bg-[#50E8F4] text-[#001619] hover:bg-[#50E8F4]'
+                : 'border border-white/15 bg-[#00202A] text-[#C7F8FE] hover:border-[#50E8F4]/50'
             }`}
           >
             <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
@@ -978,13 +978,13 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
         initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-5 rounded-2xl border border-white/10 bg-[#0D0E12] p-6 sm:p-7">
-        <h2 className="font-display text-lg font-semibold text-[#F3F4F6]">Your data</h2>
+        className="mt-5 rounded-2xl border border-white/10 bg-[#001619] p-6 sm:p-7">
+        <h2 className="font-display text-lg font-semibold text-[#C7F8FE]">Your data</h2>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-5">
           <div>
-            <p className="text-sm font-medium text-[#F3F4F6]">Download my data</p>
-            <p className="mt-0.5 text-sm text-[#9CA3B0]">
+            <p className="text-sm font-medium text-[#C7F8FE]">Download my data</p>
+            <p className="mt-0.5 text-sm text-[#8FB8C4]">
               Your profile, books, notes and commands as a JSON file.
             </p>
             {exportError && (
@@ -997,7 +997,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
             type="button"
             onClick={() => void handleExport()}
             disabled={exportBusy}
-            className="btn-tactile inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#14161D] px-4 py-2 font-mono-tech text-xs text-[#F3F4F6] hover:border-[#E11D2E]/50 disabled:opacity-50"
+            className="btn-tactile inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#00202A] px-4 py-2 font-mono-tech text-xs text-[#C7F8FE] hover:border-[#50E8F4]/50 disabled:opacity-50"
           >
             {exportBusy ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -1009,15 +1009,15 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
         </div>
 
         <div className="mt-5">
-          <div className="flex items-start gap-3 rounded-xl border border-[#E11D2E]/30 bg-[#E11D2E]/[0.06] p-4">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4D58]" aria-hidden="true" />
+          <div className="flex items-start gap-3 rounded-xl border border-[#50E8F4]/30 bg-[#50E8F4]/[0.06] p-4">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#50E8F4]" aria-hidden="true" />
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium text-[#F3F4F6]">Delete account</p>
-              <p className="mt-1 text-sm leading-relaxed text-[#9CA3B0]">
+              <p className="text-sm font-medium text-[#C7F8FE]">Delete account</p>
+              <p className="mt-1 text-sm leading-relaxed text-[#8FB8C4]">
                 This permanently deletes your account, profile, books, notes and commands.
                 There is no way to undo this.
               </p>
-              <label htmlFor="delete-confirm" className="mt-3 block font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[#9CA3B0]">
+              <label htmlFor="delete-confirm" className="mt-3 block font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[#8FB8C4]">
                 Type DELETE to confirm
               </label>
               <input
@@ -1039,7 +1039,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
                 type="button"
                 onClick={() => void handleDeleteAccount()}
                 disabled={deleteConfirm !== 'DELETE' || deleteBusy}
-                className="btn-tactile mt-3 inline-flex items-center gap-2 rounded-full bg-[#E11D2E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#FF4D58] disabled:cursor-not-allowed disabled:opacity-40"
+                className="btn-tactile mt-3 inline-flex items-center gap-2 rounded-full bg-[#50E8F4] px-4 py-2 text-sm font-semibold text-[#001619] hover:bg-[#50E8F4] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                 {deleteBusy ? 'Deleting…' : 'Delete my account'}
@@ -1049,7 +1049,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
         </div>
       </motion.section>
 
-      <p className="mt-6 flex items-center gap-1.5 font-mono-tech text-[11px] text-[#5C616B]">
+      <p className="mt-6 flex items-center gap-1.5 font-mono-tech text-[11px] text-[#4E7684]">
         <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
         Signed in as {profile.name} · Cyber Vault
       </p>
@@ -1063,16 +1063,16 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-5 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/15 bg-[#0D0E12]/95 px-3 py-2 shadow-2xl shadow-black/60"
+            className="fixed bottom-5 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/15 bg-[#001619]/95 px-3 py-2 shadow-2xl shadow-black/60"
           >
-            <span className="pl-2 font-mono-tech text-[11px] text-[#9CA3B0]">
+            <span className="pl-2 font-mono-tech text-[11px] text-[#8FB8C4]">
               Unsaved changes
             </span>
             <button
               type="button"
               onClick={handleDiscard}
               disabled={saving}
-              className="btn-tactile rounded-full border border-white/15 px-4 py-1.5 text-xs font-medium text-[#9CA3B0] hover:text-white disabled:opacity-40"
+              className="btn-tactile rounded-full border border-white/15 px-4 py-1.5 text-xs font-medium text-[#8FB8C4] hover:text-white disabled:opacity-40"
             >
               Discard
             </button>
@@ -1080,7 +1080,7 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
               type="button"
               onClick={() => void handleSave()}
               disabled={!canSave}
-              className="btn-tactile rounded-full bg-[#E11D2E] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#FF4D58] disabled:opacity-40"
+              className="btn-tactile rounded-full bg-[#50E8F4] px-4 py-1.5 text-xs font-semibold text-[#001619] hover:bg-[#50E8F4] disabled:opacity-40"
             >
               {saving ? 'Saving…' : 'Save changes'}
             </button>
@@ -1092,15 +1092,15 @@ export function ProfilePage({ profile, counts, onProfileUpdated, onLogout }: Pro
       {toast && (
         <div
           role="status"
-          className="fixed bottom-6 left-1/2 z-[80] flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-[#14161D] px-4 py-2.5 text-sm text-[#F3F4F6] shadow-2xl shadow-black/60"
+          className="fixed bottom-6 left-1/2 z-[80] flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-[#00202A] px-4 py-2.5 text-sm text-[#C7F8FE] shadow-2xl shadow-black/60"
         >
-          <Check className="h-4 w-4 text-[#FF4D58]" aria-hidden="true" />
+          <Check className="h-4 w-4 text-[#50E8F4]" aria-hidden="true" />
           {toast}
           <button
             type="button"
             onClick={() => setToast(null)}
             aria-label="Dismiss"
-            className="ml-1 text-[#9CA3B0] hover:text-white"
+            className="ml-1 text-[#8FB8C4] hover:text-white"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
