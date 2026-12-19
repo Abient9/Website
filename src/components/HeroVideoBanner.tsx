@@ -77,7 +77,11 @@ async function fetchHeroBlob(signal: AbortSignal): Promise<Blob> {
         { signal }
       );
       if (!res.ok) throw new Error(`Hero part ${i} failed: ${res.status}`);
-      return res.arrayBuffer();
+      const text = await res.text();
+      const binary = atob(text.trim());
+      const bytes = new Uint8Array(binary.length);
+      for (let j = 0; j < binary.length; j++) bytes[j] = binary.charCodeAt(j);
+      return bytes.buffer;
     })
   );
   let offset = 0;
@@ -305,7 +309,6 @@ export function HeroVideoBanner({ onOpenTab }: HeroVideoBannerProps) {
           muted
           playsInline
           preload="auto"
-          poster="/video/hero-poster.jpg"
           src={videoSrc ?? undefined}
           controlsList="nodownload noplaybackrate"
           disablePictureInPicture

@@ -1,23 +1,41 @@
-import { useEffect, useRef, useState, useCallback, type ReactNode } from 'react';
+import { useEffect, useRef, useState, useCallback, lazy, Suspense, type ReactNode } from 'react';
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'motion/react';
 import { RotateCcw, X, Upload, RefreshCw } from 'lucide-react';
 import { Navbar, TAB_ORDER, type VaultTabId } from '@/components/Navbar';
 import { HeroVideoBanner } from '@/components/HeroVideoBanner';
 import { OverviewSections } from '@/components/OverviewSections';
-import { MyResearchSection } from '@/components/MyResearchSection';
-import { CommandsSection } from '@/components/CommandsSection';
-import { ToolsSection } from '@/components/ToolsSection';
-import { UsersSection } from '@/components/UsersSection';
-import { ChatSection } from '@/components/ChatSection';
 import { fetchUnreadChatCount } from '@/lib/chatApi';
 import { AuthScreen, ChooseDisplayNameScreen } from '@/components/AuthScreen';
-import { ProfilePage } from '@/components/ProfilePage';
-import { ScoutChat } from '@/components/ScoutChat';
+
+// Heavy sections load on demand so first paint ships far less JS.
+const MyResearchSection = lazy(() =>
+  import('@/components/MyResearchSection').then((m) => ({ default: m.MyResearchSection }))
+);
+const CommandsSection = lazy(() =>
+  import('@/components/CommandsSection').then((m) => ({ default: m.CommandsSection }))
+);
+const ToolsSection = lazy(() =>
+  import('@/components/ToolsSection').then((m) => ({ default: m.ToolsSection }))
+);
+const UsersSection = lazy(() =>
+  import('@/components/UsersSection').then((m) => ({ default: m.UsersSection }))
+);
+const ChatSection = lazy(() =>
+  import('@/components/ChatSection').then((m) => ({ default: m.ChatSection }))
+);
+const ProfilePage = lazy(() =>
+  import('@/components/ProfilePage').then((m) => ({ default: m.ProfilePage }))
+);
+const ScoutChat = lazy(() =>
+  import('@/components/ScoutChat').then((m) => ({ default: m.ScoutChat }))
+);
+const DownloadNotesButton = lazy(() =>
+  import('@/components/DownloadNotesButton').then((m) => ({ default: m.DownloadNotesButton }))
+);
 import { AmbientBackground } from '@/components/AmbientBackground';
 import { IntroOverlay } from '@/components/IntroOverlay';
 import { EntryModal } from '@/components/EntryModal';
 import { EntryDrawer } from '@/components/EntryDrawer';
-import { DownloadNotesButton } from '@/components/DownloadNotesButton';
 import { PaletteButton } from '@/components/PaletteButton';
 import { SoundButton } from '@/components/SoundButton';
 import { EdgeNav } from '@/components/EdgeNav';
@@ -803,6 +821,13 @@ export default function App() {
           id="main-content"
           className="relative overflow-x-clip"
         >
+          <Suspense
+            fallback={
+              <div className="flex min-h-[50vh] items-center justify-center">
+                <div className="h-8 w-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
+              </div>
+            }
+          >
           {showProfile ? (
             <ProfilePage
               profile={profile}
@@ -961,6 +986,7 @@ export default function App() {
               )}
             </AnimatePresence>
           )}
+          </Suspense>
         </main>
 
         <EntryDrawer
@@ -986,14 +1012,18 @@ export default function App() {
         />
 
         {(activeTab === 'my-research' || activeTab === 'commands') && !showProfile && (
-          <DownloadNotesButton tab={activeTab} books={books} commands={commands} />
+          <Suspense fallback={null}>
+            <DownloadNotesButton tab={activeTab} books={books} commands={commands} />
+          </Suspense>
         )}
 
         {!showProfile && (
           <EdgeNav activeTab={activeTab} onSelectTab={handleSelectTab} />
         )}
 
-        <ScoutChat currentTab={showProfile ? 'profile' : activeTab} />
+        <Suspense fallback={null}>
+          <ScoutChat currentTab={showProfile ? 'profile' : activeTab} />
+        </Suspense>
 
         {/* Error Toast */}
         <AnimatePresence>

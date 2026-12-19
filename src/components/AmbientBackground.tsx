@@ -50,7 +50,7 @@ export function AmbientBackground() {
     };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = Math.round(width * dpr);
@@ -137,11 +137,14 @@ export function AmbientBackground() {
       }
     };
 
-    const loop = () => {
+    let lastFrame = 0;
+    const loop = (now = 0) => {
       if (!running) return;
-      t += 0.016;
-      draw();
       raf = requestAnimationFrame(loop);
+      if (now - lastFrame < 33) return; // ~30fps is plenty for contours
+      lastFrame = now;
+      t += 0.032;
+      draw();
     };
 
     const onVisibility = () => {
