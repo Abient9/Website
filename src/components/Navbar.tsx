@@ -105,6 +105,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                 key={tab.id}
                 type="button"
                 data-nav-id={tab.id}
+                data-sfx="own"
                 aria-current={isActive ? 'page' : undefined}
                 onClick={() => handleSelect(tab.id)}
                 className={cn(
@@ -270,6 +271,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                     key={tab.id}
                     type="button"
                     aria-current={isActive ? 'page' : undefined}
+                    data-sfx="own"
                     onClick={() => handleSelect(tab.id)}
                     className={cn(
                       'relative flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium transition-colors duration-150',

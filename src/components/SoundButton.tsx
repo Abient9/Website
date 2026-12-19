@@ -10,6 +10,7 @@ export function SoundButton() {
   return (
     <button
       type="button"
+      data-sfx="own"
       title={on ? 'Sound on. Click to mute.' : 'Sound off. Click to unmute.'}
       aria-label={on ? 'Mute sound effects' : 'Unmute sound effects'}
       aria-pressed={on}

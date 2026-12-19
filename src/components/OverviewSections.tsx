@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
+import { playNodeHover } from '@/lib/sfx';
 import {
   ArrowRight,
   BookOpen,
@@ -544,6 +545,7 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
               key={p.node.id}
               type="button"
               title={p.node.label}
+              onPointerEnter={() => playNodeHover(p.depth)}
               onClick={p.node.onClick}
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -14 }}
               animate={{ opacity: 1, x: 0 }}

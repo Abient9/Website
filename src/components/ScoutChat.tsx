@@ -463,6 +463,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
           type="button"
           onClick={() => { setOpen(true); playOpen(); }}
           aria-label="Open Scout AI assistant"
+          data-sfx="own"
           initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.6, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           whileHover={
@@ -870,6 +871,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
                 type="button"
                 onClick={closePanel}
                 aria-label="Close Scout"
+                data-sfx="own"
                 title="Close Scout"
                 whileHover={prefersReduced ? undefined : { scale: 1.06 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.94 }}

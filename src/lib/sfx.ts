@@ -98,9 +98,9 @@ function noiseSweep(duration: number, gain: number, fromHz: number, toHz: number
 /** Very quiet tick on hover, throttled so sweeping menus stay calm. */
 export function playHover() {
   const now = performance.now();
-  if (now - lastHover < 90) return;
+  if (now - lastHover < 70) return;
   lastHover = now;
-  tone(1900, 1500, 0.045, 0.012, 'triangle');
+  tone(1250, 980, 0.07, 0.04, 'triangle');
 }
 
 /** Soft click blip. */
@@ -111,8 +111,8 @@ export function playClick() {
 
 /** Tab-switch whoosh. */
 export function playWhoosh() {
-  noiseSweep(0.32, 0.06, 500, 2600);
-  tone(320, 640, 0.28, 0.02, 'sine');
+  noiseSweep(0.38, 0.11, 500, 2800);
+  tone(320, 680, 0.3, 0.045, 'sine');
 }
 
 /** Deep two-note pulse for login success. */
@@ -124,13 +124,13 @@ export function playSuccess() {
 
 /** Scout panel opening — rising chirp. */
 export function playOpen() {
-  tone(620, 1180, 0.16, 0.045, 'triangle');
+  tone(620, 1180, 0.18, 0.07, 'triangle');
   noiseSweep(0.18, 0.03, 900, 3000);
 }
 
 /** Scout panel closing — falling chirp. */
 export function playClose() {
-  tone(980, 520, 0.15, 0.04, 'triangle');
+  tone(980, 520, 0.17, 0.065, 'triangle');
 }
 
 /** Palette switch — little arpeggio. */
@@ -138,4 +138,16 @@ export function playPalette() {
   tone(660, 660, 0.1, 0.04, 'triangle');
   tone(880, 880, 0.1, 0.04, 'triangle', 0.06);
   tone(1320, 1320, 0.14, 0.035, 'triangle', 0.12);
+}
+
+/** Map-tree node hover — soft sonar ping, higher for deeper nodes. */
+export function playNodeHover(depth = 0) {
+  const base = 520 + Math.min(depth, 3) * 160;
+  tone(base, base * 1.5, 0.14, 0.05, 'sine');
+  tone(base * 2, base * 2.4, 0.1, 0.02, 'triangle');
+}
+
+/** Unlock audio on the first real gesture so hover ticks work after. */
+export function unlockSfx() {
+  ensureCtx();
 }

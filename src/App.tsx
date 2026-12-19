@@ -20,7 +20,7 @@ import { EntryDrawer } from '@/components/EntryDrawer';
 import { DownloadNotesButton } from '@/components/DownloadNotesButton';
 import { PaletteButton } from '@/components/PaletteButton';
 import { SoundButton } from '@/components/SoundButton';
-import { playClick, playHover, playSuccess, playWhoosh } from '@/lib/sfx';
+import { playClick, playHover, playSuccess, playWhoosh, unlockSfx } from '@/lib/sfx';
 import { supabase } from '@/lib/supabase';
 import {
   createBookInDb,
@@ -361,13 +361,20 @@ export default function App() {
     };
     const onClick = (e: MouseEvent) => {
       const el = (e.target as Element).closest?.(interactive);
+      // Elements with their own signature sound skip the generic blip.
+      if (el?.closest('[data-sfx="own"]')) return;
       if (el && !(el as HTMLButtonElement).disabled) playClick();
     };
+    const unlock = () => unlockSfx();
+    document.addEventListener('pointerdown', unlock, { passive: true });
+    document.addEventListener('keydown', unlock);
     document.addEventListener('pointerover', onOver, { passive: true });
     document.addEventListener('click', onClick, { passive: true });
     return () => {
       document.removeEventListener('pointerover', onOver);
       document.removeEventListener('click', onClick);
+      document.removeEventListener('pointerdown', unlock);
+      document.removeEventListener('keydown', unlock);
     };
   }, []);
 

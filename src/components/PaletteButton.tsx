@@ -58,6 +58,7 @@ export function PaletteButton() {
   return (
     <button
       type="button"
+      data-sfx="own"
       title={`Palette: ${current.label}. Click for ${next.label}.`}
       aria-label={`Colour palette ${current.label}. Switch to ${next.label}.`}
       onClick={() => {
