@@ -13,6 +13,7 @@ import {
 import { ScoutLogo } from '@/components/ScoutLogo';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { askScout, type ScoutTurn } from '@/lib/scoutApi';
+import { playClose, playOpen } from '@/lib/sfx';
 
 interface ChatMessage {
   id: string;
@@ -180,6 +181,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
   const dragRef = useRef<{ mode: 'move' | 'resize'; startX: number; startY: number; pos: { x: number; y: number }; size: { w: number; h: number } } | null>(null);
 
   const closePanel = () => {
+    playClose();
     setOpen(false);
     // After the shrink-back-into-the-logo exit, reset to the home spot.
     window.setTimeout(() => {
@@ -217,7 +219,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
 
   // Hero "Ask Scout" button opens the panel.
   useEffect(() => {
-    const openScout = () => setOpen(true);
+    const openScout = () => { setOpen(true); playOpen(); };
     window.addEventListener('cyber-vault:open-scout', openScout);
     return () => window.removeEventListener('cyber-vault:open-scout', openScout);
   }, []);
@@ -459,7 +461,7 @@ export function ScoutChat({ currentTab }: ScoutChatProps) {
         <motion.button
           ref={buttonRef}
           type="button"
-          onClick={() => setOpen(true)}
+          onClick={() => { setOpen(true); playOpen(); }}
           aria-label="Open Scout AI assistant"
           initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.6, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}

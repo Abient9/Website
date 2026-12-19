@@ -19,6 +19,8 @@ import { EntryModal } from '@/components/EntryModal';
 import { EntryDrawer } from '@/components/EntryDrawer';
 import { DownloadNotesButton } from '@/components/DownloadNotesButton';
 import { PaletteButton } from '@/components/PaletteButton';
+import { SoundButton } from '@/components/SoundButton';
+import { playClick, playHover, playSuccess, playWhoosh } from '@/lib/sfx';
 import { supabase } from '@/lib/supabase';
 import {
   createBookInDb,
@@ -342,6 +344,33 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  // UI sound effects: quiet hover ticks + click blips on interactive
+  // elements. AudioContext only starts after a real user gesture.
+  useEffect(() => {
+    const interactive = 'button, a, [role="button"], input[type="submit"]';
+    let lastTarget: Element | null = null;
+    const onOver = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      const el = (e.target as Element).closest?.(interactive);
+      if (el && el !== lastTarget && !(el as HTMLButtonElement).disabled) {
+        lastTarget = el;
+        playHover();
+      } else if (!el) {
+        lastTarget = null;
+      }
+    };
+    const onClick = (e: MouseEvent) => {
+      const el = (e.target as Element).closest?.(interactive);
+      if (el && !(el as HTMLButtonElement).disabled) playClick();
+    };
+    document.addEventListener('pointerover', onOver, { passive: true });
+    document.addEventListener('click', onClick, { passive: true });
+    return () => {
+      document.removeEventListener('pointerover', onOver);
+      document.removeEventListener('click', onClick);
+    };
+  }, []);
+
   useEffect(() => {
     return () => {
       if (undoTimerRef.current) window.clearTimeout(undoTimerRef.current);
@@ -358,6 +387,7 @@ export default function App() {
   const handleSelectTab = (tab: VaultTabId) => {
     setShowProfile(false);
     if (tab === activeTab && !selectedUserName) return;
+    playWhoosh();
     const prevIdx = TAB_ORDER.indexOf(activeTab);
     const nextIdx = TAB_ORDER.indexOf(tab);
     setDirection(nextIdx >= prevIdx ? 1 : -1);
@@ -396,6 +426,7 @@ export default function App() {
       setNeedsDisplayNameUserId(finalProfile.id);
       return;
     }
+    playSuccess();
     setProfile(finalProfile);
     loadVaultData(finalProfile.id);
   };
@@ -701,6 +732,7 @@ export default function App() {
       content = (
         <>
           {showIntro && <IntroOverlay onDone={finishIntro} />}
+          <AmbientBackground />
           <AuthScreen onAuthenticated={handleAuthenticated} />
         </>
       );
@@ -721,7 +753,7 @@ export default function App() {
           onLogout={handleLogout}
         />
 
-        {activeTab !== 'overview' && !showProfile && <AmbientBackground />}
+        <AmbientBackground />
 
         {/* One-time localStorage import banner */}
         {showImportPrompt && (
@@ -1004,6 +1036,7 @@ export default function App() {
   return (
     <>
       {content}
+      <SoundButton />
       <PaletteButton />
     </>
   );

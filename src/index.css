@@ -89,10 +89,45 @@
   --color-text-inverse: #0C1433;
 }
 
+/* Original Crimson — the site's first colours, restored:
+   near-black #0D0E12, crimson #E11D2E, bright red #FF4D58, off-white text */
+:root[data-palette="crimson"] {
+  --color-accent: #E11D2E;
+  --color-accent-grad: #FF4D58;
+  --color-accent-soft: #F04452;
+  --color-accent-mid: #C41726;
+  --color-accent-deep: #9E1220;
+  --color-accent-dark: #4A0A10;
+  --color-ink: #F3F4F6;
+  --color-ink-soft: #D8DAE0;
+  --color-muted: #A8ABB5;
+  --color-muted-2: #9296A1;
+  --color-faint: #6E727D;
+  --color-faint-2: #585C66;
+  --color-void: #0D0E12;
+  --color-void-deep: #08090C;
+  --color-surface: #121318;
+  --color-surface-2: #14151B;
+  --color-panel: #17181F;
+  --color-panel-2: #1B1C24;
+  --color-panel-3: #1F2029;
+  --color-panel-4: #262733;
+  --color-panel-5: #2E2F3D;
+  --color-bg-void: #0D0E12;
+  --color-bg-surface: #14151B;
+  --color-bg-elevated: #1B1C24;
+  --color-text-primary: #F3F4F6;
+  --color-text-muted: #A8ABB5;
+  --color-text-inverse: #0D0E12;
+  --color-crimson-core: #E11D2E;
+  --color-crimson-ember: #FF4D58;
+}
+
 /* Scout's red dragon follows the palette */
 .scout-logo-img { filter: hue-rotate(180deg) saturate(1.15); }
 :root[data-palette="forest"] .scout-logo-img { filter: hue-rotate(32deg) saturate(1.2); }
 :root[data-palette="liberty"] .scout-logo-img { filter: none; }
+:root[data-palette="crimson"] .scout-logo-img { filter: none; }
 
 html, body { transition: background-color 300ms ease; }
 

@@ -500,6 +500,30 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                       />
                     </circle>
                   )}
+                  {/* Data pulses keep flowing root -> node, BL00D.MONEY style */}
+                  {!prefersReduced && (
+                    <circle
+                      r="2.4"
+                      fill="var(--color-ink)"
+                      opacity="0"
+                      style={{ filter: 'drop-shadow(0 0 7px color-mix(in srgb, var(--color-accent) 95%, transparent))' }}
+                    >
+                      <animateMotion
+                        dur={`${2.6 + (p.index % 5) * 0.5}s`}
+                        begin={`${delay + 1.1 + (p.index % 7) * 0.35}s`}
+                        repeatCount="indefinite"
+                        path={d}
+                      />
+                      <animate
+                        attributeName="opacity"
+                        values="0;0.9;0.9;0"
+                        keyTimes="0;0.12;0.85;1"
+                        dur={`${2.6 + (p.index % 5) * 0.5}s`}
+                        begin={`${delay + 1.1 + (p.index % 7) * 0.35}s`}
+                        repeatCount="indefinite"
+                      />
+                    </circle>
+                  )}
                   <motion.circle
                     cx={p.x - 8}
                     cy={p.y}
@@ -529,10 +553,10 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                 ease: [0.23, 1, 0.32, 1],
               }}
               className={cn(
-                'absolute flex items-center gap-2 border px-4 py-2.5 text-left transition-colors',
+                'group absolute flex items-center gap-2 border px-4 py-2.5 text-left transition-colors duration-150',
                 p.depth === 0
-                  ? 'border-accent/70 bg-gradient-to-r from-panel-4 to-surface-2 shadow-[0_0_28px_color-mix(in_srgb,var(--color-accent-soft)_30%,transparent)] hover:from-panel-5 hover:to-panel-3'
-                  : 'border-accent-mid/35 bg-surface/94 shadow-[0_6px_20px_rgba(0,0,0,0.45)] hover:border-accent/65 hover:bg-panel-2 hover:shadow-[0_0_18px_color-mix(in_srgb,var(--color-accent-soft)_25%,transparent)]'
+                  ? 'border-accent/70 bg-gradient-to-r from-panel-4 to-surface-2 shadow-[0_0_28px_color-mix(in_srgb,var(--color-accent-soft)_30%,transparent)] hover:border-ink hover:from-ink hover:to-ink'
+                  : 'border-accent-mid/35 bg-surface/94 shadow-[0_6px_20px_rgba(0,0,0,0.45)] hover:border-ink hover:bg-ink hover:shadow-[0_0_22px_color-mix(in_srgb,var(--color-ink)_35%,transparent)]'
               )}
               style={{
                 left: p.x,
@@ -545,7 +569,7 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
               <span
                 aria-hidden="true"
                 className={cn(
-                  'h-1.5 w-1.5 shrink-0 rotate-45',
+                  'h-1.5 w-1.5 shrink-0 rotate-45 transition-colors group-hover:bg-void group-hover:shadow-none',
                   p.depth === 0
                     ? 'bg-accent shadow-[0_0_9px_color-mix(in_srgb,var(--color-accent)_95%,transparent)]'
                     : 'bg-accent shadow-[0_0_7px_color-mix(in_srgb,var(--color-accent)_80%,transparent)]'
@@ -555,14 +579,14 @@ function StatTree({ root, prefersReduced }: { root: TreeNode; prefersReduced: bo
                 className={cn(
                   'min-w-0 flex-1 truncate',
                   p.depth === 0
-                    ? 'font-display text-[15px] font-semibold text-ink'
-                    : 'text-[13px] font-medium text-ink'
+                    ? 'font-display text-[15px] font-semibold text-ink transition-colors group-hover:text-void'
+                    : 'text-[13px] font-medium text-ink transition-colors group-hover:text-void'
                 )}
               >
                 {p.node.label}
               </span>
               {p.node.detail && (
-                <span className="shrink-0 font-mono-tech text-[10px] tracking-[0.06em] text-ink">
+                <span className="shrink-0 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-muted transition-colors group-hover:text-void">
                   {p.node.detail}
                 </span>
               )}

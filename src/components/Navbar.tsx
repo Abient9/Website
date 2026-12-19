@@ -109,7 +109,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                 onClick={() => handleSelect(tab.id)}
                 className={cn(
                   'relative flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-150 ease-[var(--ease-out)]',
-                  isActive ? 'text-ink' : 'text-muted hover:text-ink'
+                  isActive ? 'text-ink' : 'text-muted hover:bg-ink hover:text-void'
                 )}
               >
                 {isActive && (
@@ -273,7 +273,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                     onClick={() => handleSelect(tab.id)}
                     className={cn(
                       'relative flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium transition-colors duration-150',
-                      isActive ? 'text-ink' : 'text-muted hover:bg-white/[0.04] hover:text-ink'
+                      isActive ? 'text-ink' : 'text-muted hover:bg-ink hover:text-void'
                     )}
                   >
                     {isActive && (
