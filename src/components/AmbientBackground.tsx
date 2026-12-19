@@ -81,13 +81,13 @@ export function AmbientBackground() {
           values[j * cols + i] = field(i * step, j * step);
         }
       }
-      const levels = 9;
+      const levels = 15;
       for (let level = 0; level < levels; level++) {
-        const threshold = -3.2 + level * 0.8;
+        const threshold = -3.85 + level * 0.55;
         const isMajor = level % 3 === 1;
         ctx.strokeStyle = hexToRgba(
           isMajor ? colors.accent : colors.soft,
-          isMajor ? 0.17 : 0.085
+          isMajor ? 0.15 : 0.07
         );
         ctx.lineWidth = isMajor ? 1.2 : 1;
         ctx.beginPath();
