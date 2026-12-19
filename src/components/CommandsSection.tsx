@@ -277,7 +277,7 @@ export function CommandsSection({
       className="mx-auto max-w-6xl px-6 pb-24 pt-28 sm:px-10"
     >
       <motion.div variants={itemVariants} className="mb-10">
-        <h2 className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-semibold tracking-[-0.03em] text-ink">
+        <h2 className="font-editorial text-[clamp(2.3rem,4vw,3.4rem)] font-medium leading-[1.05] text-ink">
           Commands
         </h2>
       </motion.div>

@@ -109,7 +109,7 @@ export function Navbar({ activeTab, onSelectTab, profile, onOpenProfile, onLogou
                 aria-current={isActive ? 'page' : undefined}
                 onClick={() => handleSelect(tab.id)}
                 className={cn(
-                  'relative flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-150 ease-[var(--ease-out)]',
+                  'relative flex items-center gap-2 rounded-full px-4 py-2 font-mono-tech text-[11px] font-medium uppercase tracking-[0.14em] transition-colors duration-150 ease-[var(--ease-out)]',
                   isActive ? 'text-ink' : 'text-muted hover:bg-ink hover:text-void'
                 )}
               >

@@ -20,6 +20,7 @@ import { EntryDrawer } from '@/components/EntryDrawer';
 import { DownloadNotesButton } from '@/components/DownloadNotesButton';
 import { PaletteButton } from '@/components/PaletteButton';
 import { SoundButton } from '@/components/SoundButton';
+import { EdgeNav } from '@/components/EdgeNav';
 import { playClick, playHover, playSuccess, playWhoosh, unlockSfx } from '@/lib/sfx';
 import { supabase } from '@/lib/supabase';
 import {
@@ -711,10 +712,14 @@ export default function App() {
 
   const tabVariants = {
     enter: (dir: number) =>
-      prefersReduced ? { opacity: 0 } : { opacity: 0, x: dir > 0 ? 24 : -24 },
-    center: { opacity: 1, x: 0 },
+      prefersReduced
+        ? { opacity: 0 }
+        : { opacity: 0, x: dir > 0 ? 34 : -34, scale: 0.992 },
+    center: { opacity: 1, x: 0, scale: 1 },
     exit: (dir: number) =>
-      prefersReduced ? { opacity: 0 } : { opacity: 0, x: dir > 0 ? -24 : 24 },
+      prefersReduced
+        ? { opacity: 0 }
+        : { opacity: 0, x: dir > 0 ? -34 : 34, scale: 0.992 },
   };
 
   let content: ReactNode;
@@ -982,6 +987,10 @@ export default function App() {
 
         {(activeTab === 'my-research' || activeTab === 'commands') && !showProfile && (
           <DownloadNotesButton tab={activeTab} books={books} commands={commands} />
+        )}
+
+        {!showProfile && (
+          <EdgeNav activeTab={activeTab} onSelectTab={handleSelectTab} />
         )}
 
         <ScoutChat currentTab={showProfile ? 'profile' : activeTab} />

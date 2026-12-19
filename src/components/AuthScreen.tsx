@@ -105,7 +105,7 @@ function AuthShell({
               : { opacity: 1, y: 0 }
         }
         transition={{ duration: prefersReduced ? 0.2 : 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full max-w-md rounded-2xl border border-accent/10 bg-surface/90 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.6)] backdrop-blur sm:p-6"
+        className="corner-ticks relative z-10 w-full max-w-md rounded-2xl border border-accent/10 bg-surface/90 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.6)] backdrop-blur sm:p-6"
       >
         <motion.div
           initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
@@ -121,6 +121,10 @@ function AuthShell({
           </h1>
           <p className="text-xs font-mono uppercase tracking-[0.2em] text-muted-2 mt-1.5">
             {subtitle}
+          </p>
+          <div aria-hidden="true" className="hairline-rule mt-4 w-full" />
+          <p aria-hidden="true" className="mt-2.5 font-mono-tech text-[9px] uppercase tracking-[0.3em] text-faint">
+            Node 001 // Operator access // Encrypted
           </p>
         </motion.div>
         <motion.div

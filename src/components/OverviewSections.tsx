@@ -867,16 +867,16 @@ export function OverviewSections({
   ];
 
   return (
-    <div id="vault-overview-content" className="bg-void pb-16 pt-16 sm:pt-20">
+    <div id="vault-overview-content" className="relative bg-void/72 pb-16 pt-16 sm:pt-20">
       <div className="mx-auto max-w-6xl space-y-16 px-6 sm:px-10">
         {/* 1. Your Vault at a glance */}
         <motion.section {...sectionAnim} aria-labelledby="glance-heading">
-          <span className="font-mono-tech text-[11px] tracking-[0.12em] text-accent">
-            OVERVIEW
+          <span className="intel-kicker">
+            01 / Overview
           </span>
           <h2
             id="glance-heading"
-            className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl"
+            className="mt-3 font-editorial text-3xl font-medium leading-tight text-ink sm:text-[2.6rem]"
           >
             Your Vault at a glance
           </h2>
@@ -907,19 +907,19 @@ export function OverviewSections({
                       }
                     }}
                     className={cn(
-                      'cursor-pointer rounded-2xl border bg-void p-5 transition-colors duration-200 sm:p-6',
+                      'corner-ticks cursor-pointer rounded-2xl border bg-void/85 p-5 backdrop-blur transition-colors duration-200 sm:p-6',
                       isActive
                         ? 'border-accent/50 shadow-[0_0_24px_color-mix(in_srgb,var(--color-accent)_16%,transparent)]'
                         : 'border-accent/10 hover:border-accent/20'
                     )}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono-tech text-[11px] tracking-[0.06em] text-muted">
+                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.28em] text-muted">
                         {stat.label.toUpperCase()}
                       </span>
                       <Icon className="h-4 w-4 text-accent" />
                     </div>
-                    <div className="mt-3 font-display text-3xl font-semibold tabular-nums text-ink sm:text-4xl">
+                    <div className="mt-4 font-editorial text-5xl font-medium tabular-nums leading-none text-ink sm:text-6xl">
                       <CountUpNumber target={stat.value} />
                     </div>
                   </motion.div>
@@ -937,7 +937,7 @@ export function OverviewSections({
                   transition={{ duration: prefersReduced ? 0.15 : 0.35, ease: [0.23, 1, 0.32, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="mt-4 rounded-2xl border border-accent-mid/35 bg-void-deep/85 px-2 py-3">
+                  <div className="corner-ticks mt-4 rounded-2xl border border-accent-mid/35 bg-void-deep/85 px-2 py-3">
                     <StatTree root={trees[activeTree]} prefersReduced={Boolean(prefersReduced)} />
                   </div>
                 </motion.div>
@@ -948,12 +948,12 @@ export function OverviewSections({
 
         {/* 2. Jump back in */}
         <motion.section {...sectionAnim} aria-labelledby="jump-back-heading">
-          <span className="font-mono-tech text-[11px] tracking-[0.12em] text-accent">
-            RECENT ACTIVITY
+          <span className="intel-kicker">
+            02 / Recent activity
           </span>
           <h2
             id="jump-back-heading"
-            className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl"
+            className="mt-3 font-editorial text-3xl font-medium leading-tight text-ink sm:text-[2.6rem]"
           >
             Jump back in
           </h2>
@@ -1022,12 +1022,12 @@ export function OverviewSections({
 
         {/* 3. What's inside */}
         <motion.section {...sectionAnim} aria-labelledby="inside-heading">
-          <span className="font-mono-tech text-[11px] tracking-[0.12em] text-accent">
+          <span className="intel-kicker">
             SECTIONS
           </span>
           <h2
             id="inside-heading"
-            className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl"
+            className="mt-3 font-editorial text-3xl font-medium leading-tight text-ink sm:text-[2.6rem]"
           >
             What&apos;s inside
           </h2>
@@ -1069,13 +1069,13 @@ export function OverviewSections({
 
         {/* 4. Research recommendations (rotate daily) */}
         <motion.section {...sectionAnim} aria-labelledby="recommendations-heading">
-          <span className="flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.12em] text-accent">
+          <span className="intel-kicker flex items-center gap-2">
             <Compass className="h-3.5 w-3.5" aria-hidden="true" />
             RECOMMENDED FOR RESEARCH
           </span>
           <h2
             id="recommendations-heading"
-            className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl"
+            className="mt-3 font-editorial text-3xl font-medium leading-tight text-ink sm:text-[2.6rem]"
           >
             Where to research next
           </h2>

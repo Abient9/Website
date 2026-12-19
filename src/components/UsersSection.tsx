@@ -364,7 +364,7 @@ export function UsersSection({
     >
       <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-semibold tracking-[-0.03em] text-ink">
+          <h2 className="font-editorial text-[clamp(2.3rem,4vw,3.4rem)] font-medium leading-[1.05] text-ink">
             Users
           </h2>
           <p className="mt-2 text-sm text-muted">

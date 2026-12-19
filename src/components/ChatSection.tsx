@@ -430,7 +430,7 @@ export function ChatSection({ currentUserId, isAdmin = false, onRead }: ChatSect
         <MessagesSquare className="h-3.5 w-3.5" aria-hidden="true" />
         GROUP CHAT
       </span>
-      <h1 className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl">
+      <h1 className="mt-2 font-editorial text-3xl font-medium text-ink sm:text-4xl">
         Cyber Vault Chat
       </h1>
       <p className="mt-2 text-sm text-muted">
