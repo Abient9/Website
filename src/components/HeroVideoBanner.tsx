@@ -73,12 +73,23 @@ async function fetchHeroBlob(signal: AbortSignal): Promise<Blob> {
   const buffers = await Promise.all(
     Array.from({ length: PARTS }, async (_, i) => {
       const res = await fetch(
-        `/video/hero-part-${String(i).padStart(2, '0')}.txt`,
+        `/video/hero-part-${String(i).padStart(2, '0')}.txt?v=2`,
         { signal }
       );
       if (!res.ok) throw new Error(`Hero part ${i} failed: ${res.status}`);
-      const text = await res.text();
-      const binary = atob(text.trim());
+      const buffer = await res.arrayBuffer();
+      // Parts ship as base64 text; older cached builds expected raw
+      // bytes. Detect ASCII base64 so any cache mix still decodes.
+      const head = new Uint8Array(buffer.slice(0, 64));
+      const isBase64 = head.every(
+        (b) =>
+          (b >= 65 && b <= 90) || // A-Z
+          (b >= 97 && b <= 122) || // a-z
+          (b >= 48 && b <= 57) || // 0-9
+          b === 43 || b === 47 || b === 61 || b === 10 || b === 13
+      );
+      if (!isBase64) return buffer;
+      const binary = atob(new TextDecoder().decode(buffer).trim());
       const bytes = new Uint8Array(binary.length);
       for (let j = 0; j < binary.length; j++) bytes[j] = binary.charCodeAt(j);
       return bytes.buffer;
