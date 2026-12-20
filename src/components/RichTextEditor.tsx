@@ -428,9 +428,9 @@ export function RichTextEditor({
   );
 
   return (
-    <div className="overflow-hidden rounded-xl border border-accent/15 bg-void focus-within:border-accent/60">
+    <div className="overflow-clip rounded-xl border border-accent/15 bg-void focus-within:border-accent/60">
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center gap-0.5 border-b border-accent/10 bg-void px-2 py-1.5">
+      <div className="sticky top-0 z-20 flex flex-wrap items-center gap-0.5 border-b border-accent/10 bg-void/95 px-2 py-1.5 shadow-[0_8px_20px_rgba(0,0,0,0.35)] backdrop-blur">
         <select
           aria-label="Text style"
           title="Text style (headings, quote, code)"

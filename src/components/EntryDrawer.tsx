@@ -236,7 +236,7 @@ export function EntryDrawer({
                     exit={prefersReduced ? { opacity: 0 } : { opacity: 0, height: 0, y: -8, scale: 0.99 }}
                     transition={{ duration: 0.32, ease: [0.32, 0.72, 0, 1] }}
                     onSubmit={handleSaveNewNote}
-                    className="space-y-3 overflow-hidden rounded-2xl border border-accent/35 bg-panel p-4"
+                    className="space-y-3 overflow-clip rounded-2xl border border-accent/35 bg-panel p-4"
                   >
                     <div>
                       <label
